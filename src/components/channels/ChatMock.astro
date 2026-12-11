@@ -1,0 +1,138 @@
+---
+/**
+ * Website mockup (440×480 canvas). Story, in seconds after the card plays:
+ *   0.4  the chat launcher is tapped; 1.0 the widget springs open
+ *   1.8  visitor asks; 2.4 agent typing; 3.4 agent offers 10:30 AM; 3.9 slot chips
+ *   5.0  visitor taps 10:30 AM; 5.4 "10:30 AM works"; 5.9 typing; 6.7 booked
+ */
+import { Image } from "astro:assets";
+import sitePhoto from "@/assets/photos/front-desk-call.jpg";
+import { brand } from "@/data/brand";
+
+const tooth =
+  "M12 5.5C10.2 3.6 7.6 3 5.6 4.1 3 5.6 3 9.1 4.2 12.2c.9 2.4 1.3 5 1.8 7.4.3 1.4 2.2 1.5 2.6.1l1.2-4.2c.4-1.3 2.1-1.3 2.4 0l1.2 4.2c.4 1.4 2.3 1.3 2.6-.1.5-2.4.9-5 1.8-7.4C19 9.1 19 5.6 16.4 4.1c-2-1.1-2.6-.4-4.4 1.4Z";
+---
+
+<div class="relative size-full">
+  <!-- Browser -->
+  <div
+    class="absolute top-[18px] left-0 h-[404px] w-[400px] overflow-hidden rounded-[16px] bg-white shadow-[0_24px_50px_-24px_rgba(10,37,64,0.4),0_0_0_1px_rgba(10,37,64,0.07)]"
+  >
+    <div class="flex h-[34px] items-center gap-3 border-b border-line bg-[#f4f6f9] px-3">
+      <span class="flex gap-[5px]">
+        <span class="size-[9px] rounded-full bg-[#ff5f57]"></span>
+        <span class="size-[9px] rounded-full bg-[#febc2e]"></span>
+        <span class="size-[9px] rounded-full bg-[#28c840]"></span>
+      </span>
+      <span class="mx-auto flex h-[20px] w-[210px] items-center justify-center gap-1.5 rounded-[6px] bg-white text-[10px] text-muted shadow-[0_0_0_1px_rgba(10,37,64,0.06)]">
+        <svg width="8" height="9" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M8 0a5 5 0 0 0-5 5v3H2a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1V5a5 5 0 0 0-5-5Zm-3 5a3 3 0 1 1 6 0v3H5V5Z"/></svg>
+        brightsmiledental.com
+      </span>
+      <span class="w-[33px]"></span>
+    </div>
+
+    <div class="px-5 pt-3.5">
+      <div class="flex items-center justify-between">
+        <span class="flex items-center gap-1.5 text-[12px] font-semibold text-ink">
+          <span class="grid size-[18px] place-items-center rounded-[6px] bg-[#0ea5a4] text-white">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={tooth} /></svg>
+          </span>
+          Bright Smile
+        </span>
+        <span class="flex items-center gap-3 text-[9.5px] text-muted">
+          <span>Services</span><span>Team</span><span>Visit</span>
+          <span class="rounded-full bg-ink px-2.5 py-1 font-medium text-white">Book now</span>
+        </span>
+      </div>
+      <div class="mt-5 flex gap-4">
+        <div class="w-[170px] shrink-0 pt-2">
+          <span class="text-[9px] font-semibold tracking-[0.08em] text-[#0ea5a4] uppercase">Open late, Mon–Sat</span>
+          <p class="mt-1.5 text-[19px] leading-[21px] font-semibold tracking-[-0.3px] text-ink">Gentle dental care that fits your evening.</p>
+          <span class="mt-3 block h-[6px] w-[150px] rounded-full bg-[#eef1f5]"></span>
+          <span class="mt-1.5 block h-[6px] w-[118px] rounded-full bg-[#eef1f5]"></span>
+        </div>
+        <Image src={sitePhoto} alt="" widths={[200, 400]} sizes="180px" class="h-[150px] w-[172px] rounded-[12px] object-cover" />
+      </div>
+      <div class="mt-5 grid grid-cols-3 gap-2.5">
+        {[0, 1, 2].map(() => (
+          <div class="rounded-[10px] border border-line p-2.5">
+            <span class="block size-[16px] rounded-[5px] bg-[#e6f6f6]" />
+            <span class="mt-2 block h-[5px] w-[70%] rounded-full bg-[#e3e8ee]" />
+            <span class="mt-1.5 block h-[5px] w-[90%] rounded-full bg-[#eef1f5]" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Launcher -->
+  <span
+    class="sa a-tapout absolute right-[10px] bottom-[10px] grid size-[52px] place-items-center rounded-full bg-brand text-white shadow-[0_14px_28px_-10px_rgba(36,89,201,0.7)]"
+    style="--t:0.4s;--d:0.75s"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>
+  </span>
+
+  <!-- Chat widget -->
+  <div
+    class="sa a-open absolute right-0 bottom-0 flex h-[358px] w-[238px] flex-col overflow-hidden rounded-[18px] bg-white shadow-[0_30px_60px_-20px_rgba(10,37,64,0.5),0_0_0_1px_rgba(10,37,64,0.06)]"
+    style="--t:1s;--d:0.6s;--ez:cubic-bezier(0.34,1.36,0.64,1)"
+  >
+    <div class="flex items-center gap-2.5 bg-[linear-gradient(135deg,#2459c9,#4f86f7)] px-3.5 py-3 text-white">
+      <span class="relative grid size-[30px] place-items-center rounded-full bg-white/20">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="9" width="3" height="6" rx="1.5"/><rect x="8" y="4" width="3" height="16" rx="1.5"/><rect x="13" y="7" width="3" height="10" rx="1.5"/><rect x="18" y="10" width="3" height="4" rx="1.5"/></svg>
+        <span class="absolute -right-px -bottom-px size-[9px] rounded-full border-2 border-[#3a6fe0] bg-[#34c759]"></span>
+      </span>
+      <span class="min-w-0 flex-1">
+        <span class="block text-[12.5px] leading-[15px] font-semibold">Bright Smile Assistant</span>
+        <span class="block text-[10px] leading-[13px] text-white/80">Online · replies instantly</span>
+      </span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+
+    <div class="flex flex-1 flex-col gap-[7px] bg-[#f7f9fc] px-3 py-3 text-[11px] leading-[15px]">
+      <span class="self-center text-[9px] text-faint">Today 8:52 PM</span>
+      <p class="sa a-rise max-w-[85%] self-end rounded-[14px] rounded-br-[4px] bg-brand px-3 py-2 text-white" style="--t:1.8s">Hi, do you still have openings Saturday?</p>
+
+      <div class="relative self-start">
+        <span class="cs-typing sa a-flash absolute top-0 left-0 flex items-center gap-[3px] rounded-full bg-[#e8edf6] px-2.5 py-2" style="--t:2.4s;--d:1s" aria-hidden="true">
+          <span class="size-[5px] rounded-full bg-[#8a97ab]"></span><span class="size-[5px] rounded-full bg-[#8a97ab]"></span><span class="size-[5px] rounded-full bg-[#8a97ab]"></span>
+        </span>
+        <p class="sa a-rise max-w-[180px] rounded-[14px] rounded-bl-[4px] bg-white px-3 py-2 text-ink shadow-[0_0_0_1px_rgba(10,37,64,0.06)]" style="--t:3.4s">Yes. I have 10:30 AM open. Want that?</p>
+      </div>
+
+      <div class="flex gap-1.5">
+        <span class="sa a-rise relative rounded-full border border-brand/50 bg-white px-2.5 py-1 text-[10px] font-medium text-brand" style="--t:3.9s">
+          10:30 AM
+          <span class="sa a-in absolute inset-[-1px] grid place-items-center rounded-full bg-brand text-white" style="--t:5s;--d:0.25s">10:30 AM</span>
+        </span>
+        <span class="sa a-rise rounded-full border border-line bg-white px-2.5 py-1 text-[10px] font-medium text-ink" style="--t:4s">11:15 AM</span>
+        <span class="sa a-rise rounded-full border border-line bg-white px-2.5 py-1 text-[10px] font-medium text-ink" style="--t:4.1s">12:00 PM</span>
+      </div>
+
+      <p class="sa a-rise max-w-[85%] self-end rounded-[14px] rounded-br-[4px] bg-brand px-3 py-2 text-white" style="--t:5.4s">10:30 AM works.</p>
+
+      <div class="relative self-start">
+        <span class="cs-typing sa a-flash absolute top-0 left-0 flex items-center gap-[3px] rounded-full bg-[#e8edf6] px-2.5 py-2" style="--t:5.9s;--d:0.8s" aria-hidden="true">
+          <span class="size-[5px] rounded-full bg-[#8a97ab]"></span><span class="size-[5px] rounded-full bg-[#8a97ab]"></span><span class="size-[5px] rounded-full bg-[#8a97ab]"></span>
+        </span>
+        <p class="sa a-rise flex max-w-[190px] gap-1.5 rounded-[14px] rounded-bl-[4px] bg-white px-3 py-2 text-ink shadow-[0_0_0_1px_rgba(10,37,64,0.06)]" style="--t:6.7s">
+          <span class="mt-px grid size-[14px] shrink-0 place-items-center rounded-full bg-[#16a34a] text-white">
+            <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </span>
+          Done. You are booked for Saturday at 10:30 AM.
+        </p>
+      </div>
+    </div>
+
+    <div class="border-t border-line bg-white px-3 pt-2 pb-1.5">
+      <div class="flex items-center gap-2">
+        <span class="flex-1 text-[11px] text-faint">Type a message…</span>
+        <span class="grid size-[26px] place-items-center rounded-full bg-brand text-white">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l-.1 6.5L15 12 3.3 13.9z"/></svg>
+        </span>
+      </div>
+      <p class="mt-1 text-center text-[8.5px] text-faint">Powered by {brand.name}</p>
+    </div>
+  </div>
+</div>

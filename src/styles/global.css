@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens for the AptaCall page.
+ * Each one becomes a utility class, e.g. --color-ink -> text-ink / bg-ink.
+ */
+@theme {
+  /* Page + text */
+  --color-page: #f6f9fc;
+  --color-ink: #0a2540; /* headings, primary text */
+  --color-slate: #425466; /* body copy */
+  --color-muted: #5c6b80; /* secondary text */
+  --color-faint: #a9b4c4; /* tertiary / disabled */
+  --color-line: #e3e8ee; /* borders, dividers */
+  --color-surface: #eef2f7; /* mini demo backgrounds */
+
+  /* Brand blues */
+  --color-brand: #2459c9;
+  --color-brand-400: #4f86f7;
+  --color-brand-300: #7db8ff;
+  --color-brand-200: #9cc8ff;
+  --color-brand-100: #cfe8ff;
+  --color-brand-50: #eaf4ff; /* eyebrow pill bg */
+  --color-cyan: #5ad1ff;
+  --color-cyan-100: #d8f4ff;
+
+  /* Darks */
+  --color-night: #030a1f; /* hero sky top */
+  --color-navy: #0a1f4d;
+  --color-deep: #0b0c14; /* dark demo cards */
+  --color-deep-2: #171927;
+
+  /* Accents */
+  --color-coral: #ff8a6b;
+  --color-coral-50: #ffefe9;
+  --color-violet-50: #eeeaff;
+  --color-mint-50: #d6fcec;
+
+  /* Product dashboard tokens: new names only. Shared names
+     (ink, line, brand, surface) are overridden inside .dash-v1 in DashboardReveal. */
+  --color-mist: #f7f8fa;
+  --color-line-soft: #eef0f3;
+  --color-body: #3d4454;
+  --color-mute: #6b7280;
+  --color-brand-deep: #1236c9;
+  --color-brand-ink: #0c1f73;
+  --color-brand-soft: #e9eeff;
+  --color-brand-mist: #f3f6ff;
+  --color-positive: #16a34a;
+  --color-positive-soft: #dcfce7;
+  --color-alert: #ef4444;
+  --color-alert-soft: #fee2e2;
+  --color-caution: #b45309;
+  --color-caution-soft: #fef3c7;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card:
+    0 1px 2px rgb(11 15 26 / 0.04), 0 8px 24px -12px rgb(11 15 26 / 0.12);
+  --shadow-float:
+    0 2px 6px rgb(11 15 26 / 0.06), 0 24px 48px -16px rgb(11 15 26 / 0.22);
+  --shadow-brand:
+    0 1px 0 rgb(255 255 255 / 0.25) inset,
+    0 10px 24px -10px rgb(32 80 255 / 0.7);
+
+  /* Breakpoints: phone < 810, tablet 810-1199, desktop >= 1200.
+     Write mobile-first: base = phone, `tablet:` = >=810px, `desktop:` = >=1200px. */
+  --breakpoint-tablet: 810px;
+  --breakpoint-desktop: 1200px;
+
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-smooth: cubic-bezier(0.44, 0, 0.56, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  /* Fade/slide-in on first view. Toggled by the observer in Layout.astro. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s var(--ease-out-soft),
+      transform 0.8s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+/* Incoming-call ring on the dashboard photo card. */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}

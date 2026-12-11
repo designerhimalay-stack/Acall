@@ -1,0 +1,452 @@
+---
+/**
+ * "Every channel": section header, then five sticky cards that stack while scrolling.
+ *
+ * Card (in our font):
+ *   1200×600 at 1440, white, radius 48 (35 ≥1024, 25 ≥768, 16 phone);
+ *   half text (padding 60 85 60 60, space-between, number at the bottom),
+ *   half dotted panel (#f2f3f4 + 2px #dadce0 dots on a staggered 10.5px grid), inset 10px
+ *   from the card edge (8 tablet, 6 phone) with concentric corners; panels alternate sides.
+ * Behaviour:
+ *   - sticky; each card scales 1 → 0.9 over 1200px of scroll from ~90px before it pins,
+ *     so the stack recedes as the next card slides over it;
+ *   - first view: the panel's cover wipes up (0.7s) while the mockup settles 1.2 → 1 (1s),
+ *     the text fades up 20px and the number follows;
+ *   - once the card has scrolled up into place (`.is-play`), its mockup plays a short story.
+ *     Story steps are `.sa` elements: their animations sit paused on the first frame until
+ *     `.is-play`, so no step shows early; with reduced motion the final frame shows instead.
+ * Sticky offset is 96px (84px phone) so cards clear the fixed nav.
+ */
+import gmailMark from "@/assets/brands/gmail.svg?raw";
+import gcalMark from "@/assets/brands/gcal.svg?raw";
+import waGlyph from "@/assets/brands/whatsapp-glyph.svg?raw";
+import CallMock from "@/components/channels/CallMock.astro";
+import ChatMock from "@/components/channels/ChatMock.astro";
+import WhatsAppMock from "@/components/channels/WhatsAppMock.astro";
+import EmailMock from "@/components/channels/EmailMock.astro";
+import BookingMock from "@/components/channels/BookingMock.astro";
+
+type Key = "calls" | "website" | "whatsapp" | "email" | "booking";
+
+const cards: { key: Key; channel: string; title: string; body: string }[] = [
+  {
+    key: "calls",
+    channel: "Calls",
+    title: "Answer & book 24/7",
+    body: "Inbound calls are answered by your AI voice agent. Voice picks up the line after hours so the call does not die in voicemail.",
+  },
+  {
+    key: "website",
+    channel: "Website",
+    title: "Live chat on your site",
+    body: "Embed a branded chatbot widget on your site in seconds. Visitors can type to your bot in the embeddable widget. Ask your intake questions, then offer real open times.",
+  },
+  {
+    key: "whatsapp",
+    channel: "WhatsApp",
+    title: "Chat & voice on WhatsApp",
+    body: "AI handles WhatsApp conversations on plans that include it, with the same knowledge and booking rules as calls, chat, and email.",
+  },
+  {
+    key: "email",
+    channel: "Email",
+    title: "Inbox replies & follow-ups",
+    body: "Connect Microsoft, Google, or SMTP for replies by email. Left mid-booking? A light follow-up by email or WhatsApp can ask if they still want a slot.",
+  },
+  {
+    key: "booking",
+    channel: "Booking page",
+    title: "Self-serve open slots",
+    body: "Set up your booking page to get a shareable link. Customers pick a time that books into Google Calendar or Microsoft 365 with live availability, not a static form.",
+  },
+];
+
+const phoneIcon =
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+const chatIcon =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>';
+
+const chips: Record<Key, { mark: string; tone: string }> = {
+  calls: { mark: phoneIcon, tone: "bg-brand text-white p-[5px]" },
+  website: { mark: chatIcon, tone: "bg-brand text-white p-[5px]" },
+  whatsapp: { mark: waGlyph, tone: "bg-[#25d366] text-white p-[5px] [&_svg]:fill-white" },
+  email: { mark: gmailMark, tone: "bg-white p-[3px]" },
+  booking: { mark: gcalMark, tone: "bg-white p-[1px]" },
+};
+---
+
+<section id="channels" class="px-5 pt-[70px] md:pt-[100px] lg:pt-[120px] xl:pt-[150px]" aria-labelledby="channels-title">
+  <div class="mx-auto max-w-[1200px]">
+    <!-- Header -->
+    <div class="mx-auto flex max-w-[800px] flex-col items-center text-center">
+      <span
+        class="reveal flex h-10 items-center gap-[5px] rounded-[48px] border border-[#dadce0] bg-[#f2f3f4] px-5 text-[16px] leading-[17.6px] text-ink shadow-[inset_0_0_20px_rgba(36,89,201,0.15)]"
+      >
+        <svg aria-hidden="true" width="18" height="17" viewBox="0 0 24 23" class="text-brand" fill="currentColor">
+          <path d="M12 0.8l3.3 6.9 7.5 1-5.5 5.2 1.4 7.5L12 17.7l-6.7 3.7 1.4-7.5L1.2 8.7l7.5-1L12 0.8z"></path>
+        </svg>
+        Every channel
+      </span>
+      <h2
+        id="channels-title"
+        class="reveal mt-5 text-[32px] leading-[35.2px] font-medium tracking-[-0.64px] text-ink md:text-[45px] md:leading-[49.5px] md:tracking-[-0.9px] lg:text-[50px] lg:leading-[55px] lg:tracking-[-1px] xl:text-[60px] xl:leading-[66px] xl:tracking-[-1.2px]"
+        style="--reveal-delay:80ms"
+      >
+        Answer customers wherever they reach you
+      </h2>
+      <p
+        class="reveal max-w-[750px] pt-6 text-[16px] leading-[22.4px] text-slate md:text-[18px] md:leading-[25.2px]"
+        style="--reveal-delay:160ms"
+      >
+        One trained agent on the channels you enable. Answer, qualify, book.
+      </p>
+    </div>
+
+    <!-- Stack -->
+    <div data-cs-holder class="relative flex flex-col pb-[50px] md:pt-[15px] md:pb-[70px] lg:pt-[25px] lg:pb-[80px]">
+      {
+        cards.map((card, i) => {
+          const flip = i % 2 === 1;
+          const Mock = { calls: CallMock, website: ChatMock, whatsapp: WhatsAppMock, email: EmailMock, booking: BookingMock }[card.key];
+          return (
+            <article
+              data-cs-card
+              class:list={[
+                "cs-card sticky top-[84px] mt-[30px] flex flex-col overflow-hidden rounded-[16px] bg-white p-1.5 shadow-[0_1px_2px_rgba(10,37,64,0.04),0_24px_48px_-32px_rgba(10,37,64,0.18)] will-change-transform",
+                "md:top-[96px] md:mt-[40px] md:h-[480px] md:flex-row md:rounded-[25px] md:p-2",
+                "lg:mt-[55px] lg:h-[600px] lg:rounded-[35px] xl:rounded-[48px] xl:p-2.5",
+                flip && "md:flex-row-reverse",
+              ]}
+              aria-labelledby={`cs-title-${card.key}`}
+            >
+              <!-- Text side -->
+              <div class="flex flex-col gap-5 px-[15px] py-5 md:w-1/2 md:justify-between md:gap-10 md:p-10 lg:gap-[50px] lg:pt-[50px] lg:pr-[65px] lg:pb-[50px] lg:pl-[50px] xl:gap-[60px] xl:pt-[60px] xl:pr-[85px] xl:pb-[60px] xl:pl-[60px]">
+                <div class="flex flex-col gap-5 md:contents">
+                  <p class="cs-fade cs-num order-first text-[26px] leading-[28.6px] font-medium text-brand md:order-last md:text-[35px] md:leading-[38.5px] xl:text-[40px] xl:leading-[44px]">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <div>
+                    <span class="cs-fade mb-4 inline-flex h-9 items-center gap-2 rounded-full border border-line bg-white pr-3.5 pl-[5px] text-[15px] leading-none font-medium text-ink shadow-[0_1px_2px_rgba(10,37,64,0.05)] xl:mb-5">
+                      <span
+                        class:list={["grid size-[26px] place-items-center overflow-hidden rounded-full [&_svg]:size-full", chips[card.key].tone]}
+                        set:html={chips[card.key].mark}
+                      />
+                      {card.channel}
+                    </span>
+                    <h3
+                      id={`cs-title-${card.key}`}
+                      class="cs-fade mb-3 text-[26px] leading-[26px] font-medium tracking-[-0.52px] text-ink md:mb-6 md:text-[35px] md:leading-[35px] md:tracking-[-0.7px] xl:text-[40px] xl:leading-[40px] xl:tracking-[-0.8px]"
+                    >
+                      {card.title}
+                    </h3>
+                    <p class="cs-fade text-[16px] leading-[22.4px] text-slate md:text-[18px] md:leading-[25.2px]" style="--cs-d:80ms">
+                      {card.body}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mockup panel -->
+              <div
+                data-cs-panel
+                class:list={[
+                  "cs-panel relative grid aspect-[342/372] place-items-center overflow-hidden rounded-[10px] md:aspect-auto md:w-1/2 md:rounded-[17px] lg:rounded-[27px] xl:rounded-[38px]",
+                ]}
+              >
+                <div class="cs-zoom absolute inset-0">
+                  <div data-cs-mock class="cs-mock absolute top-1/2 left-1/2 h-[480px] w-[440px]">
+                    <Mock />
+                  </div>
+                </div>
+                <div class="cs-cover absolute inset-x-0 top-0" aria-hidden="true" />
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs-panel,
+  .cs-cover {
+    background-color: #f2f3f4;
+    background-image:
+      radial-gradient(circle at center, #dadce0 0.95px, transparent 1.35px),
+      radial-gradient(circle at center, #dadce0 0.95px, transparent 1.35px);
+    background-size: 10.5px 21px;
+    background-position:
+      0 0,
+      5.25px 10.5px;
+  }
+
+  .cs-card {
+    transform: scale(var(--cs-scale, 1));
+    transform-origin: 50% 50%;
+  }
+
+  .cs-mock {
+    transform: translate(-50%, -50%) scale(var(--cs-fit, 1));
+  }
+
+  /* First-view reveal */
+  .cs-cover {
+    height: 100%;
+    transition: height 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .cs-zoom {
+    transform: scale(1.2);
+    transition: transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .cs-fade {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: var(--cs-d, 0ms);
+  }
+  .cs-num {
+    --cs-d: 220ms;
+  }
+  .is-in .cs-cover {
+    height: 0%;
+  }
+  .is-in .cs-zoom {
+    transform: scale(1);
+  }
+  .is-in .cs-fade {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cs-cover {
+      display: none;
+    }
+    .cs-zoom,
+    .cs-fade {
+      transform: none;
+      opacity: 1;
+      transition: none;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Shared by the channel mockups (src/components/channels). */
+  .cs-sys {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* Live loops (waveforms, typing dots) run whenever visible. */
+  .cs-wave > span {
+    transform-origin: center;
+    animation: cs-wave 1.1s ease-in-out infinite;
+  }
+  .cs-typing > span {
+    animation: cs-dot 1.2s ease-in-out infinite;
+  }
+  .cs-typing > span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .cs-typing > span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  /*
+   * Story steps. Each `.sa` element names its move (a-*) and its cue (--t, seconds after
+   * the card plays) and length (--d). Paused on frame one until the card gets .is-play.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .sa {
+      animation-duration: var(--d, 0.6s);
+      animation-delay: var(--t, 0s);
+      animation-timing-function: var(--ez, cubic-bezier(0.22, 0.61, 0.36, 1));
+      animation-fill-mode: both;
+      animation-play-state: paused;
+    }
+    .is-play .sa {
+      animation-play-state: running;
+    }
+    .a-rise { animation-name: cs-rise; }
+    .a-in { animation-name: cs-in; }
+    .a-out { animation-name: cs-out; }
+    .a-flash { animation-name: cs-flash; }
+    .a-pop { animation-name: cs-pop; }
+    .a-drop { animation-name: cs-drop; }
+    .a-open { animation-name: cs-open; transform-origin: 100% 100%; }
+    .a-tapout { animation-name: cs-tapout; }
+    .a-press { animation-name: cs-press; }
+    .a-draw { animation-name: cs-draw; }
+    .a-lift { animation-name: cs-lift; }
+    .a-buzz { animation-name: cs-buzz; animation-timing-function: linear; }
+    .a-ring { animation-name: cs-ring; animation-iteration-count: 3; animation-timing-function: ease-out; }
+    .a-wipe { animation-name: cs-wipe; animation-timing-function: linear; }
+    .a-push { animation-name: cs-push; }
+    .a-slidein { animation-name: cs-slidein; }
+    .a-knob { animation-name: cs-knob; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    /* Final frame only: anything that leaves during the story is simply not there. */
+    .a-out,
+    .a-flash,
+    .a-tapout,
+    .sa-gone {
+      display: none !important;
+    }
+  }
+
+  @keyframes cs-rise { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+  @keyframes cs-in { from { opacity: 0; } }
+  @keyframes cs-out { to { opacity: 0; visibility: hidden; } }
+  @keyframes cs-flash {
+    0% { opacity: 0; }
+    15%, 85% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+  }
+  @keyframes cs-pop {
+    0% { opacity: 0; transform: scale(0.5); }
+    65% { opacity: 1; transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+  @keyframes cs-drop { from { opacity: 0; transform: translateY(-18px) scale(0.97); } }
+  @keyframes cs-open { from { opacity: 0; transform: scale(0.25); } }
+  @keyframes cs-tapout {
+    0% { transform: scale(1); }
+    35% { transform: scale(0.88); }
+    60% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(0.3); opacity: 0; visibility: hidden; }
+  }
+  @keyframes cs-press {
+    0%, 100% { transform: scale(1); }
+    45% { transform: scale(0.94); }
+  }
+  @keyframes cs-draw { from { stroke-dashoffset: 24; } }
+  @keyframes cs-lift { from { opacity: 0.85; transform: translateY(26px) rotate(-6deg) scale(0.95); } }
+  @keyframes cs-buzz {
+    0%, 100% { transform: none; }
+    8%, 24%, 40%, 56%, 72% { transform: rotate(-1.8deg) translateX(-1.5px); }
+    16%, 32%, 48%, 64%, 80% { transform: rotate(1.8deg) translateX(1.5px); }
+    88% { transform: none; }
+  }
+  @keyframes cs-ring {
+    0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.65); }
+    100% { box-shadow: 0 0 0 18px rgba(52, 199, 89, 0); }
+  }
+  @keyframes cs-wipe { from { clip-path: inset(0 100% 0 0); } }
+  @keyframes cs-push { from { transform: translateY(-44px); } }
+  @keyframes cs-slidein { from { opacity: 0; transform: translateY(-10px); } }
+  @keyframes cs-knob { from { transform: translateX(-12px); } }
+  @keyframes cs-wave {
+    0%, 100% { transform: scaleY(0.4); }
+    50% { transform: scaleY(1); }
+  }
+  @keyframes cs-dot {
+    0%, 60%, 100% { transform: none; opacity: 0.5; }
+    30% { transform: translateY(-3px); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cs-wave > span,
+    .cs-typing > span {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const holder = document.querySelector<HTMLElement>("[data-cs-holder]");
+  if (holder) {
+    const cards = [...holder.querySelectorAll<HTMLElement>("[data-cs-card]")];
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Fit the 440×480 mockup canvas inside each panel (contain, never above 1.1×).
+    const fit = () => {
+      holder.querySelectorAll<HTMLElement>("[data-cs-panel]").forEach((panel) => {
+        const pad = window.innerWidth >= 1024 ? 52 : window.innerWidth >= 768 ? 34 : 22;
+        const w = panel.clientWidth - pad * 2;
+        const h = panel.clientHeight - pad * 2;
+        const s = Math.min(w / 440, h / 480, 1.1);
+        panel.style.setProperty("--cs-fit", String(Math.max(s, 0.3)));
+      });
+    };
+
+    // Natural (un-stuck) document top of every card, for the scroll-linked scale.
+    let pins: number[] = [];
+    let stickTop = 0;
+    const measure = () => {
+      stickTop = parseFloat(getComputedStyle(cards[0]).top) || 0;
+      const holderTop = holder.getBoundingClientRect().top + window.scrollY;
+      let y = holderTop + parseFloat(getComputedStyle(holder).paddingTop);
+      pins = cards.map((card) => {
+        const mt = parseFloat(getComputedStyle(card).marginTop);
+        y += mt;
+        const pin = y - stickTop;
+        y += card.offsetHeight;
+        return pin;
+      });
+    };
+
+    const LEAD = 90; // scaling starts this far before the card pins
+    const SPAN = 1200; // ...and reaches 0.9 this much later
+    let raf = 0;
+    // Story: plays once, when the card has scrolled up into its sticky place.
+    const play = (card: HTMLElement) => {
+      if (card.classList.contains("is-play")) return;
+      card.classList.add("is-in", "is-play");
+      card.querySelectorAll<HTMLElement>("[data-cs-timer]").forEach((el) => {
+        if (reduce) {
+          el.textContent = el.dataset.final ?? el.textContent;
+          return;
+        }
+        const startAt = performance.now() + parseFloat(el.dataset.start ?? "0") * 1000;
+        const tick = () => {
+          const s = Math.max(0, Math.floor((performance.now() - startAt) / 1000));
+          el.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+          if (s < 3600) window.setTimeout(tick, 250);
+        };
+        tick();
+      });
+    };
+
+    const update = () => {
+      raf = 0;
+      const sy = window.scrollY;
+      const cue = stickTop + window.innerHeight * 0.15;
+      cards.forEach((card, i) => {
+        const p = Math.min(Math.max((sy - (pins[i] - LEAD)) / SPAN, 0), 1);
+        if (!reduce) card.style.setProperty("--cs-scale", (1 - 0.1 * p).toFixed(4));
+        if (card.getBoundingClientRect().top <= cue) play(card);
+      });
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    const layout = () => {
+      fit();
+      measure();
+      update();
+    };
+    layout();
+    window.addEventListener("resize", layout);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    if (reduce) cards.forEach(play);
+    document.fonts?.ready.then(layout);
+
+    // First-view reveal.
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.05 },
+    );
+    cards.forEach((c) => io.observe(c));
+  }
+</script>

@@ -1,0 +1,34 @@
+---
+import { glyphs, type IconName } from "./icons";
+
+interface Props {
+  name: IconName;
+  size?: number;
+  stroke?: number;
+  class?: string;
+  filled?: boolean;
+}
+
+const {
+  name,
+  size = 20,
+  stroke = 1.75,
+  class: className = "",
+  filled = false,
+} = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill={filled ? "currentColor" : "none"}
+  stroke="currentColor"
+  stroke-width={stroke}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  class={className}
+  set:html={glyphs[name]}
+/>

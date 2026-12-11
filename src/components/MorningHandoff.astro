@@ -1,0 +1,336 @@
+---
+/**
+ * Bridge between the sphere ring and the dashboard: "handled overnight, ready by morning".
+ * Heading on the left, an overnight card on the right. Inside the card each event is its
+ * own card; they stack automatically: the next one slides up onto the front while earlier
+ * ones tuck in behind, and the clock and night-to-morning bar move with each card. After
+ * the morning card it holds, then plays again (only while in view; pauses on hover).
+ * No JS or reduced motion: the events are shown as a plain list.
+ */
+import Icon from "@/components/dashboard/Icon.astro";
+import { handoff } from "@/data/dashboard";
+
+---
+
+<section class="px-5 py-16 tablet:px-8 tablet:py-24" aria-labelledby="handoff-title">
+  <div
+    class="mx-auto grid max-w-[1100px] items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,480px)] md:gap-14 desktop:gap-20"
+  >
+    <!-- Copy -->
+    <div class="text-center md:text-left">
+      <h2
+        id="handoff-title"
+        class="reveal text-[clamp(32px,3.6vw,52px)] leading-[1.02] font-medium tracking-[-0.04em] text-ink"
+      >
+        {handoff.title.lead}
+        <span class="block font-serif font-normal tracking-[-0.02em] text-brand italic">
+          {handoff.title.accent}
+        </span>
+      </h2>
+      <p
+        class="reveal mx-auto mt-5 max-w-[40ch] text-[clamp(15px,1.3vw,17px)] leading-[1.6] text-muted md:mx-0"
+        style="--reveal-delay:80ms"
+      >
+        {handoff.lead}
+      </p>
+    </div>
+
+    <!-- Digest card -->
+    <div
+      class="digest reveal rounded-[24px] border border-line bg-white p-5 shadow-[0_1px_2px_rgba(10,37,64,0.04),0_18px_40px_-20px_rgba(10,37,64,0.2)] tablet:p-6"
+      style="--reveal-delay:160ms"
+      data-digest
+      data-start={handoff.clock.start}
+    >
+      <!-- Header: night/morning badge + running clock -->
+      <div class="flex items-center justify-between gap-3">
+        <span class="flex items-center gap-2.5">
+          <span class="digest-badge grid size-8 place-items-center rounded-full" aria-hidden="true">
+            <svg class="digest-moon size-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"></path>
+            </svg>
+            <svg
+              class="digest-sun size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            </svg>
+          </span>
+          <span class="text-[15px] font-medium text-ink">Overnight</span>
+        </span>
+        <span
+          class="rounded-full bg-surface px-2.5 py-1 text-[12.5px] font-medium text-slate tabular-nums"
+          data-clock-label
+          aria-hidden="true">7:00 AM</span
+        >
+      </div>
+
+      <!-- Night-to-morning bar -->
+      <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-surface" aria-hidden="true">
+        <div class="digest-fill h-full rounded-full"></div>
+      </div>
+
+      <!-- Events: a plain list without JS, a self-advancing stack with it -->
+      <ol class="digest-stack mt-5" data-stack>
+        {
+          handoff.events.map((event, i) => {
+            const last = i === handoff.events.length - 1;
+            return (
+              <li
+                class:list={[
+                  "digest-card flex items-center gap-3.5 rounded-[18px] border p-4",
+                  last ? "border-brand-100 bg-[#eef5ff]" : "border-line bg-white",
+                ]}
+                data-card
+                data-at={event.at}
+                data-minutes={event.minutes}
+              >
+                <span
+                  class:list={[
+                    "grid size-11 shrink-0 place-items-center rounded-[14px]",
+                    last ? "bg-brand text-white" : "bg-brand-50 text-brand",
+                  ]}
+                >
+                  <Icon name={event.icon} size={19} />
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[15.5px] leading-snug font-medium text-ink">{event.title}</span>
+                  <span class="mt-0.5 block text-[13.5px] leading-snug text-muted">{event.body}</span>
+                </span>
+                <time class:list={["shrink-0 self-start text-[12px] tabular-nums", last ? "text-brand" : "text-faint"]}>
+                  {event.time}
+                </time>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Morning state is the default (no JS / reduced motion); the script adds .is-armed
+     (night badge) and .is-stacked (card stack). */
+  .digest-badge {
+    background: var(--color-brand-50);
+    color: var(--color-brand);
+    transition:
+      background-color 0.5s ease,
+      color 0.5s ease;
+  }
+  .digest-moon {
+    display: none;
+  }
+  .digest-fill {
+    background-image: linear-gradient(90deg, var(--color-navy), var(--color-brand) 55%, var(--color-cyan));
+    transform-origin: left;
+    transform: scaleX(var(--p, 1));
+  }
+  /* Plain list (no JS / reduced motion) */
+  .digest-stack {
+    display: grid;
+    gap: 10px;
+  }
+
+  /* Stack: every card shares one slot (all as tall as the tallest, set by the script as
+     --card-h). data-depth: 0 = front, 1-2 = tucked behind, far = gone, next = waiting
+     below, out = fading away before the loop restarts. */
+  .digest.is-stacked .digest-stack {
+    position: relative;
+    display: block;
+    height: calc(var(--card-h, 120px) + 28px);
+    margin-top: 16px;
+  }
+  .digest.is-stacked .digest-card {
+    position: absolute;
+    top: 28px;
+    left: 0;
+    right: 0;
+    height: var(--card-h, auto);
+    transform-origin: 50% 0;
+    transition:
+      translate 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      scale 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.55s ease;
+    box-shadow:
+      0 1px 2px rgba(10, 37, 64, 0.04),
+      0 14px 30px -18px rgba(10, 37, 64, 0.22);
+  }
+  .digest.is-stacked .digest-card[data-depth="0"] {
+    z-index: 4;
+  }
+  .digest.is-stacked .digest-card[data-depth="1"] {
+    z-index: 3;
+    translate: 0 -14px;
+    scale: 0.95;
+  }
+  .digest.is-stacked .digest-card[data-depth="2"] {
+    z-index: 2;
+    translate: 0 -26px;
+    scale: 0.9;
+    opacity: 0.6;
+  }
+  .digest.is-stacked .digest-card[data-depth="far"] {
+    z-index: 1;
+    translate: 0 -34px;
+    scale: 0.85;
+    opacity: 0;
+  }
+  .digest.is-stacked .digest-card[data-depth="next"] {
+    z-index: 5;
+    translate: 0 56px;
+    opacity: 0;
+    transition-duration: 0s;
+  }
+  .digest.is-stacked .digest-card[data-depth="out"] {
+    translate: 0 -34px;
+    scale: 0.85;
+    opacity: 0;
+  }
+  /* Only the front card shows its content; the ones behind read as clean edges. */
+  .digest.is-stacked .digest-card > * {
+    transition: opacity 0.45s ease;
+  }
+  .digest.is-stacked .digest-card:not([data-depth="0"]) > * {
+    opacity: 0;
+  }
+  .digest.is-stacked .digest-fill {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .digest.is-armed .digest-badge {
+    background: var(--color-night);
+    color: #fff;
+  }
+  .digest.is-armed .digest-moon {
+    display: block;
+  }
+  .digest.is-armed .digest-sun {
+    display: none;
+  }
+  .digest.is-armed.is-morning .digest-badge {
+    background: var(--color-brand-50);
+    color: var(--color-brand);
+  }
+  .digest.is-armed.is-morning .digest-moon {
+    display: none;
+  }
+  .digest.is-armed.is-morning .digest-sun {
+    display: block;
+  }
+</style>
+
+<script>
+  const STEP = 1800; // time each card stays in front
+  const HOLD = 2600; // extra pause on the morning card before the loop restarts
+  const fmt = (minutes: number) => {
+    const m = Math.round(minutes) % (24 * 60);
+    const h24 = Math.floor(m / 60);
+    const mm = String(m % 60).padStart(2, "0");
+    return `${h24 % 12 || 12}:${mm} ${h24 < 12 ? "AM" : "PM"}`;
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-digest]").forEach((digest) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const label = digest.querySelector<HTMLElement>("[data-clock-label]");
+    const stack = digest.querySelector<HTMLElement>("[data-stack]");
+    const cards = [...digest.querySelectorAll<HTMLElement>("[data-card]")];
+    if (!stack || !cards.length) return;
+    const start = Number(digest.dataset.start || 0);
+    const last = cards.length - 1;
+
+    // Every card takes the height of the tallest so the stack never jumps.
+    const measure = () => {
+      digest.style.removeProperty("--card-h");
+      const h = Math.max(...cards.map((c) => c.offsetHeight));
+      digest.style.setProperty("--card-h", `${h}px`);
+    };
+
+    // Clock label eases from where it is to the active card's time.
+    let shown = start;
+    let clockRaf = 0;
+    const tweenClock = (to: number) => {
+      cancelAnimationFrame(clockRaf);
+      const from = shown;
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - t0) / 800);
+        shown = from + (to - from) * (1 - Math.pow(1 - t, 3));
+        if (label) label.textContent = fmt(shown);
+        if (t < 1) clockRaf = requestAnimationFrame(tick);
+      };
+      clockRaf = requestAnimationFrame(tick);
+    };
+
+    let active = -1;
+    const show = (index: number) => {
+      active = index;
+      cards.forEach((card, i) => {
+        const d = index - i;
+        card.dataset.depth = d < 0 ? "next" : d > 2 ? "far" : String(d);
+      });
+      const card = cards[index];
+      digest.style.setProperty("--p", index < 0 ? "0" : card.dataset.at || "0");
+      tweenClock(index < 0 ? start : Number(card.dataset.minutes));
+      digest.classList.toggle("is-morning", index === last);
+    };
+
+    // Loop: next card every STEP; after the morning card hold, fade all out, start over.
+    let timer = 0;
+    let running = false;
+    const advance = () => {
+      if (active < last) {
+        show(active + 1);
+        timer = window.setTimeout(advance, active === last ? STEP + HOLD : STEP);
+      } else {
+        cards.forEach((c) => (c.dataset.depth = "out"));
+        digest.style.setProperty("--p", "0");
+        digest.classList.remove("is-morning");
+        tweenClock(start);
+        timer = window.setTimeout(() => {
+          show(-1);
+          timer = window.setTimeout(advance, 450);
+        }, 650);
+      }
+    };
+    const play = () => {
+      if (running) return;
+      running = true;
+      timer = window.setTimeout(advance, active < 0 ? 350 : STEP);
+    };
+    const pause = () => {
+      running = false;
+      clearTimeout(timer);
+    };
+
+    digest.classList.add("is-armed", "is-stacked");
+    measure();
+    show(-1);
+    new ResizeObserver(measure).observe(stack);
+
+    let inView = false;
+    let hovered = false;
+    const sync = () => (inView && !hovered ? play() : pause());
+    new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.5 },
+    ).observe(digest);
+    digest.addEventListener("pointerenter", () => {
+      hovered = true;
+      sync();
+    });
+    digest.addEventListener("pointerleave", () => {
+      hovered = false;
+      sync();
+    });
+  });
+</script>

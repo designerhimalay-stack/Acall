@@ -1,0 +1,36 @@
+---
+/**
+ * Trust line + customer logos (static row).
+ * Trust line 25px / 35px / 500, logos in a static row 48px below it.
+ */
+import { Image } from "astro:assets";
+import celina from "@/assets/logos/celina-chamber.png";
+import insuranceMentor from "@/assets/logos/insurance-mentor.png";
+
+const logos = [
+  { src: celina, alt: "Celina Chamber of Commerce" },
+  { src: insuranceMentor, alt: "Insurance Mentor" },
+];
+---
+
+<section class="relative pt-20 pb-20 tablet:pb-24" aria-label="Trusted by growing businesses">
+  <p
+    class="reveal px-6 text-center text-[20px] leading-[28px] font-medium tracking-[-0.01em] text-ink tablet:text-[25px] tablet:leading-[35px]"
+  >
+    Trusted by growing businesses
+  </p>
+
+  <!-- Static row (no scrolling) -->
+  <ul
+    class="mt-12 flex flex-wrap items-center justify-center gap-x-16 gap-y-8 px-6 tablet:gap-x-[120px]"
+    role="list"
+  >
+    {
+      logos.map(({ src, alt }, i) => (
+        <li class="reveal" style={`--reveal-delay:${80 + i * 80}ms`}>
+          <Image src={src} alt={alt} height={96} class="h-10 w-auto tablet:h-12" loading="lazy" />
+        </li>
+      ))
+    }
+  </ul>
+</section>

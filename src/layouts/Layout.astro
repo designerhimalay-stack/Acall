@@ -1,0 +1,78 @@
+---
+import "@fontsource/hanken-grotesk/400.css";
+import "@fontsource/hanken-grotesk/500.css";
+import "@fontsource/hanken-grotesk/600.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
+import "@/styles/global.css";
+import { meta } from "@/data/sections";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = meta.title,
+  description = meta.description,
+} = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <script is:inline>
+      // Runs before first paint.
+      // 1) A refresh always starts at the hero: no scroll restoring, and a leftover #hash
+      //    from an in-page link is dropped on reload.
+      // 2) Arms the hero's opening animation (html.intro hides what it animates in);
+      //    Hero.astro plays it. Skipped for reduced motion or a direct #section link, and
+      //    taken off after 4s if the player never starts, so nothing stays hidden.
+      (function () {
+        var d = document.documentElement;
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        var entry = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+        if (entry && entry.type === "reload" && location.hash) {
+          history.replaceState(null, "", location.pathname + location.search);
+        }
+        if (location.hash) return;
+        window.scrollTo(0, 0);
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("intro");
+        setTimeout(function () {
+          if (!d.classList.contains("intro-play")) d.classList.remove("intro");
+        }, 4000);
+      })();
+    </script>
+    <title>{title}</title>
+  </head>
+  <body class="min-h-dvh overflow-x-hidden bg-page text-ink">
+    <slot />
+
+    <script>
+      // Adds .is-visible to .reveal elements the first time they scroll into view.
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

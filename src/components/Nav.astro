@@ -1,0 +1,321 @@
+---
+/**
+ * Fixed top navigation, in two looks: glass (over the hero) and light (over the page).
+ *
+ * Desktop: wrapper 76px tall, nav padding 14px 24px 0,
+ * header row max-w 1088 / h 62 / padding 0 7px 0 24px / radius 999 / blur(18px).
+ * Phone (<810): pill 12px from the edges, 10px from the top, 58px tall, logo + 44px hamburger.
+ * Tablet (810-1199): desktop layout; links collapse into the hamburger below 1000px.
+ *
+ * Theme is a `data-theme="glass|light"` attribute on the root, swapped on scroll by the
+ * script below; colours are driven by group-data-[theme=light]/nav: classes.
+ * The menu forces the light look while open.
+ *
+ * Opening animation (with the hero's, while html.intro-play is set): the pill drops in as
+ * a small circle, opens out to full width, then the logo, links and buttons fade in one
+ * after another and the logo's bars "speak".
+ */
+import Button from "@/components/shared/Button.astro";
+import Logo from "@/components/shared/Logo.astro";
+
+const links = [
+  { label: "Features", href: "#features" },
+  { label: "Solutions", href: "#solutions" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Security", href: "#security" },
+  { label: "Blog", href: "#blog" },
+];
+---
+
+<div
+  data-nav
+  data-theme="glass"
+  class="group/nav pointer-events-none fixed inset-x-0 top-0 z-10 tablet:h-[76px]"
+>
+  <nav
+    aria-label="Main"
+    class="relative flex flex-col items-center px-3 pt-[10px] tablet:h-[76px] tablet:px-6 tablet:pt-[14px]"
+  >
+    <!-- Header row -->
+    <div
+      data-nav-row
+      class:list={[
+        "pointer-events-auto relative flex h-[58px] w-full max-w-[1088px] shrink-0 items-center justify-between rounded-[999px] pr-[6px] pl-5 backdrop-blur-[18px] tablet:h-[62px] tablet:pr-[7px] tablet:pl-6",
+        "bg-[rgba(255,255,255,0.1)] shadow-[0_1px_2px_0_rgba(10,37,64,0.04),inset_0_0_0_1px_rgba(255,255,255,0.2)]",
+        "group-data-[theme=light]/nav:bg-[rgba(255,255,255,0.88)] group-data-[theme=light]/nav:shadow-[0_1px_2px_0_rgba(10,37,64,0.04),inset_0_0_0_1px_rgba(255,255,255,0)]",
+        "transition-[background-color,box-shadow] duration-300 ease-smooth motion-reduce:transition-none",
+      ]}
+    >
+      <!-- Logo -->
+      <Logo
+        class:list={[
+          "text-white transition-colors duration-300 ease-smooth motion-reduce:transition-none",
+          "group-data-[theme=light]/nav:text-ink",
+        ]}
+      />
+
+      <!-- Links -->
+      <ul class="hidden items-center gap-[28px] min-[1000px]:flex">
+        {
+          links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                class:list={[
+                  "block text-[15px] leading-[18px] font-medium tracking-[-0.075px] whitespace-pre text-brand-100 transition-colors duration-200 ease-smooth hover:text-white motion-reduce:transition-none",
+                  "group-data-[theme=light]/nav:text-slate group-data-[theme=light]/nav:hover:text-ink",
+                ]}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <!-- Right cluster: actions (tablet+) + hamburger (< 1000px) -->
+      <div class="flex shrink-0 items-center gap-3">
+        <div class="hidden items-center gap-5 tablet:flex">
+          <a
+            href="#start"
+            class:list={[
+              "block text-[15px] leading-[18px] font-medium tracking-[-0.075px] whitespace-pre text-brand-100 transition-colors duration-200 ease-smooth hover:text-white motion-reduce:transition-none",
+              "group-data-[theme=light]/nav:text-slate group-data-[theme=light]/nav:hover:text-ink",
+            ]}>Log in</a
+          >
+          <!-- Two CTA variants stacked, cross-faded with the theme -->
+          <div class="relative h-12">
+            <span
+              data-cta="white"
+              class:list={[
+                "block transition-opacity duration-300 ease-smooth motion-reduce:transition-none",
+                "group-data-[theme=light]/nav:pointer-events-none group-data-[theme=light]/nav:opacity-0",
+              ]}
+            >
+              <Button href="#start" variant="white">Start free</Button>
+            </span>
+            <span
+              data-cta="dark"
+              inert
+              class:list={[
+                "pointer-events-none absolute inset-0 block opacity-0 transition-opacity duration-300 ease-smooth motion-reduce:transition-none",
+                "group-data-[theme=light]/nav:pointer-events-auto group-data-[theme=light]/nav:opacity-100",
+              ]}
+            >
+              <Button href="#start" variant="dark" class="w-full">Start free</Button>
+            </span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-label="Open menu"
+          class:list={[
+            "relative grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-white/15 text-white transition-colors duration-300 ease-smooth min-[1000px]:hidden motion-reduce:transition-none",
+            "group-data-[theme=light]/nav:bg-surface group-data-[theme=light]/nav:text-ink",
+          ]}
+        >
+          <span aria-hidden="true" class="relative block h-[10px] w-[18px]">
+            <span
+              data-line="top"
+              class="absolute top-0 left-0 block h-[2px] w-[18px] rounded-[1px] bg-current transition-transform duration-300 ease-smooth motion-reduce:transition-none"
+            ></span>
+            <span
+              data-line="bottom"
+              class="absolute bottom-0 left-0 block h-[2px] w-[18px] rounded-[1px] bg-current transition-transform duration-300 ease-smooth motion-reduce:transition-none"
+            ></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu panel (phone + narrow tablet) -->
+    <div
+      data-nav-menu
+      inert
+      class="pointer-events-none grid w-full max-w-[1088px] grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-smooth min-[1000px]:hidden motion-reduce:transition-none"
+    >
+      <div class="overflow-hidden">
+        <div
+          id="nav-menu-panel"
+          class="mt-2 mb-4 rounded-[24px] border border-line bg-[rgba(255,255,255,0.94)] px-[19px] pt-[5px] pb-[18px] shadow-[0_1px_2px_0_rgba(10,37,64,0.04),0_16px_32px_-16px_rgba(10,37,64,0.25)] backdrop-blur-[18px]"
+        >
+          <ul>
+            {
+              links.map((l) => (
+                <li class="border-b border-line">
+                  <a
+                    href={l.href}
+                    data-nav-close
+                    class="block pt-[17px] pb-[14px] text-[16px] leading-[20px] font-medium tracking-[-0.16px] text-slate transition-colors duration-200 ease-smooth hover:text-ink motion-reduce:transition-none"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mt-1" data-nav-close-wrap>
+            <Button href="#start" variant="dark" class="w-full">Start free</Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<style is:global>
+  html.intro [data-nav-row],
+  html.intro [data-nav-row] > a,
+  html.intro [data-nav-row] > ul > li,
+  html.intro [data-nav-row] > div {
+    opacity: 0;
+  }
+  html.intro-play [data-nav-row] {
+    animation:
+      nav-intro-drop 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1s both,
+      nav-intro-open 1s cubic-bezier(0.65, 0, 0.25, 1) 1.35s both;
+  }
+  html.intro-play [data-nav-row] > a,
+  html.intro-play [data-nav-row] > ul > li,
+  html.intro-play [data-nav-row] > div {
+    animation: nav-intro-item 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.95s both;
+  }
+  html.intro-play [data-nav-row] > ul > li:nth-child(1) { animation-delay: 2.03s; }
+  html.intro-play [data-nav-row] > ul > li:nth-child(2) { animation-delay: 2.09s; }
+  html.intro-play [data-nav-row] > ul > li:nth-child(3) { animation-delay: 2.15s; }
+  html.intro-play [data-nav-row] > ul > li:nth-child(4) { animation-delay: 2.21s; }
+  html.intro-play [data-nav-row] > ul > li:nth-child(5) { animation-delay: 2.27s; }
+  html.intro-play [data-nav-row] > div { animation-delay: 2.33s; }
+
+  @keyframes nav-intro-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-16px) scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes nav-intro-open {
+    from {
+      clip-path: inset(0 calc(50% - 31px) round 999px);
+    }
+    to {
+      clip-path: inset(0 0 round 999px);
+    }
+  }
+  @keyframes nav-intro-item {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+      filter: blur(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
+  }
+</style>
+
+<style>
+  [data-nav][data-open="true"] [data-nav-menu] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  [data-nav][data-open="true"] [data-line="top"] {
+    transform: translateY(4px) rotate(45deg);
+  }
+  [data-nav][data-open="true"] [data-line="bottom"] {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+</style>
+
+<script>
+  const LINKS_BP = 1000;
+  const FALLBACK = 1080;
+
+  document.querySelectorAll<HTMLElement>("[data-nav]").forEach((nav) => {
+    const toggle = nav.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+    const menu = nav.querySelector<HTMLElement>("[data-nav-menu]");
+    const ctaWhite = nav.querySelector<HTMLElement>('[data-cta="white"]');
+    const ctaDark = nav.querySelector<HTMLElement>('[data-cta="dark"]');
+
+    let threshold = FALLBACK;
+    let scrolledLight = false;
+    let open = false;
+    let ticking = false;
+
+    // Switch to the light theme as the hero's sky fade reaches the nav, at every width
+    // (just before the fade starts, while the colour under the nav is still blue).
+    const computeThreshold = () => {
+      const sky = document.querySelector("[data-hero-sky]");
+      // --fade is the hero's below-the-fold fade zone (set in Hero.astro).
+      const fade = sky ? parseFloat(getComputedStyle(sky).getPropertyValue("--fade")) || 300 : 0;
+      threshold = sky
+        ? sky.getBoundingClientRect().bottom + window.scrollY - fade - 40
+        : FALLBACK;
+    };
+
+    const render = () => {
+      const theme = open || scrolledLight ? "light" : "glass";
+      if (nav.dataset.theme !== theme) nav.dataset.theme = theme;
+      const isLight = theme === "light";
+      ctaWhite?.toggleAttribute("inert", isLight);
+      ctaDark?.toggleAttribute("inert", !isLight);
+    };
+
+    const update = () => {
+      ticking = false;
+      scrolledLight = window.scrollY >= threshold;
+      render();
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    const setOpen = (value: boolean) => {
+      open = value;
+      nav.dataset.open = String(value);
+      toggle?.setAttribute("aria-expanded", String(value));
+      toggle?.setAttribute("aria-label", value ? "Close menu" : "Open menu");
+      menu?.toggleAttribute("inert", !value);
+      render();
+    };
+
+    toggle?.addEventListener("click", () => setOpen(!open));
+    nav
+      .querySelectorAll("[data-nav-close], [data-nav-close-wrap] a")
+      .forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && open) {
+        setOpen(false);
+        toggle?.focus();
+      }
+    });
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => {
+      if (open && window.innerWidth >= LINKS_BP) setOpen(false);
+      computeThreshold();
+      onScroll();
+    });
+    window.addEventListener("load", () => {
+      computeThreshold();
+      onScroll();
+    });
+
+    toggle?.setAttribute("aria-controls", "nav-menu-panel");
+    computeThreshold();
+    update();
+  });
+</script>

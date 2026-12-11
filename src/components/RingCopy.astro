@@ -1,0 +1,16 @@
+---
+/**
+ * Centre of the sphere ring: a two-line, four-word headline in the hero's style
+ * (sans first line, italic serif accent second line).
+ */
+import { ring } from "@/data/dashboard";
+---
+
+<h2
+  class="text-center text-[clamp(26px,3.4vw,48px)] leading-[1.02] font-medium tracking-[-0.04em] whitespace-nowrap text-ink"
+>
+  {ring.title.lead}
+  <span class="block font-serif font-normal tracking-[-0.02em] text-brand italic">
+    {ring.title.accent}
+  </span>
+</h2>

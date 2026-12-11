@@ -1,0 +1,89 @@
+---
+/**
+ * Step 3 window: a week calendar with busy blocks; the booked appointment pops in when the
+ * step plays.
+ * Rows are 38px per hour starting at the third listed hour (6 AM).
+ */
+import { steps } from "@/data/sections";
+
+const cal = steps.screens.calendar;
+const hours = cal.hours.slice(2, 9);
+const ROW = 38;
+const HOUR_COL = 38;
+// [day index, start hour offset from 6 AM, duration in hours]
+const busy: [number, number, number][] = [
+  [0, 1, 1],
+  [1, 0.5, 1.5],
+  [3, 3, 1.5],
+  [4, 1, 1],
+  [5, 4.5, 1],
+];
+const booked = { day: 2, start: 4, len: 1.5 };
+const pos = (day: number, start: number, len: number) =>
+  `left:calc(${HOUR_COL}px + (100% - ${HOUR_COL}px) * ${day} / 6 + 3px);width:calc((100% - ${HOUR_COL}px) / 6 - 6px);top:${start * ROW + 2}px;height:${len * ROW - 4}px`;
+---
+
+<div class="flex h-full flex-col px-5 pt-4 text-ink">
+  <div class="flex items-center justify-between">
+    <span class="flex items-center gap-1.5">
+      <span class="grid size-[24px] place-items-center rounded-[7px] border border-line text-muted">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>
+      </span>
+      <span class="grid size-[24px] place-items-center rounded-[7px] border border-line text-muted">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+      </span>
+      <span class="ml-1.5 text-[12.5px] font-semibold">{cal.range}</span>
+    </span>
+    <span class="flex h-[24px] items-center gap-1 rounded-[7px] border border-line px-2 text-[10.5px] text-slate">
+      {cal.offices}
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+    </span>
+  </div>
+
+  <div class="mt-3 grid grid-cols-[38px_repeat(6,minmax(0,1fr))] border-b border-line pb-1.5">
+    <span></span>
+    {
+      cal.days.map((d, i) => (
+        <span class:list={["text-center text-[10.5px] font-medium", i === booked.day ? "text-brand" : "text-muted"]}>{d}</span>
+      ))
+    }
+  </div>
+
+  <div class="relative flex-1" style={`min-height:${hours.length * ROW}px`}>
+    <!-- grid lines -->
+    {
+      hours.map((h, r) => (
+        <div class="absolute inset-x-0 flex border-b border-[#eef1f5]" style={`top:${r * ROW}px;height:${ROW}px`}>
+          <span class="w-[38px] shrink-0 pt-1 text-[9.5px] text-faint">{h}</span>
+        </div>
+      ))
+    }
+    {
+      [1, 2, 3, 4, 5].map((c) => (
+        <span class="absolute inset-y-0 w-px bg-[#eef1f5]" style={`left:calc(${HOUR_COL}px + (100% - ${HOUR_COL}px) * ${c} / 6)`} />
+      ))
+    }
+
+    {
+      busy.map(([d, s, l]) => (
+        <span
+          class="absolute overflow-hidden rounded-[7px] border-l-[3px] border-[#c3ccd8] bg-[#eef1f5] px-1.5 pt-1 text-[9.5px] leading-[12px] font-medium text-muted"
+          style={pos(d, s, l)}
+        >
+          {cal.busy}
+        </span>
+      ))
+    }
+
+    <span
+      class="st-pop st-booked absolute rounded-[8px] bg-[linear-gradient(160deg,#4f86f7,#2459c9)] px-1.5 pt-1.5 text-white shadow-[0_10px_20px_-10px_rgba(36,89,201,0.8)]"
+      style={`${pos(booked.day, booked.start, booked.len)};--d:0.5s`}
+    >
+      <span class="block truncate text-[9.5px] leading-[12px] font-semibold">{cal.hours[6]}</span>
+      <span class="block truncate text-[9px] leading-[12px] text-white/80">Booked</span>
+      <span class="absolute -top-1.5 -right-1.5 grid size-[16px] place-items-center rounded-full bg-brand text-white ring-2 ring-white">
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+      </span>
+    </span>
+  </div>
+</div>

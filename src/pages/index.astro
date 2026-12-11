@@ -1,0 +1,59 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import Hero from "@/components/Hero.astro";
+import HeroInterlude from "@/components/HeroInterlude.astro";
+import CardArc from "@/components/CardArc.astro";
+import DashboardReveal from "@/components/DashboardReveal.astro";
+import SphereRing from "@/components/SphereRing.astro";
+import RingCopy from "@/components/RingCopy.astro";
+import MorningHandoff from "@/components/MorningHandoff.astro";
+import TrustAbout from "@/components/TrustAbout.astro";
+import WhySection from "@/components/WhySection.astro";
+import ChannelStack from "@/components/ChannelStack.astro";
+import StepsTabs from "@/components/sections/StepsTabs.astro";
+import ProblemsSplit from "@/components/sections/ProblemsSplit.astro";
+import GuideCards from "@/components/sections/GuideCards.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import AutomationBento from "@/components/sections/AutomationBento.astro";
+import IndustriesGrid from "@/components/sections/IndustriesGrid.astro";
+import ScenarioSlider from "@/components/sections/ScenarioSlider.astro";
+import BeyondPlans from "@/components/sections/BeyondPlans.astro";
+import FaqSplit from "@/components/sections/FaqSplit.astro";
+import ClosingCta from "@/components/sections/ClosingCta.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+---
+
+<Layout>
+  <Nav />
+  <main class="relative">
+    <Hero />
+    <HeroInterlude>
+      <CardArc />
+    </HeroInterlude>
+    <DashboardReveal empty>
+      <SphereRing>
+        <RingCopy />
+      </SphereRing>
+    </DashboardReveal>
+    <MorningHandoff />
+    <DashboardReveal idSuffix="-2" afterHero={false} />
+    <TrustAbout />
+    <WhySection />
+    <ChannelStack />
+    <StepsTabs />
+    <ProblemsSplit />
+    <AutomationBento />
+    <IndustriesGrid />
+    <GuideCards />
+    <ScenarioSlider />
+    <!-- Dark close: plans, FAQ, final call to action and footer share the night background -->
+    <div class="overflow-clip rounded-t-[32px] bg-night tablet:rounded-t-[48px]">
+      <BeyondPlans />
+      <FaqSplit />
+      <ClosingCta />
+    </div>
+  </main>
+  <SiteFooter />
+  <ChatLauncher />
+</Layout>

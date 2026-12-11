@@ -1,0 +1,120 @@
+---
+/**
+ * "Why AptaCall": section badge + heading + lead, then four feature cards, all inside a
+ * white rounded panel. Card style (in our font):
+ *   panel radius 24px, padding 48px 52px, 48px between header and cards;
+ *   cards #fafafa, radius 16px, padding 20px, 24px gap, 4 columns with 16px gaps;
+ *   80px isometric line-art icon; title 20px / 32px / 500 / -0.2px;
+ *   body 16px / 22.4px, #7b7b7b, 16px below the title.
+ */
+import { whyIcons, type WhyIcon } from "@/components/why/whyIcons";
+import { brand } from "@/data/brand";
+
+const cards: { icon: WhyIcon; title: string; body: string }[] = [
+  {
+    icon: "booking",
+    title: "Intake and booking in the same thread",
+    body: "No bouncing someone from chat into Calendly. Ask your intake questions, then offer real open times.",
+  },
+  {
+    icon: "knowledge",
+    title: "Answers from your stuff, not Wikipedia",
+    body: "Train on your site, PDFs, and FAQs. Answers should match what you actually offer.",
+  },
+  {
+    icon: "channels",
+    title: "Website, phone, and inbox",
+    body: "Same agent whether they type, call, or email. So you don’t maintain three scripts.",
+  },
+  {
+    icon: "live",
+    title: "Chat live the same afternoon",
+    body: "Embed the widget, connect Google or Microsoft 365, start the trial. Phone comes after number setup.",
+  },
+];
+---
+
+<section class="px-3 pb-24 tablet:px-8 tablet:pb-32" aria-labelledby="why-title">
+  <div
+    class="mx-auto flex max-w-[1376px] flex-col gap-10 rounded-[24px] bg-white px-5 py-10 tablet:gap-12 tablet:px-[52px] tablet:py-12"
+  >
+    <!-- Header -->
+    <div class="mx-auto flex max-w-[1120px] flex-col items-center text-center">
+      <span
+        class="reveal flex h-10 items-center gap-[5px] rounded-[48px] border border-[#dadce0] bg-[#f2f3f4] px-5 text-[16px] leading-[17.6px] text-ink shadow-[inset_0_0_20px_rgba(36,89,201,0.15)]"
+      >
+        <svg aria-hidden="true" width="18" height="17" viewBox="0 0 24 23" class="text-brand" fill="currentColor">
+          <path d="M12 0.8l3.3 6.9 7.5 1-5.5 5.2 1.4 7.5L12 17.7l-6.7 3.7 1.4-7.5L1.2 8.7l7.5-1L12 0.8z"></path>
+        </svg>
+        Why {brand.name}
+      </span>
+
+      <h2
+        id="why-title"
+        class="reveal mt-5 text-[36px] leading-[40px] font-medium tracking-[-0.72px] text-ink tablet:text-[52px] tablet:leading-[58px] tablet:tracking-[-1.04px] desktop:text-[60px] desktop:leading-[66px] desktop:tracking-[-1.2px]"
+        style="--reveal-delay:80ms"
+      >
+        {brand.name} handles customers from first message to booked appointment
+      </h2>
+
+      <p
+        class="reveal mt-6 max-w-[750px] text-[16px] leading-[25.6px] text-slate tablet:text-[18px] tablet:leading-[25.2px]"
+        style="--reveal-delay:160ms"
+      >
+        Chat, voice, and email share one knowledge base and your real calendar. Not three vendors
+        glued together.
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <ul class="grid grid-cols-1 gap-4 tablet:grid-cols-2 desktop:grid-cols-4" role="list">
+      {
+        cards.map((card, i) => (
+          <li
+            class="why-card reveal flex flex-col gap-6 rounded-2xl bg-[#fafafa] p-5"
+            style={`--reveal-delay:${200 + i * 80}ms`}
+          >
+            <svg
+              aria-hidden="true"
+              width="80"
+              height="80"
+              viewBox="0 0 80 80"
+              class="why-icon"
+              stroke="#1f1f1f"
+              stroke-width="0.7"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              set:html={whyIcons[card.icon]}
+            />
+            <div class="flex flex-col gap-4">
+              <h3 class="text-[20px] leading-[28px] font-medium tracking-[-0.2px] text-ink">
+                {card.title}
+              </h3>
+              <p class="text-[16px] leading-[22.4px] tracking-[0.04px] text-[#7b7b7b]">{card.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .why-card {
+    transition:
+      background-color 0.35s var(--ease-out-soft),
+      box-shadow 0.35s var(--ease-out-soft);
+  }
+  .why-icon {
+    transition: transform 0.45s var(--ease-out-soft);
+  }
+  @media (hover: hover) {
+    .why-card:hover {
+      background-color: #f5f8fe;
+      box-shadow: inset 0 0 0 1px rgb(36 89 201 / 0.1);
+    }
+    .why-card:hover .why-icon {
+      transform: translateY(-4px);
+    }
+  }
+</style>

@@ -1,0 +1,169 @@
+---
+/**
+ * Booking page mockup (440×480 canvas). Story, in seconds after the card plays:
+ *   0.3  a pointer comes in; 1.3 it picks Wed 16; 1.6 the open slots appear
+ *   3.1  it picks 6:30 PM; 4.3 it presses Confirm; 4.55 "Booked"
+ *   5.1  "Added to Google Calendar" drops in
+ * The pointer path (bk-path) is in canvas pixels, measured from this layout.
+ */
+import { Image } from "astro:assets";
+import priya from "@/assets/photos/people/priya.jpg";
+import gcalMark from "@/assets/brands/gcal.svg?raw";
+import { brand } from "@/data/brand";
+
+// December 2026 starts on a Tuesday (Sunday-first grid → 2 blanks). Today is the 11th.
+const days = Array.from({ length: 31 }, (_, i) => i + 1);
+const open = new Set([11, 12, 14, 15, 16, 17, 18, 19, 21, 22, 23]);
+const slots = ["5:30 PM", "6:30 PM", "7:15 PM", "8:00 PM"];
+---
+
+<div class="relative size-full">
+  <div
+    class="sa a-rise absolute top-[40px] left-[4px] w-[404px] rounded-[20px] bg-white p-4 shadow-[0_24px_50px_-24px_rgba(10,37,64,0.4),0_0_0_1px_rgba(10,37,64,0.07)]"
+    style="--d:0.8s"
+  >
+    <!-- Provider -->
+    <div class="flex items-center gap-3 border-b border-line pb-3.5">
+      <Image src={priya} alt="" width={96} height={96} class="size-[40px] rounded-full object-cover" />
+      <span class="min-w-0 flex-1">
+        <span class="block text-[13.5px] leading-[17px] font-semibold text-ink">Dr. Priya Shah</span>
+        <span class="block text-[11px] leading-[15px] text-muted">Bright Smile Dental</span>
+      </span>
+      <span class="inline-flex items-center gap-1 rounded-full bg-[#f3f6fb] px-2.5 py-1 text-[10.5px] font-medium text-ink">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        Cleaning · 45 min
+      </span>
+    </div>
+
+    <div class="mt-3.5 flex gap-4">
+      <!-- Calendar -->
+      <div class="w-[204px] shrink-0">
+        <div class="flex items-center justify-between">
+          <span class="text-[12.5px] font-semibold text-ink">December 2026</span>
+          <span class="flex gap-1.5 text-muted" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+          </span>
+        </div>
+        <div class="mt-2.5 grid grid-cols-7 text-center text-[9.5px] text-faint">
+          {["S", "M", "T", "W", "T", "F", "S"].map((d) => <span>{d}</span>)}
+        </div>
+        <div class="mt-1 grid grid-cols-7 gap-y-[3px] text-center text-[10.5px]">
+          <span /><span />
+          {
+            days.map((d) => (
+              <span class="grid h-[26px] place-items-center">
+                <span
+                  data-bk-day={d === 16 ? "pick" : undefined}
+                  class:list={[
+                    "relative grid size-[24px] place-items-center rounded-full",
+                    open.has(d) ? "bg-brand-50 font-medium text-brand" : d < 11 ? "text-[#c3cad5]" : "text-ink",
+                  ]}
+                >
+                  {d}
+                  {d === 16 && (
+                    <span class="sa a-pop absolute inset-0 grid place-items-center rounded-full bg-brand font-semibold text-white" style="--t:1.35s;--d:0.4s">
+                      16
+                    </span>
+                  )}
+                </span>
+              </span>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Slots -->
+      <div class="relative flex min-w-0 flex-1 flex-col">
+        <div class="sa a-in" style="--t:1.5s">
+          <span class="block text-[12.5px] leading-[16px] font-semibold text-ink">Wed, Dec 16</span>
+          <span class="block text-[10px] leading-[14px] text-muted">Open evening slots</span>
+        </div>
+        <div class="mt-2.5 flex flex-col gap-1.5">
+          {
+            slots.map((s, i) => (
+              <span
+                data-bk-slot={s === "6:30 PM" ? "pick" : undefined}
+                class="sa a-rise relative grid h-[32px] place-items-center rounded-[10px] border border-line text-[11.5px] font-medium text-ink"
+                style={`--t:${(1.6 + i * 0.09).toFixed(2)}s`}
+              >
+                {s}
+                {s === "6:30 PM" && (
+                  <span
+                    class="sa a-in absolute inset-[-1px] grid place-items-center rounded-[10px] bg-brand text-white shadow-[0_8px_16px_-8px_rgba(36,89,201,0.7)]"
+                    style="--t:3.15s;--d:0.25s"
+                  >
+                    {s}
+                  </span>
+                )}
+              </span>
+            ))
+          }
+        </div>
+        <!-- Before a day is picked -->
+        <div class="sa a-out absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-[12px] border border-dashed border-line text-center text-[10.5px] text-muted" style="--t:1.4s;--d:0.25s">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          Pick a day to see<br />open times
+        </div>
+      </div>
+    </div>
+
+    <span data-bk-confirm class="sa a-press relative mt-4 grid h-[40px] place-items-center overflow-hidden rounded-[12px] bg-ink text-[12.5px] font-semibold text-white" style="--t:4.3s;--d:0.3s">
+      Confirm Wed, 6:30 PM
+      <span class="sa a-in absolute inset-0 flex items-center justify-center gap-1.5 bg-[#16a34a]" style="--t:4.55s;--d:0.3s">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        Booked · Wed, Dec 16 at 6:30 PM
+      </span>
+    </span>
+    <p class="mt-2 text-center text-[9.5px] text-faint">Times in Eastern Time · Powered by {brand.name}</p>
+  </div>
+
+  <!-- Pointer -->
+  <svg class="sa bk-hand absolute top-0 left-0 drop-shadow-[0_2px_3px_rgba(0,0,0,0.25)]" style="--t:0.3s;--d:4.9s;--bk-dx:112px;--bk-dy:242px;--bk-sx:298px;--bk-sy:218px;--bk-cx:204px;--bk-cy:349px" width="22" height="24" viewBox="0 0 22 24" aria-hidden="true">
+    <path d="M8 1.8a1.8 1.8 0 0 1 3.6 0V9l.6-.1a1.8 1.8 0 0 1 2.4 1.2l.5-.1a1.8 1.8 0 0 1 2.3 1.4l.4-.1a1.8 1.8 0 0 1 2.2 1.7v4.4c0 3.6-2.6 6.4-6.2 6.4h-1.6c-2 0-3.8-1-4.9-2.6L2.4 14.4a1.8 1.8 0 0 1 2.9-2.2L8 14.6z" fill="#fff" stroke="#0a2540" stroke-width="1.3" stroke-linejoin="round"></path>
+  </svg>
+
+  <!-- Calendar toast -->
+  <div
+    class="sa a-drop absolute top-[4px] right-0 flex w-[214px] items-center gap-2.5 rounded-[16px] bg-white p-3 shadow-[0_18px_40px_-16px_rgba(10,37,64,0.35),0_0_0_1px_rgba(10,37,64,0.06)]"
+    style="--t:5.1s"
+  >
+    <span class="size-[30px] shrink-0 [&_svg]:size-full" set:html={gcalMark} />
+    <span class="min-w-0">
+      <span class="block text-[12px] leading-[15px] font-semibold text-ink">Added to Google Calendar</span>
+      <span class="block text-[10.5px] leading-[14px] text-muted">Wed, Dec 16 · 6:30 PM</span>
+    </span>
+  </div>
+</div>
+
+<style>
+  /* Final resting place: on the Confirm button. Fingertip sits at (9, 1) of the glyph. */
+  .bk-hand {
+    transform: translate(var(--bk-cx, 250px), var(--bk-cy, 400px));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bk-hand {
+      animation-name: bk-path;
+      animation-timing-function: linear;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bk-hand {
+      display: none;
+    }
+  }
+  @keyframes bk-path {
+    0% { opacity: 0; transform: translate(330px, 440px); }
+    6% { opacity: 1; transform: translate(318px, 420px); }
+    19% { transform: translate(var(--bk-dx), var(--bk-dy)); animation-timing-function: ease-in-out; }
+    21% { transform: translate(var(--bk-dx), var(--bk-dy)) scale(0.82); }
+    25% { transform: translate(var(--bk-dx), var(--bk-dy)) scale(1); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+    56% { transform: translate(var(--bk-sx), var(--bk-sy)); }
+    58.5% { transform: translate(var(--bk-sx), var(--bk-sy)) scale(0.82); }
+    62% { transform: translate(var(--bk-sx), var(--bk-sy)) scale(1); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+    79% { transform: translate(var(--bk-cx), var(--bk-cy)); }
+    82% { transform: translate(var(--bk-cx), var(--bk-cy)) scale(0.82); }
+    86% { opacity: 1; transform: translate(var(--bk-cx), var(--bk-cy)) scale(1); }
+    100% { opacity: 0; transform: translate(var(--bk-cx), calc(var(--bk-cy) + 10px)); }
+  }
+</style>

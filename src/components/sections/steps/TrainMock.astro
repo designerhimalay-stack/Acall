@@ -1,0 +1,66 @@
+---
+/**
+ * Step 1 window: the knowledge screen. A site URL is crawled page by page (bars fill in
+ * sequence when the step plays); two uploaded files sit below.
+ */
+const pages = [
+  { path: "/" },
+  { path: "/services" },
+  { path: "/pricing" },
+  { path: "/team" },
+];
+const files = [
+  { name: "Services.pdf", size: "1.2 MB" },
+  { name: "FAQ.pdf", size: "340 KB" },
+];
+const check = "m5 12.5 4.5 4.5L19 7.5";
+---
+
+<div class="h-full px-6 pt-5 pb-4 text-ink">
+  <div class="flex items-center gap-2">
+    <span class="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-[10px] border border-line bg-white px-3 text-[12px] shadow-[inset_0_1px_2px_rgba(10,37,64,0.04)]">
+      <svg class="shrink-0 text-muted" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg>
+      <span class="truncate">https://brightsmiledental.com</span>
+    </span>
+    <span class="flex h-9 shrink-0 items-center gap-1.5 rounded-[10px] bg-brand px-3.5 text-[12px] font-medium text-white">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"></path></svg>
+      Crawl
+    </span>
+  </div>
+
+  <div class="mt-5 text-[10.5px] font-medium tracking-[0.06em] text-muted uppercase">Pages</div>
+  <ul class="mt-1.5">
+    {
+      pages.map((p, i) => (
+        <li class="flex h-[32px] items-center gap-2.5 border-b border-[#eef1f5] last:border-b-0">
+          <svg class="shrink-0 text-faint" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></svg>
+          <span class="min-w-0 flex-1 truncate text-[12px] font-medium">{p.path}</span>
+          <span class="h-[4px] w-[110px] shrink-0 overflow-hidden rounded-full bg-[#eef1f5]">
+            <span class="st-grow block h-full rounded-full bg-[linear-gradient(90deg,#4f86f7,#2459c9)]" style={`--d:${0.15 + i * 0.42}s`} />
+          </span>
+          <span class="st-pop grid size-[15px] shrink-0 place-items-center rounded-full bg-brand text-white" style={`--d:${0.6 + i * 0.42}s`}>
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-5 text-[10.5px] font-medium tracking-[0.06em] text-muted uppercase">Uploads</div>
+  <div class="mt-2 grid grid-cols-2 gap-2">
+    {
+      files.map((f) => (
+        <div class="flex items-center gap-2.5 rounded-[11px] border border-line bg-white p-2.5">
+          <span class="grid h-[30px] w-[25px] shrink-0 place-items-center rounded-[6px] bg-coral-50 text-[7.5px] font-semibold tracking-[0.04em] text-[#d9542f]">PDF</span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-[11.5px] leading-[14px] font-medium">{f.name}</span>
+            <span class="block text-[10px] leading-[13px] text-muted">{f.size}</span>
+          </span>
+          <span class="grid size-[15px] shrink-0 place-items-center rounded-full bg-brand text-white">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
+          </span>
+        </div>
+      ))
+    }
+  </div>
+</div>

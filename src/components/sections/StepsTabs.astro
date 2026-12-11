@@ -1,0 +1,385 @@
+---
+/**
+ * "How it works": three step cards act as tabs above one tinted panel. The panel's tint
+ * follows the active step; each step shows a product window on the left and copy on the right.
+ * Auto-advances every 7s (driven by the tab's progress bar) while in view; hover pauses.
+ * Each mockup has one animation, played once.
+ * Without JS, step 1 is shown.
+ */
+import SectionHead from "@/components/ui/SectionHead.astro";
+import { steps, closing, links } from "@/data/sections";
+import TrainMock from "./steps/TrainMock.astro";
+import DeployMock from "./steps/DeployMock.astro";
+import BookMock from "./steps/BookMock.astro";
+
+const icon = {
+  train: ["M4 5.5A2.5 2.5 0 0 1 6.5 3H18v15H6.5A2.5 2.5 0 0 0 4 20.5z", "M4 20.5A2.5 2.5 0 0 1 6.5 18H18v3H6.5", "M11 7.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"],
+  deploy: ["M4 4h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M16.6 14h1.6l.9 2.2-1.1.7a5 5 0 0 0 2.3 2.3l.7-1.1 2.2.9v1.6a1 1 0 0 1-1 1 7.6 7.6 0 0 1-6.6-6.6 1 1 0 0 1 1-1z"],
+  book: ["M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z", "M4 10h16M8 3v4M16 3v4", "m9 15 2 2 4-4"],
+};
+
+const meta = [
+  {
+    key: "train",
+    window: "Knowledge",
+    tint: "bg-brand-50 text-brand",
+    list: [
+      { label: "Site URLs", d: ["M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1", "M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"] },
+      { label: "Your website pages", d: ["M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z", "M3 9h18"] },
+      { label: "PDFs", d: ["M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z", "M14 3v5h5", "M9 13h6M9 17h4"] },
+      { label: "FAQs", d: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.1", "M12 17h.01"] },
+    ],
+  },
+  {
+    key: "deploy",
+    window: "Chat & Voice",
+    tint: "bg-brand-50 text-brand",
+    list: [
+      { label: "Chatbot widget", d: ["M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"] },
+      { label: "Inbound phone number", d: ["M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"] },
+      { label: "No hold music", d: ["M9 18V5l11-2v13", "M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "M3 3l18 18"] },
+      { label: "No missed calls", d: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "m8 12.5 3 3 5-6"] },
+    ],
+  },
+  {
+    key: "book",
+    window: steps.screens.calendar.title,
+    tint: "bg-brand-50 text-brand",
+    list: [
+      { label: "Real-time availability", d: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M12 7v5l3 2"] },
+      { label: "All your locations", d: ["M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z", "M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"] },
+      { label: "Books appointments", d: ["M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z", "M4 10h16M8 3v4M16 3v4"] },
+      { label: "Syncing instantly", d: ["M21 12a9 9 0 0 1-15.4 6.4L3 16", "M3 12a9 9 0 0 1 15.4-6.4L21 8", "M21 3v5h-5M3 21v-5h5"] },
+    ],
+  },
+] as const;
+
+const items = steps.items.map((s, i) => ({ ...s, ...meta[i], icon: icon[meta[i].key] }));
+---
+
+<section id="how-it-works" class="px-3 py-24 tablet:px-8 tablet:py-32" aria-labelledby="how-it-works-title">
+  <div class="mx-auto max-w-[1200px]" data-steps>
+    <SectionHead id="how-it-works-title" eyebrow={steps.eyebrow} title={steps.title} lead={steps.lead} />
+
+    <!-- Tabs -->
+    <div role="tablist" aria-label={steps.eyebrow} class="reveal mt-12 grid grid-cols-1 gap-2.5 md:grid-cols-3 md:gap-[14px]" style="--reveal-delay:120ms">
+      {
+        items.map((s, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`hiw-tab-${i}`}
+            aria-controls={`hiw-panel-${i}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+            class:list={["st-tab group relative flex cursor-pointer items-center gap-3.5 rounded-[20px] border p-4 pb-5 text-left md:block md:p-5 md:pb-7 tablet:p-6 tablet:pb-8", i === 0 && "is-active"]}
+          >
+            <span class="flex items-center gap-3">
+              <span class:list={["grid size-10 shrink-0 place-items-center rounded-xl", s.tint]}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  {s.icon.map((d) => <path d={d} />)}
+                </svg>
+              </span>
+              <span class="hidden text-[13px] text-muted md:inline">{s.step}</span>
+            </span>
+            <span class="flex min-w-0 flex-col md:mt-4">
+              <span class="text-[13px] leading-[16px] text-muted md:hidden">{s.step}</span>
+              <span class="mt-0.5 text-[17px] leading-[22px] font-medium text-ink md:mt-0 md:text-[18px] md:leading-[24px]">{s.title}</span>
+            </span>
+            <span class="st-track pointer-events-none absolute inset-x-5 bottom-2.5 h-[2px] overflow-hidden rounded-full tablet:inset-x-6 tablet:bottom-3" aria-hidden="true">
+              <span class="st-fill block h-full w-full origin-left rounded-full bg-brand"></span>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Panel -->
+    <div
+      class="st-stage reveal relative mt-5 grid grid-cols-1 grid-rows-[auto_auto] gap-y-4 rounded-[28px] p-3 tablet:p-5 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto] lg:gap-x-10 lg:gap-y-0 desktop:gap-x-16 desktop:p-6"
+      data-step="0"
+      style="--reveal-delay:200ms"
+    >
+      <div class="st-well col-start-1 row-start-1 rounded-[22px] lg:min-h-[400px]" aria-hidden="true"></div>
+
+      {
+        items.map((s, i) => (
+          <div
+            role="tabpanel"
+            id={`hiw-panel-${i}`}
+            aria-labelledby={`hiw-tab-${i}`}
+            class:list={["st-step col-span-full row-[1/span_2] grid grid-cols-subgrid grid-rows-subgrid lg:row-[1/span_1]", i === 0 && "is-active"]}
+            data-index={i}
+          >
+            <div class="col-start-1 row-start-1 flex items-end justify-center overflow-hidden rounded-[22px] px-5 pt-5 tablet:px-7 tablet:pt-7 desktop:px-9 desktop:pt-9">
+              <div class="st-win w-full max-w-[520px] overflow-hidden rounded-t-[16px] border border-b-0 border-line bg-white shadow-[0_1px_2px_rgba(10,37,64,0.04),0_12px_32px_-16px_rgba(10,37,64,0.14)]">
+                <div class="flex h-[30px] items-center gap-3 border-b border-line bg-[#f7f9fb] px-3">
+                  <span class="flex gap-[5px]" aria-hidden="true">
+                    <span class="size-[8px] rounded-full bg-[#d5dbe3]" />
+                    <span class="size-[8px] rounded-full bg-[#d5dbe3]" />
+                    <span class="size-[8px] rounded-full bg-[#d5dbe3]" />
+                  </span>
+                  <span class="text-[11px] font-medium text-muted">{s.window}</span>
+                </div>
+                <div class="st-canvas h-[334px]" aria-hidden="true">
+                  {s.key === "train" && <TrainMock />}
+                  {s.key === "deploy" && <DeployMock />}
+                  {s.key === "book" && <BookMock />}
+                </div>
+              </div>
+            </div>
+
+            <div class="st-copy col-start-1 row-start-2 self-center p-2 pb-4 md:max-w-[620px] tablet:p-4 lg:col-start-2 lg:row-start-1 lg:p-0 lg:pr-6">
+              <span class="flex items-center gap-2 text-[14px] leading-[18px] font-medium text-brand">
+                <span class="size-[7px] rounded-full bg-brand" />
+                {s.step}
+              </span>
+              <h3 class="mt-3 text-[28px] leading-[32px] font-medium tracking-[-0.56px] text-ink tablet:text-[34px] tablet:leading-[38px] tablet:tracking-[-0.68px] desktop:text-[40px] desktop:leading-[44px] desktop:tracking-[-0.8px]">
+                {s.title}
+              </h3>
+              <p class="mt-4 text-[16px] leading-[25px] text-slate tablet:text-[17px] tablet:leading-[27px]">{s.body}</p>
+              <ul class="mt-6 grid grid-cols-1 gap-x-6 gap-y-3 min-[420px]:grid-cols-2">
+                {s.list.map((li) => (
+                  <li class="flex items-center gap-2.5 text-[15px] leading-[20px] font-medium text-ink">
+                    <svg class="shrink-0 text-brand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      {li.d.map((d) => <path d={d} />)}
+                    </svg>
+                    {li.label}
+                  </li>
+                ))}
+              </ul>
+              <a href={links.trial} class="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white transition-colors hover:bg-navy">
+                {closing.button}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Tabs */
+  .st-tab {
+    background: #fafafa;
+    border-color: var(--color-line);
+    transition:
+      background-color 0.3s var(--ease-out-soft),
+      border-color 0.3s var(--ease-out-soft),
+      box-shadow 0.3s var(--ease-out-soft),
+      transform 0.35s var(--ease-out-soft);
+  }
+  .st-tab:hover {
+    transform: translateY(-2px);
+    background: #fff;
+  }
+  .st-tab.is-active {
+    background: #fff;
+    box-shadow:
+      0 1px 2px rgba(10, 37, 64, 0.04),
+      0 12px 32px -16px rgba(10, 37, 64, 0.14);
+  }
+  .st-tab:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  .st-track {
+    background: transparent;
+    transition: background-color 0.3s;
+  }
+  .st-fill {
+    transform: scaleX(0);
+  }
+  .st-tab.is-active .st-track {
+    background: rgba(36, 89, 201, 0.1);
+  }
+  .st-fill.is-run {
+    animation: st-fill 7s linear forwards;
+  }
+  [data-steps].is-paused .st-fill.is-run {
+    animation-play-state: paused;
+  }
+  @keyframes st-fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Panel: one pale brand tint for every step */
+  .st-stage {
+    background-color: #eef5ff;
+  }
+  .st-well {
+    background-color: #dde9fb;
+  }
+
+  /* Crossfade between steps */
+  .st-step {
+    transition:
+      opacity 0.45s var(--ease-out-soft),
+      visibility 0s;
+  }
+  .st-step .st-win,
+  .st-step .st-copy {
+    transition: transform 0.45s var(--ease-out-soft);
+  }
+  .st-step:not(.is-active) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.3s var(--ease-out-soft),
+      visibility 0s linear 0.45s;
+  }
+  .st-step:not(.is-active) .st-win,
+  .st-step:not(.is-active) .st-copy {
+    transform: translateY(12px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .st-tab,
+    .st-tab:hover {
+      transform: none;
+    }
+    .st-fill {
+      display: none;
+    }
+    .st-step,
+    .st-step .st-win,
+    .st-step .st-copy {
+      transition: none !important;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Mockup motion primitives, played when a step panel gets .is-play (JS only). */
+  .st-pop {
+    transition:
+      opacity 0.45s var(--ease-out-soft) var(--d, 0s),
+      transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) var(--d, 0s);
+  }
+  .st-grow {
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-out-soft) var(--d, 0s);
+  }
+  [data-steps].st-js .st-step:not(.is-play) .st-pop {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+    transition: none;
+  }
+  [data-steps].st-js .st-step:not(.is-play) .st-grow {
+    transform: scaleX(0);
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .st-pop,
+    .st-grow {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const CANVAS_W = 400;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll<HTMLElement>("[data-steps]").forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const stage = root.querySelector<HTMLElement>(".st-stage");
+    if (!tabs.length || !stage) return;
+
+    root.classList.add("st-js");
+    let active = 0;
+    let inView = false;
+    let hovered = false;
+
+    const setPaused = () => root.classList.toggle("is-paused", !inView || hovered);
+
+    const runProgress = () => {
+      tabs.forEach((t) => t.querySelector(".st-fill")?.classList.remove("is-run"));
+      if (reduce.matches) return;
+      const fill = tabs[active].querySelector<HTMLElement>(".st-fill");
+      if (!fill) return;
+      void fill.offsetWidth; // restart the animation
+      fill.classList.add("is-run");
+    };
+
+    const play = (i: number) => panels[i].classList.add("is-play");
+
+    const select = (i: number, focus = false) => {
+      active = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, j) => {
+        const on = j === active;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((p, j) => {
+        const on = j === active;
+        p.classList.toggle("is-active", on);
+        p.inert = !on;
+        // Each mockup plays its animation once, the first time its step is shown in view.
+        if (on && (inView || reduce.matches)) play(j);
+      });
+      stage.dataset.step = String(active);
+      if (focus) tabs[active].focus();
+      runProgress();
+    };
+
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      t.addEventListener("keydown", (e) => {
+        const map: Record<string, number> = {
+          ArrowRight: active + 1,
+          ArrowDown: active + 1,
+          ArrowLeft: active - 1,
+          ArrowUp: active - 1,
+          Home: 0,
+          End: tabs.length - 1,
+        };
+        if (!(e.key in map)) return;
+        e.preventDefault();
+        select(map[e.key], true);
+      });
+      t.querySelector(".st-fill")?.addEventListener("animationend", () => select(active + 1));
+    });
+
+    stage.addEventListener("pointerenter", () => ((hovered = true), setPaused()), { passive: true });
+    stage.addEventListener("pointerleave", () => ((hovered = false), setPaused()), { passive: true });
+
+    new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        setPaused();
+        if (inView) play(active);
+      },
+      { threshold: 0.25 },
+    ).observe(stage);
+
+    if (reduce.matches) panels.forEach((p) => p.classList.add("is-play"));
+    select(0);
+
+    // Scale the fixed-size mockup canvas down when its window is narrower than the design width.
+    const fit = (win: HTMLElement) => {
+      const canvas = win.querySelector<HTMLElement>(".st-canvas");
+      if (!canvas) return;
+      const w = win.clientWidth;
+      if (w && w < CANVAS_W) {
+        canvas.style.width = `${CANVAS_W}px`;
+        canvas.style.zoom = String(w / CANVAS_W);
+      } else {
+        canvas.style.width = "";
+        canvas.style.zoom = "";
+      }
+    };
+    const ro = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target as HTMLElement)));
+    root.querySelectorAll<HTMLElement>(".st-win").forEach((w) => ro.observe(w));
+  });
+</script>

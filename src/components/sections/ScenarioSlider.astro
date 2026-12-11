@@ -1,0 +1,276 @@
+---
+/**
+ * Illustrative scenarios: a white panel with a left-aligned header and arrow controls,
+ * a horizontal scroll-snap slider of tinted quote cards, and a wide feature card with
+ * an after-hours photo below. Copy comes from `scenarios` in the shared data file.
+ */
+import { Image } from "astro:assets";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import { scenarios, industries } from "@/data/sections";
+import homeOffice from "@/assets/photos/work/caller-home-office.jpg";
+import clinic from "@/assets/photos/industry/clinic.jpg";
+import brightOffice from "@/assets/photos/work/caller-bright-office.jpg";
+import dentistRoom from "@/assets/photos/industry/dentist.jpg";
+import dentistWork from "@/assets/photos/work/industry-dentist.jpg";
+import frontDesk from "@/assets/photos/work/office-call-portrait.jpg";
+import sofa from "@/assets/photos/work/after-hours-sofa.jpg";
+
+const industry = (key: string) => industries.items.find((i) => i.key === key)?.title ?? "";
+
+// One photo, crop focus and industry label per quote, in the same order as scenarios.items.
+const media = [
+  { src: homeOffice, pos: "40% 40%", alt: "A woman on a phone call at her desk at home", label: industry("home") },
+  { src: clinic, pos: "35% 40%", alt: "A doctor talking with a patient at a clinic desk", label: industry("clinic") },
+  { src: brightOffice, pos: "75% 40%", alt: "A receptionist taking a call in a bright office", label: industry("cpa") },
+  { src: dentistRoom, pos: "45% 35%", alt: "A dentist talking with a patient in the treatment chair", label: industry("dentists") },
+  { src: dentistWork, pos: "60% 35%", alt: "A dental appointment in progress in a treatment room", label: industry("dentists") },
+  { src: frontDesk, pos: "60% 45%", alt: "A front desk worker answering a phone call", label: industry("dentists") },
+];
+
+const tints = ["#fafafa", "#eef5ff"];
+
+const chevron = (dir: "left" | "right") =>
+  dir === "left" ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6";
+---
+
+<section id="scenarios" class="px-3 py-24 tablet:px-8 tablet:py-32" aria-labelledby="scenarios-title">
+  <div
+    class="mx-auto max-w-[1376px] overflow-hidden rounded-[24px] bg-white px-5 py-10 tablet:px-12 tablet:py-12 desktop:px-14 desktop:py-14"
+    data-scn
+  >
+    <div class="flex flex-col gap-8 desktop:flex-row desktop:items-end desktop:justify-between">
+      <SectionHead
+        id="scenarios-title"
+        align="left"
+        eyebrow={scenarios.eyebrow}
+        title={scenarios.title}
+        lead={scenarios.lead}
+        class="max-w-[760px]"
+      />
+      <div class="reveal flex shrink-0 gap-2" style="--reveal-delay:200ms">
+        {
+          (["left", "right"] as const).map((dir) => (
+            <button
+              type="button"
+              class="scn-arrow grid size-12 place-items-center rounded-[16px] bg-[#f2f3f4] text-ink transition-colors hover:bg-[#e6e8ea] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-default disabled:text-faint disabled:hover:bg-[#f2f3f4]"
+              data-dir={dir === "left" ? "-1" : "1"}
+              aria-label={dir === "left" ? "Previous scenario" : "Next scenario"}
+              aria-controls="scenarios-track"
+              disabled={dir === "left"}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d={chevron(dir)}></path>
+              </svg>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Track bleeds past the panel padding to the right edge -->
+    <ul
+      id="scenarios-track"
+      class="scn-track -mr-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pr-5 tablet:-mr-12 tablet:pr-12 desktop:-mr-14 desktop:pr-14"
+      role="list"
+      aria-label={scenarios.title}
+      tabindex="0"
+    >
+      {
+        scenarios.items.map((quote, i) => (
+          <li
+            class:list={["scn-card flex min-h-[340px] w-[78vw] max-w-[420px] md:min-h-[380px] shrink-0 snap-start flex-col rounded-[20px] p-6 tablet:w-[560px] tablet:max-w-none tablet:p-8", i < 3 && "reveal"]}
+            style={`background:${tints[i % tints.length]};--reveal-delay:${80 + i * 70}ms`}
+          >
+            <div class="flex items-center gap-4" aria-hidden="true">
+              <span class="block h-[26px] font-serif text-[72px] leading-[56px] text-brand">&ldquo;</span>
+              <span class="h-px w-12 bg-ink/20" />
+            </div>
+            <blockquote class="mt-6 text-[20px] leading-[30px] font-medium tracking-[-0.2px] text-pretty text-ink tablet:text-[24px] tablet:leading-[34px] tablet:tracking-[-0.36px]">
+              {quote}
+            </blockquote>
+            <div class="mt-auto flex items-center gap-3 border-t border-ink/[0.08] pt-5">
+              <Image
+                src={media[i].src}
+                alt={media[i].alt}
+                widths={[112, 168]}
+                sizes="56px"
+                class="size-14 shrink-0 rounded-[14px] object-cover"
+                style={`object-position:${media[i].pos}`}
+              />
+              <span class="min-w-0">
+                <span class="block text-[15px] leading-[20px] font-medium text-ink">{scenarios.tag}</span>
+                <span class="mt-0.5 block text-[13px] leading-[18px] text-muted">{media[i].label}</span>
+              </span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Feature card -->
+    <div
+      class="reveal mt-14 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[24px] bg-[#eef5ff] p-3 pb-8 desktop:grid-cols-[1.1fr_1fr] desktop:gap-12 desktop:pb-3 desktop:pr-12"
+    >
+      <div class="relative overflow-hidden rounded-[18px]">
+        <Image
+          src={sofa}
+          alt="A man relaxing on a sofa at home, taking a phone call with a laptop beside him"
+          widths={[480, 720, 960, 1280]}
+          sizes="(min-width: 1200px) 680px, 94vw"
+          class="aspect-[16/10] w-full object-cover"
+        />
+        <div
+          class="absolute bottom-3 left-3 flex items-center gap-2.5 rounded-2xl bg-white/85 px-3 py-2 tablet:gap-3 tablet:px-4 tablet:py-3 shadow-[0_12px_30px_-12px_rgba(10,37,64,0.35)] backdrop-blur-md tablet:bottom-5 tablet:left-5"
+          aria-hidden="true"
+        >
+          <span class="relative grid size-8 place-items-center rounded-full bg-brand tablet:size-9 text-white">
+                        <svg
+              class="relative"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"
+              ></path>
+            </svg>
+          </span>
+          <span>
+            <span class="block text-[13px] leading-[17px] font-medium text-ink">Incoming call</span>
+            <span class="block text-[12px] leading-[16px] text-muted tabular-nums">(202) 555-0142</span>
+          </span>
+        </div>
+      </div>
+      <div class="px-3 tablet:px-6 desktop:px-0">
+        <span class="inline-flex items-center gap-2 text-[14px] leading-[20px] font-medium text-brand">
+          <span class="size-1.5 rounded-full bg-brand" aria-hidden="true"></span>
+          {scenarios.feature.tag}
+        </span>
+        <p class="mt-4 text-[19px] leading-[28px] font-medium tracking-[-0.2px] text-pretty text-ink tablet:text-[22px] tablet:leading-[32px] tablet:tracking-[-0.3px]">
+          {scenarios.feature.body}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scn-track {
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .scn-track::-webkit-scrollbar {
+    display: none;
+  }
+  .scn-track:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 4px;
+    border-radius: 20px;
+  }
+  .scn-track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+  }
+</style>
+
+<script>
+  const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll<HTMLElement>("[data-scn]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>(".scn-track");
+    const arrows = root.querySelectorAll<HTMLButtonElement>(".scn-arrow");
+    if (!track) return;
+
+    const step = () => {
+      const card = track.querySelector<HTMLElement>(".scn-card");
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card ? card.offsetWidth + gap : track.clientWidth * 0.8;
+    };
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      arrows.forEach((btn) => {
+        const dir = Number(btn.dataset.dir);
+        btn.disabled = dir < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max - 2;
+      });
+    };
+
+    arrows.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        track.scrollBy({ left: Number(btn.dataset.dir) * step(), behavior: reduced() ? "auto" : "smooth" });
+      }),
+    );
+
+    track.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const dir = e.key === "ArrowLeft" ? -1 : 1;
+      track.scrollBy({ left: dir * step(), behavior: reduced() ? "auto" : "smooth" });
+    });
+
+    let frame = 0;
+    track.addEventListener(
+      "scroll",
+      () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
+    window.addEventListener("resize", update, { passive: true });
+    update();
+
+    // Mouse drag to scroll (fine pointers only; touch already scrolls natively).
+    let startX = 0;
+    let startLeft = 0;
+    let dragging = false;
+    let moved = false;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      dragging = true;
+      moved = false;
+      startX = e.clientX;
+      startLeft = track.scrollLeft;
+    });
+    track.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 4) {
+        moved = true;
+        track.classList.add("is-dragging");
+        track.setPointerCapture(e.pointerId);
+      }
+      if (moved) track.scrollLeft = startLeft - dx;
+    });
+    const end = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      if (!moved) return;
+      const left = track.scrollLeft;
+      track.classList.remove("is-dragging");
+      if (track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId);
+      // Settle on the nearest card once snapping is restored.
+      const s = step();
+      const target = Math.round(left / s) * s;
+      track.scrollLeft = left;
+      track.scrollTo({ left: target, behavior: reduced() ? "auto" : "smooth" });
+    };
+    track.addEventListener("pointerup", end);
+    track.addEventListener("pointercancel", end);
+  });
+</script>

@@ -1,0 +1,40 @@
+---
+/**
+ * Small pill label shown above section headings ("The product", "FAQ"...).
+ * Padding 6px 12px 6px 10px, radius 999px, gap 8px,
+ * label 13px / 600 / 18.2px line-height.
+ *
+ * tone="light" -> bg #eaf4ff, text #2459c9 (sections on the light page)
+ * tone="white" -> bg #fff,    text #2459c9 (on the dark "Shared memory" card)
+ * tone="glass" -> bg white/8, glyph #d8f4ff, text #cfe8ff, padding 7px 14px 7px 12px,
+ *                 gap 10px (hero + footer CTA)
+ */
+import WaveGlyph from "./WaveGlyph.astro";
+
+interface Props {
+  tone?: "light" | "white" | "glass";
+  class?: string;
+}
+const { tone = "light", class: className = "" } = Astro.props;
+
+const toneClass = {
+  light: "bg-brand-50 text-brand shadow-[inset_0_0_0_1px_#d8f4ff]",
+  white: "bg-white text-brand",
+  glass:
+    "gap-2.5! py-[7px]! pr-3.5! pl-3! bg-white/8 text-brand-100 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)]",
+}[tone];
+const glyphClass = tone === "glass" ? "text-cyan-100" : "";
+---
+
+<div
+  class:list={[
+    "inline-flex items-center gap-2 rounded-full py-1.5 pr-3 pl-2.5",
+    toneClass,
+    className,
+  ]}
+>
+  <WaveGlyph size="sm" class={glyphClass} />
+  <p class="text-[13px] leading-[18.2px] font-semibold whitespace-pre">
+    <slot />
+  </p>
+</div>

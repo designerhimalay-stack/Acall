@@ -1,0 +1,423 @@
+---
+/**
+ * A ring of eight glass spheres drawn on one WebGL canvas. Each sphere is a flat photo
+ * seen through a hemisphere lens (rim wave, colour fringing, softbox reflections).
+ * Intro: once 40% of the stage is visible the spheres rise from below, sweep clockwise
+ * along the ring and grow into place over 2.1s. Scroll: the ring turns by pi radians
+ * per viewport height. Falls back to plain round photos without WebGL.
+ */
+import { getImage } from "astro:assets";
+import clinic from "@/assets/photos/industry/clinic.jpg";
+import dentist from "@/assets/photos/industry/dentist.jpg";
+import accountant from "@/assets/photos/industry/accountant.jpg";
+import chef from "@/assets/photos/industry/chef.jpg";
+import fitness from "@/assets/photos/industry/fitness.jpg";
+import mechanic from "@/assets/photos/industry/mechanic.jpg";
+import bookkeeper from "@/assets/photos/industry/bookkeeper.jpg";
+import care from "@/assets/photos/industry/care.jpg";
+
+// Every disc shows a person at work: wide square crops that keep the desk, tools or client in frame.
+const photos = [clinic, dentist, accountant, chef, fitness, mechanic, bookkeeper, care];
+const textures = await Promise.all(
+  photos.map((src) => getImage({ src, width: 512, format: "webp", quality: 80 })),
+);
+const urls = textures.map((t) => t.src);
+---
+
+<div
+  class="sphere-ring relative size-full"
+  data-sphere-ring
+  data-textures={JSON.stringify(urls)}
+>
+  <canvas aria-hidden="true" class="sphere-canvas pointer-events-none absolute inset-0 size-full opacity-0"></canvas>
+  <div class="ring-centre relative z-1 grid size-full place-items-center">
+    <div class="ring-slot">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Same sizing as the layout script: ring radius against 75% of the viewport (62% narrow). */
+  .sphere-ring {
+    --ring-radius: min(320px, 37vw, calc(75svh * 0.38));
+  }
+  @media (max-width: 520px) {
+    .sphere-ring {
+      --ring-radius: min(320px, 37vw, calc(62svh * 0.38));
+    }
+  }
+  .ring-slot {
+    width: min(340px, calc(var(--ring-radius) * 1.3));
+  }
+  /* Centre copy rises in as the spheres settle (only once the script has taken over). */
+  .sphere-ring[data-anim] .ring-slot {
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity 0.8s ease,
+      translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sphere-ring[data-anim].is-settled .ring-slot {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .sphere-ring :global(.sphere-fallback) {
+    position: absolute;
+    border-radius: 50%;
+    object-fit: cover;
+    translate: -50% -50%;
+    box-shadow:
+      inset 0 0 5px #fff6,
+      0 2px 5px #0000000a;
+  }
+</style>
+
+<script>
+  const VERTEX = `
+attribute vec2 a_position;
+uniform vec2 u_resolution;
+uniform vec2 u_center;
+uniform float u_radius;
+varying vec2 v_position;
+void main() {
+  v_position = a_position;
+  vec2 position = (u_center + v_position * u_radius) / u_resolution;
+  gl_Position = vec4(position * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
+}
+`;
+
+  const FRAGMENT = `
+precision highp float;
+uniform sampler2D u_image;
+uniform vec2 u_aspect;
+uniform float u_time;
+uniform float u_radius;
+uniform float u_opacity;
+uniform float u_rotation;
+varying vec2 v_position;
+
+vec3 sampleImage(vec2 uv) {
+  uv = (uv - 0.5) * u_aspect + 0.5;
+  return texture2D(u_image, clamp(uv, 0.001, 0.999)).rgb;
+}
+
+vec4 glass(vec2 p) {
+  float r = length(p);
+  float alpha = 1.0 - smoothstep(1.0 - 1.5 / u_radius, 1.0, r);
+  if (r >= 1.0) return vec4(0.0);
+  float z = sqrt(max(0.0, 1.0 - r * r));
+  vec3 normal = vec3(p, z);
+  float edge = smoothstep(0.62, 1.0, r);
+  float angle = atan(p.y, p.x);
+  float wave = sin(angle * 5.0 + u_time * 0.65) * sin(angle * 3.0 - u_time * 0.4);
+  // The lens gently magnifies the centre (1.5x) and compresses the photo at the rim.
+  vec2 lens = p / (1.0 + z * 0.5);
+  lens += p * edge * wave * 0.045;
+  float c = cos(u_rotation), s = sin(u_rotation);
+  lens = mat2(c, -s, s, c) * lens;
+  vec2 uv = lens * 0.5 + 0.5;
+  float dispersion = edge * edge * 0.012;
+  vec3 color = vec3(sampleImage(uv + p * dispersion).r,
+                    sampleImage(uv).g,
+                    sampleImage(uv - p * dispersion).b);
+  float fresnel = pow(1.0 - z, 3.0);
+  vec3 light = normalize(vec3(-0.55, -0.65, 0.7));
+  float shine = pow(max(dot(normal, light), 0.0), 70.0);
+  // Softbox reflections keep the glass readable on light photos.
+  vec2 highlight = mat2(0.82, -0.57, 0.57, 0.82) * (p - vec2(-0.43, -0.58));
+  float windowReflection = exp(-pow(abs(highlight.x) / 0.10, 4.0) - pow(abs(highlight.y) / 0.22, 4.0));
+  float sideReflection = exp(-pow(abs(r - 0.91) / 0.035, 2.0))
+                       * pow(max(dot(normalize(p + vec2(0.0001)), normalize(vec2(0.9, -0.3))), 0.0), 22.0);
+  float rim = exp(-pow(abs(r - 0.963) / 0.018, 2.0));
+  float innerRim = exp(-pow(abs(r - 0.927) / 0.019, 2.0));
+  color *= 1.0 - (fresnel * 0.23 + innerRim * 0.13);
+  color = mix(color, vec3(0.96, 0.98, 1.0), fresnel * 0.24);
+  color += shine * 0.24 + rim * 0.16;
+  color = mix(color, vec3(1.0), windowReflection * 0.38 + sideReflection * 0.26);
+  return vec4(color * alpha, alpha);
+}
+
+void main() {
+  gl_FragColor = glass(v_position) * u_opacity;
+}
+`;
+
+  const INTRO_MS = 2100;
+  const FRAME_MS = 1000 / 60;
+  const COPY_AT_MS = 1300; // centre copy starts rising in while the spheres finish settling
+  const TAU = Math.PI * 2;
+  const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
+  type Placement = { x: number; y: number; radius: number; opacity: number };
+
+  /** Ring position of sphere i of n at `elapsed` ms into the intro, turned by `turn` rad. */
+  function place(
+    i: number,
+    n: number,
+    width: number,
+    height: number,
+    elapsed: number,
+    turn: number,
+  ): Placement {
+    // Ring sized against 75% of the viewport (62% on narrow screens), centred in the stage.
+    const ringHeight = window.innerHeight * (width <= 520 ? 0.62 : 0.75);
+    const ring = Math.min(320, 0.37 * width, 0.38 * ringHeight);
+    const size = Math.max(28, Math.min(64, 0.27 * ring));
+    const sweep = ((n - 1) / n) * TAU + Math.PI / 3 + Math.PI / 24;
+    const t = clamp01(elapsed / INTRO_MS);
+    const d = Math.max(0, sweep * (1 - (1 - t) ** 3) - (i / n) * TAU);
+    const l = clamp01(d / (Math.PI / 3));
+    const settle = l * l * (3 - 2 * l);
+    const angle = Math.PI / 2 + d + turn;
+    const cy = height / 2;
+    return {
+      x: width / 2 + Math.cos(angle) * ring,
+      y: cy + Math.sin(angle) * ring + (height - cy + 2 * size - ring) * (1 - settle),
+      radius: size * (0.72 + 0.28 * settle),
+      opacity: clamp01(4 * d),
+    };
+  }
+
+  function compile(gl: WebGLRenderingContext) {
+    const program = gl.createProgram();
+    if (!program) throw new Error("Unable to allocate glass program");
+    for (const [type, source] of [
+      [gl.VERTEX_SHADER, VERTEX],
+      [gl.FRAGMENT_SHADER, FRAGMENT],
+    ] as const) {
+      const shader = gl.createShader(type);
+      if (!shader) throw new Error("Unable to allocate glass shader");
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        throw new Error(gl.getShaderInfoLog(shader) || "Shader compilation failed");
+      }
+      gl.attachShader(program, shader);
+    }
+    gl.bindAttribLocation(program, 0, "a_position");
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      throw new Error(gl.getProgramInfoLog(program) || "Shader link failed");
+    }
+    const names = ["resolution", "center", "radius", "image", "aspect", "time", "opacity", "rotation"];
+    const uniforms = Object.fromEntries(
+      names.map((name) => [name, gl.getUniformLocation(program, `u_${name}`)]),
+    ) as Record<string, WebGLUniformLocation | null>;
+    return { program, uniforms };
+  }
+
+  function loadImage(src: string) {
+    return new Promise<HTMLImageElement>((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error(`Unable to load ${src}`));
+      img.src = src;
+    });
+  }
+
+  function mount(stage: HTMLElement) {
+    const canvas = stage.querySelector<HTMLCanvasElement>(".sphere-canvas");
+    if (!canvas) return;
+    const urls: string[] = JSON.parse(stage.dataset.textures || "[]");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let width = 0;
+    let height = 0;
+    let started = false; // intro has begun (stage reached 40% visible)
+    let visible = false;
+    let startAt = 0; // 0 until the intro's first frame
+    let elapsed = 0;
+    let time = 0;
+    let lastFrame = 0;
+    let lastTick = 0;
+    let raf = 0;
+
+    /** Scroll turn: pi rad per viewport height, zero when the stage top meets the viewport top. */
+    const turn = () =>
+      reduced.matches ? 0 : (-stage.getBoundingClientRect().top / window.innerHeight) * Math.PI;
+
+    const settle = () => stage.classList.add("is-settled");
+    if (!reduced.matches) stage.dataset.anim = "";
+
+    const fallback = () => {
+      settle();
+      canvas.remove();
+      const imgs = urls.map((src) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "";
+        img.className = "sphere-fallback";
+        stage.append(img);
+        return img;
+      });
+      const layout = () => {
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        imgs.forEach((img, i) => {
+          const p = place(i, imgs.length, w, h, INTRO_MS, 0);
+          img.style.left = `${p.x}px`;
+          img.style.top = `${p.y}px`;
+          img.style.width = img.style.height = `${p.radius * 2}px`;
+        });
+      };
+      new ResizeObserver(layout).observe(stage);
+      layout();
+    };
+
+    let gl: WebGLRenderingContext | null = null;
+    try {
+      gl = canvas.getContext("webgl", {
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: "low-power",
+      });
+    } catch {
+      gl = null;
+    }
+    if (!gl) return fallback();
+
+    let glass: ReturnType<typeof compile>;
+    try {
+      glass = compile(gl);
+    } catch (error) {
+      console.warn("Glass renderer unavailable; using image fallback.", error);
+      return fallback();
+    }
+
+    const quad = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+      gl.STATIC_DRAW,
+    );
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.enable(gl.BLEND);
+    gl.clearColor(0, 0, 0, 0);
+    gl.useProgram(glass.program);
+    gl.uniform1i(glass.uniforms.image, 0);
+
+    const textures: WebGLTexture[] = [];
+    const aspects: [number, number][] = [];
+    let ready = false;
+
+    const draw = () => {
+      if (!gl || !ready) return;
+      const spin = turn();
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(glass.uniforms.resolution, width, height);
+      gl.uniform1f(glass.uniforms.time, time);
+      textures.forEach((texture, i) => {
+        const p = place(i, textures.length, width, height, elapsed, spin);
+        if (p.opacity <= 0) return;
+        gl!.uniform2f(glass.uniforms.center, p.x, p.y);
+        gl!.uniform1f(glass.uniforms.radius, p.radius);
+        gl!.uniform1f(glass.uniforms.opacity, p.opacity);
+        gl!.uniform1f(
+          glass.uniforms.rotation,
+          reduced.matches ? 0 : 0.012 * Math.sin(0.25 * time + i),
+        );
+        gl!.uniform2fv(glass.uniforms.aspect, aspects[i]);
+        gl!.bindTexture(gl!.TEXTURE_2D, texture);
+        gl!.drawArrays(gl!.TRIANGLES, 0, 6);
+      });
+    };
+
+    const frame = (now: number) => {
+      raf = 0;
+      if (!ready || !visible || document.hidden) return;
+      if (now - lastFrame < FRAME_MS - 0.5) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      lastFrame = now;
+      const dt = Math.min((now - lastTick) / 1000, 0.05);
+      lastTick = now;
+      if (!reduced.matches) time += dt;
+      if (started && !startAt) startAt = now; // intro clock starts on the first drawn frame
+      elapsed = reduced.matches ? INTRO_MS : started ? now - startAt : 0;
+      draw();
+      if (elapsed >= COPY_AT_MS) settle();
+      if (started && elapsed < INTRO_MS) raf = requestAnimationFrame(frame);
+    };
+
+    const request = () => {
+      if (raf || !ready || !visible || document.hidden) return;
+      lastTick = performance.now();
+      lastFrame = 0;
+      raf = requestAnimationFrame(frame);
+    };
+
+    const resize = () => {
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      const ratio = Math.min(
+        window.devicePixelRatio || 1,
+        1.5,
+        Math.sqrt(2e6 / Math.max(1, width * height)),
+      );
+      const w = Math.max(1, Math.floor(width * ratio));
+      const h = Math.max(1, Math.floor(height * ratio));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      request();
+    };
+
+    new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (!started && entry.intersectionRatio >= 0.4) started = true;
+        if (visible) request();
+        else {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      },
+      { threshold: [0, 0.4] },
+    ).observe(stage);
+    window.addEventListener("scroll", request, { passive: true });
+    document.addEventListener("visibilitychange", request);
+    reduced.addEventListener("change", request);
+    canvas.addEventListener("webglcontextlost", (event) => {
+      event.preventDefault();
+      ready = false;
+      fallback();
+    });
+
+    Promise.all(urls.map(loadImage))
+      .then((images) => {
+        images.forEach((img, i) => {
+          const texture = gl!.createTexture();
+          if (!texture) throw new Error("Unable to allocate texture");
+          const a = img.naturalWidth / img.naturalHeight;
+          aspects[i] = [Math.min(1, 1 / a), Math.min(1, a)];
+          gl!.bindTexture(gl!.TEXTURE_2D, texture);
+          gl!.texParameteri(gl!.TEXTURE_2D, gl!.TEXTURE_MIN_FILTER, gl!.LINEAR);
+          gl!.texParameteri(gl!.TEXTURE_2D, gl!.TEXTURE_MAG_FILTER, gl!.LINEAR);
+          gl!.texParameteri(gl!.TEXTURE_2D, gl!.TEXTURE_WRAP_S, gl!.CLAMP_TO_EDGE);
+          gl!.texParameteri(gl!.TEXTURE_2D, gl!.TEXTURE_WRAP_T, gl!.CLAMP_TO_EDGE);
+          gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.RGBA, gl!.RGBA, gl!.UNSIGNED_BYTE, img);
+          textures[i] = texture;
+        });
+        ready = true;
+        canvas.classList.remove("opacity-0");
+        resize();
+      })
+      .catch((error) => {
+        console.warn("Glass image fallback:", error);
+        fallback();
+      });
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-sphere-ring]").forEach(mount);
+</script>

@@ -1,0 +1,63 @@
+---
+/**
+ * Operator guide: three numbered cards (train once, catch the five-minute window, go live)
+ * and the "Built for" line with its links. Quiet white cards on the page background.
+ */
+import SectionHead from "@/components/ui/SectionHead.astro";
+import { guide, links } from "@/data/sections";
+
+const linkCls = "font-medium text-brand underline-offset-4 hover:underline";
+---
+
+<section id="guide" aria-labelledby="guide-title" class="px-3 py-24 tablet:px-8 tablet:py-32">
+  <div class="mx-auto max-w-[1200px]">
+    <SectionHead id="guide-title" eyebrow={guide.eyebrow} title={guide.title} lead={guide.lead} />
+
+    <ol class="mt-14 grid gap-4 lg:grid-cols-3" role="list">
+      {
+        guide.items.map((item, i) => (
+          <li
+            class="reveal flex flex-col rounded-[20px] border border-line bg-white p-7 tablet:p-8"
+            style={`--reveal-delay:${120 + i * 90}ms`}
+          >
+            <span class="grid size-10 place-items-center rounded-[12px] bg-brand-50 text-[15px] font-semibold text-brand tabular-nums">
+              {i + 1}
+            </span>
+            <h3 class="mt-8 text-[20px] leading-[26px] font-medium tracking-[-0.3px] text-ink">{item.title}</h3>
+            <p class="mt-3 text-[15px] leading-[24px] text-pretty text-slate">
+              {item.body}
+              {
+                item.link && (
+                  <>
+                    <a href={links.pricing} class={linkCls}>
+                      {item.link}
+                    </a>
+                    {item.after}
+                  </>
+                )
+              }
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="reveal mx-auto mt-10 max-w-[720px] text-center text-[15px] leading-[24px] text-slate" style="--reveal-delay:380ms">
+      {guide.builtFor.label}{" "}
+      {
+        guide.builtFor.links.map((label, i) => (
+          <>
+            <a href="#industries" class={linkCls}>
+              {label}
+            </a>
+            {i < guide.builtFor.links.length - 1 ? ", " : ""}
+          </>
+        ))
+      }
+      {guide.builtFor.middle}<a href="#" class={linkCls}>{guide.builtFor.blog}</a>{guide.builtFor.and}<a
+        href="#faq"
+        class={linkCls}>{guide.builtFor.kb}</a
+      >{guide.builtFor.end}
+    </p>
+  </div>
+</section>

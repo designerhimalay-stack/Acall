@@ -1,0 +1,755 @@
+---
+/**
+ * Card arc + player. Video cards of businesses at work are fanned along a huge circle and
+ * turn slowly (2.6deg/s), with a dashed tick arc inside it. Under the arch sits a slightly
+ * bigger landscape player: it plays one clip at a time, moves on to the next when a clip
+ * ends, and switches to a card's clip when that card is clicked. Lives in the interlude
+ * (one screen between the hero and the sphere ring).
+ *
+ * Geometry is set on a 1440 x 850 stage, scaled to the screen width and height (never
+ * below 0.62 so the cards stay readable on phones), centred below the nav and clipped at
+ * the sides:
+ * - 20 cards (201 x 244, radius 22), 18deg apart on a circle of radius 982 centred at
+ *   (720, 1137). A card shows while within 75deg of the top and is turned to face outward.
+ * - The cards sit in a layer masked to fade out from stage y 305 to 605, so the side cards
+ *   wash out as they sink. (A mask, not a page-colour overlay, so nothing is painted over
+ *   the section below.)
+ * - Tick arc: circle r809 with the same centre, 1.6px ticks every 15.4px, masked so only
+ *   its top shows. It sits above the fade so it stays crisp.
+ * - Player: 600 x 338 screen in a 6px white rim, centred under the arch with 120px clear
+ *   below the top of the tick arc (60px at its corners). On narrow screens it widens to
+ *   the screen width less 16px a side.
+ * Cards: poster thumbnails; only the card at the centre of the arc plays its clip. The ring slows almost to
+ * a stop while the pointer is over a card, so it is easy to click. Cards showing the
+ * playing clip get a ring.
+ * Entrance (first time it comes into view): cards rise 260px and flip in from 88deg,
+ * centre cards first. Reduced motion: still arc, nothing autoplays; clicking still plays.
+ * Clips are stock footage (Pexels), encoded small in public/videos/; labels are the
+ * industry names and descriptions from the Industries section.
+ */
+import { industries } from "@/data/sections";
+
+const industry = (key: string) => {
+  const item = industries.items.find((it) => it.key === key);
+  return { title: item?.title ?? "", body: item?.body ?? "" };
+};
+
+// clip file name -> industry it illustrates
+const clips = [
+  { key: "clinic", ...industry("clinic") },
+  { key: "beauty", ...industry("beauty") },
+  { key: "law", ...industry("law") },
+  { key: "cpa", ...industry("cpa") },
+  { key: "dental", ...industry("dentists") },
+  { key: "coaching", ...industry("coaching") },
+  { key: "advisory", ...industry("financial") },
+];
+const COUNT = 20;
+const cards = Array.from({ length: COUNT }, (_, i) => clips[i % clips.length]);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+// Bigger player card playlist: the 3 videos from the video/ folder (served from public/video/)
+const playerClips = [
+  {
+    key: "clinic",
+    src: `${base}/video/clinics-1280.mp4`,
+    poster: `${base}/video/clinics-poster.jpg`,
+    ...industry("clinic"),
+  },
+  {
+    key: "home",
+    src: `${base}/video/home-services-1280.mp4`,
+    poster: `${base}/video/home-services-poster.jpg`,
+    ...industry("home"),
+  },
+  {
+    key: "law",
+    src: `${base}/video/law-firms-1280.mp4`,
+    poster: `${base}/video/law-firms-poster.jpg`,
+    ...industry("law"),
+  },
+];
+const first = playerClips[0];
+
+// Still layout (rotation 0) for the first paint, reduced motion and no JS.
+const R = 982;
+const CX = 720;
+const CY = 1137;
+const W = 201;
+const H = 244;
+const place = (i: number) => {
+  const a = -36 + 18 * i;
+  const wrapped = ((((a + 180) % 360) + 360) % 360) - 180;
+  if (Math.abs(wrapped) > 75) return "visibility:hidden";
+  const r = (wrapped * Math.PI) / 180;
+  const x = CX + R * Math.sin(r) - W / 2;
+  const y = CY - R * Math.cos(r) - H / 2;
+  return `transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${wrapped.toFixed(2)}deg)`;
+};
+---
+
+<div
+  class="card-arc relative h-full w-full"
+  data-card-arc
+  data-clips={JSON.stringify(clips)}
+  data-player-clips={JSON.stringify(playerClips)}
+>
+  <div class="card-arc-stage absolute left-1/2" data-arc-stage>
+    <div class="arc-cards absolute">
+      {cards.map((c, i) => (
+        <button
+          type="button"
+          class:list={[
+            "arc-card absolute top-0",
+            c.key === first.key && "is-active",
+          ]}
+          style={place(i)}
+          data-arc-card
+          data-clip={c.key}
+          aria-label={`Play ${c.title}`}
+        >
+          <span class="arc-card-inner">
+            <video
+              class="arc-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster={`${base}/videos/${c.key}-card.jpg`}
+              data-src={`${base}/videos/${c.key}-card.mp4`}
+            />
+            <span class="arc-play" aria-hidden="true">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+              </svg>
+            </span>
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Tick arc -->
+    <svg
+      class="arc-ticks pointer-events-none absolute"
+      viewBox="0 0 1630 1630"
+      aria-hidden="true"
+    >
+      <circle
+        cx="815"
+        cy="815"
+        r="809"
+        fill="none"
+        stroke="#c9d3d8"
+        stroke-width="13"
+        stroke-dasharray="1.6 13.8"
+      ></circle>
+    </svg>
+
+    <!-- Player under the arch -->
+    <div
+      class="arc-player absolute"
+      data-arc-player
+      role="button"
+      tabindex="0"
+      aria-label="Play or pause video"
+    >
+      <div class="arc-player-screen">
+        <video
+          class="arc-player-video"
+          autoplay
+          muted
+          playsinline
+          preload="auto"
+          poster={first.poster}
+          src={first.src}
+          data-player-video
+        ></video>
+        <span class="arc-player-eq" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+        <div class="arc-player-progress" aria-hidden="true">
+          <b data-player-progress></b>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Fills the interlude's screen. The visible band (cards and player: stage y
+     40..798) is centred in the part below the nav (80px); the ticks' faint tail may run
+     past the bottom. */
+  .card-arc {
+    --s: 1;
+    --band: 758px; /* stage y 40..798 on desktop; set by the script */
+    --stage-top: calc(
+      80px + (100% - 80px - var(--band) * var(--s)) / 2 - 40px * var(--s)
+    );
+    overflow-x: clip;
+  }
+  .card-arc-stage {
+    top: var(--stage-top);
+    width: 1440px;
+    height: 850px;
+    transform: translateX(-50%) scale(var(--s));
+    transform-origin: 50% 0;
+  }
+
+  /* ---------- Cards ---------- */
+  .arc-card {
+    left: 1440px;
+    width: 201px;
+    height: 244px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .arc-card-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #cfe3ef;
+    box-shadow: 0 18px 40px -18px rgba(30, 60, 90, 0.35);
+    transition:
+      scale 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.45s ease;
+  }
+  .arc-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* White rim; brand ring on the card(s) showing the playing clip */
+  .arc-card-inner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    transition: box-shadow 0.4s ease;
+    pointer-events: none;
+  }
+  .arc-card.is-active .arc-card-inner::after,
+  .arc-card:focus-visible .arc-card-inner::after {
+    box-shadow:
+      inset 0 0 0 3px #fff,
+      inset 0 0 0 5px var(--color-brand);
+  }
+  .arc-card:hover .arc-card-inner,
+  .arc-card:focus-visible .arc-card-inner {
+    scale: 1.04;
+    box-shadow: 0 26px 50px -20px rgba(30, 60, 90, 0.45);
+  }
+  .arc-card:focus-visible {
+    outline: none;
+  }
+  .arc-card.is-picked .arc-card-inner {
+    animation: arc-pick 0.45s ease;
+  }
+  /* Small play badge */
+  .arc-play {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    padding-left: 2px;
+    border-radius: 999px;
+    color: var(--color-ink);
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 4px 12px -4px rgba(10, 37, 64, 0.3);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    opacity: 0.85;
+    scale: 0.92;
+    transition:
+      opacity 0.3s ease,
+      scale 0.3s ease,
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+  .arc-card:hover .arc-play,
+  .arc-card:focus-visible .arc-play,
+  .arc-card.is-active .arc-play {
+    opacity: 1;
+    scale: 1;
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  /* ---------- Card layer fade + ticks ---------- */
+  /* Wider than the stage (cards swing past its sides); cards sit 1440px in. */
+  .arc-cards {
+    z-index: 1;
+    top: 0;
+    left: -1440px;
+    width: 4320px;
+    height: 700px;
+    pointer-events: none;
+    --fade: linear-gradient(
+      #000 305px,
+      rgba(0, 0, 0, 0.45) 395px,
+      rgba(0, 0, 0, 0.07) 495px,
+      transparent 605px
+    );
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+  .arc-ticks {
+    z-index: 3;
+    top: 322px;
+    left: -95px;
+    width: 1630px;
+    height: 1630px;
+    -webkit-mask-image: linear-gradient(#000 0, #000 230px, transparent 560px);
+    mask-image: linear-gradient(#000 0, #000 230px, transparent 560px);
+  }
+
+  /* ---------- Player ---------- */
+  .arc-player {
+    z-index: 5;
+    top: var(--pt, 448px);
+    left: 50%;
+    width: var(--pw, 612px);
+    aspect-ratio: var(--pr, 612 / 350);
+    translate: -50% 0;
+    padding: 6px;
+    border-radius: 30px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+      0 1px 2px rgba(10, 37, 64, 0.06),
+      0 24px 48px -24px rgba(10, 37, 64, 0.35);
+  }
+  .arc-player-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #cfe3ef;
+  }
+  .arc-player-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* "Playing" bars, top right */
+  .arc-player-eq {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    display: flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 28px;
+    padding: 8px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .arc-player-eq i {
+    display: block;
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background: #fff;
+    transform-origin: bottom;
+    scale: 1 0.4;
+  }
+  .card-arc.is-playing .arc-player-eq i {
+    animation: arc-eq 0.9s ease-in-out infinite alternate;
+  }
+  .card-arc.is-playing .arc-player-eq i:nth-child(2) {
+    animation-delay: -0.3s;
+  }
+  .card-arc.is-playing .arc-player-eq i:nth-child(3) {
+    animation-delay: -0.6s;
+  }
+  .arc-player-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .arc-player-progress b {
+    display: block;
+    height: 100%;
+    background: #fff;
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
+  }
+
+  @keyframes arc-eq {
+    to {
+      scale: 1 1;
+    }
+  }
+  @keyframes arc-pick {
+    40% {
+      scale: 0.94;
+    }
+  }
+</style>
+
+<script>
+  const R = 982;
+  const CX = 720;
+  const CY = 1137;
+  const W = 201;
+  const H = 244;
+  const ARC_R = 809; // tick arc radius
+  const SPEED = 2.6; // deg per second
+  const SLOW = 0.35; // deg per second while the pointer is over a card
+  const MIN_SCALE = 0.62;
+  const ENTER = 1.1; // seconds per card
+  const ENTER_STAGGER = 0.6; // extra delay per 60deg from the top
+
+  type Clip = { key: string; title: string; body: string };
+  type PlayerClip = Clip & { src: string; poster: string };
+
+  const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+  const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
+
+  document.querySelectorAll<HTMLElement>("[data-card-arc]").forEach((root) => {
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const clips: Clip[] = JSON.parse(root.dataset.clips || "[]");
+    const playerClips: PlayerClip[] = JSON.parse(
+      root.dataset.playerClips || "[]",
+    );
+    const cards = [
+      ...root.querySelectorAll<HTMLButtonElement>("[data-arc-card]"),
+    ];
+    const cardVideos = cards.map((c) =>
+      c.querySelector<HTMLVideoElement>("video")!,
+    );
+    const playerVideo =
+      root.querySelector<HTMLVideoElement>("[data-player-video]")!;
+    const player = root.querySelector<HTMLElement>("[data-arc-player]");
+    const progress = root.querySelector<HTMLElement>("[data-player-progress]");
+
+    // ---------- Scale the 1440-wide stage to the screen ----------
+    const fit = () => {
+      // fit the width, and the band (758 stage px) into the height below the nav
+      const byHeight = (root.clientHeight - 140) / 758;
+      const s = Math.max(
+        MIN_SCALE,
+        Math.min(1, root.clientWidth / 1440, byHeight),
+      );
+      root.style.setProperty("--s", s.toFixed(4));
+      root.toggleAttribute("data-small", s < 0.8);
+
+      // Player: 612 stage px on desktop. Where the stage is at its smallest (tablets and
+      // phones) it is sized from the screen instead (up to 640px, 16px clear a side) and
+      // a bit taller on phones. It sits 60px below the tick arc at its corners.
+      const narrow = s <= MIN_SCALE;
+      const pw = narrow ? Math.min(640, root.clientWidth - 32) / s : 612;
+      const ratio = narrow && root.clientWidth < 600 ? 0.75 : 350 / 612;
+      const half = pw / 2;
+      const arcY = CY - Math.sqrt(Math.max(0, ARC_R * ARC_R - half * half));
+      const pt = Math.max(448, arcY + 60);
+      const bottom = pt + pw * ratio;
+      root.style.setProperty("--pw", `${pw.toFixed(1)}px`);
+      root.style.setProperty("--pt", `${pt.toFixed(1)}px`);
+      root.style.setProperty("--pr", (1 / ratio).toFixed(4)); // width / height
+      root.style.setProperty("--band", `${(bottom - 40).toFixed(1)}px`);
+    };
+    fit();
+    new ResizeObserver(fit).observe(root);
+
+    // ---------- Player ----------
+    let current = 0;
+    let inView = false;
+    let userPaused = false;
+    let playToken = 0;
+
+    const setPlaying = () =>
+      root.classList.toggle(
+        "is-playing",
+        inView && !playerVideo.paused && !playerVideo.ended,
+      );
+
+    let playInFlight = false;
+    let lastPlayAttempt = 0;
+
+    const ensurePlaying = () => {
+      if (!inView || userPaused || document.hidden || playInFlight) return;
+      if (!playerVideo.getAttribute("src") && playerClips.length) {
+        playerVideo.poster = playerClips[current].poster;
+        playerVideo.src = playerClips[current].src;
+      }
+      playerVideo.muted = true;
+      if (playerVideo.paused && !playerVideo.ended) {
+        playInFlight = true;
+        lastPlayAttempt = performance.now();
+        const p = playerVideo.play();
+        if (p && typeof p.finally === "function") {
+          p.catch(() => {}).finally(() => {
+            playInFlight = false;
+            setPlaying();
+          });
+        } else {
+          playInFlight = false;
+        }
+      }
+    };
+
+    const playClip = (clip: PlayerClip) => {
+      userPaused = false;
+      cards.forEach((c) =>
+        c.classList.toggle("is-active", c.dataset.clip === clip.key),
+      );
+
+      const target = ++playToken;
+      playerVideo.pause();
+      playerVideo.preload = "auto";
+      playerVideo.muted = true;
+      playerVideo.poster = clip.poster;
+      playerVideo.src = clip.src;
+      if (progress) progress.style.setProperty("--p", "0");
+
+      const onReady = () => {
+        if (target !== playToken) return;
+        ensurePlaying();
+        setPlaying();
+      };
+      playerVideo.addEventListener("loadeddata", onReady, { once: true });
+      playerVideo.addEventListener("canplay", onReady, { once: true });
+      playerVideo.load();
+      ensurePlaying();
+      setPlaying();
+    };
+
+    const show = (index: number) => {
+      if (!playerClips.length) return;
+      current = (index + playerClips.length) % playerClips.length;
+      playClip(playerClips[current]);
+    };
+
+    const togglePlayer = () => {
+      if (playerVideo.paused) {
+        userPaused = false;
+        playerVideo.muted = true;
+        playerVideo.play().catch(() => {});
+      } else {
+        userPaused = true;
+        playerVideo.pause();
+      }
+      setPlaying();
+    };
+
+    player?.addEventListener("click", togglePlayer);
+    player?.addEventListener("keydown", (e) => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        togglePlayer();
+      }
+    });
+
+    playerVideo.addEventListener("ended", () => {
+      show(current + 1);
+    });
+    playerVideo.addEventListener("error", () => {
+      // Recover automatically if a clip ever hits a transient decode/load error
+      window.setTimeout(() => show(current + 1), 300);
+    });
+    playerVideo.addEventListener("play", setPlaying);
+    playerVideo.addEventListener("playing", setPlaying);
+    playerVideo.addEventListener("pause", setPlaying);
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const key = card.dataset.clip || "";
+        const playerIdx = playerClips.findIndex((c) => c.key === key);
+        card.classList.remove("is-picked");
+        void card.offsetWidth;
+        card.classList.add("is-picked");
+        if (playerIdx !== -1) {
+          if (playerIdx === current) {
+            userPaused = false;
+            playerVideo.currentTime = 0;
+            playerVideo.play().catch(() => {});
+            return;
+          }
+          show(playerIdx);
+          return;
+        }
+        const clip = clips.find((c) => c.key === key);
+        if (clip) {
+          const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+          playClip({
+            ...clip,
+            src: `${base}/videos/${clip.key}.mp4`,
+            poster: `${base}/videos/${clip.key}.jpg`,
+          });
+        }
+      });
+    });
+
+    // ---------- Card videos: only the card at the centre of the arc plays ----------
+    // Every other card just shows its poster thumbnail. A card that leaves the centre
+    // drops its video source so it goes back to the poster and frees the decoder.
+    const shown = new Array(cards.length).fill(false);
+    let centerIdx = -1;
+    const syncCardVideo = (i: number) => {
+      const v = cardVideos[i];
+      if (i === centerIdx && inView && !reduced) {
+        if (!v.getAttribute("src")) v.src = v.dataset.src || "";
+        v.play().catch(() => {});
+      } else if (v.getAttribute("src")) {
+        v.pause();
+        v.removeAttribute("src");
+        v.load(); // back to the poster
+      }
+    };
+
+    // ---------- Ring ----------
+    let rot = 0;
+    let speed = SPEED;
+    let hovering = false;
+    let enter = reduced ? Infinity : 0; // seconds into the entrance; Infinity = done
+    let last = 0;
+    let raf = 0;
+    let running = false;
+
+    const render = () => {
+      let nearest = -1;
+      let nearestA = Infinity;
+      cards.forEach((card, i) => {
+        let a = -36 + 18 * i + rot;
+        a = ((((a + 180) % 360) + 360) % 360) - 180;
+        if (Math.abs(a) < nearestA) {
+          nearestA = Math.abs(a);
+          nearest = i;
+        }
+        const visible = Math.abs(a) <= 75;
+        if (visible !== shown[i]) {
+          shown[i] = visible;
+          card.style.visibility = visible ? "visible" : "hidden";
+        }
+        // cards sunk into the fade can't be clicked
+        const live = Math.abs(a) <= 55;
+        if (card.dataset.live !== String(live)) {
+          card.dataset.live = String(live);
+          card.style.pointerEvents = live ? "auto" : "none";
+        }
+        if (!visible) return;
+        const r = (a * Math.PI) / 180;
+        const x = CX + R * Math.sin(r) - W / 2;
+        const y = CY - R * Math.cos(r) - H / 2;
+        if (enter === Infinity) {
+          card.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${a.toFixed(2)}deg)`;
+          card.style.opacity = "1";
+          return;
+        }
+        const m = easeOut(
+          clamp01((enter - ENTER_STAGGER * (Math.abs(a) / 60)) / ENTER),
+        );
+        card.style.transform =
+          `translate(${x.toFixed(1)}px,${(y + 260 * (1 - m)).toFixed(1)}px) rotate(${a.toFixed(2)}deg) ` +
+          `perspective(900px) rotateY(${(88 * (1 - m)).toFixed(1)}deg)`;
+        card.style.opacity = m < 0.02 ? "0" : "1";
+      });
+      if (nearest !== centerIdx) {
+        const prev = centerIdx;
+        centerIdx = nearest;
+        if (prev !== -1) syncCardVideo(prev);
+        syncCardVideo(centerIdx);
+      }
+      if (progress && playerVideo.duration)
+        progress.style.setProperty(
+          "--p",
+          (playerVideo.currentTime / playerVideo.duration).toFixed(4),
+        );
+    };
+
+    const frame = (now: number) => {
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      if (!reduced) {
+        speed += ((hovering ? SLOW : SPEED) - speed) * Math.min(1, dt * 4);
+        rot += dt * speed;
+      }
+      if (enter !== Infinity) {
+        enter += dt;
+        if (enter > ENTER + ENTER_STAGGER * 1.25 + 0.1) enter = Infinity;
+      }
+      if (
+        inView &&
+        !userPaused &&
+        !document.hidden &&
+        playerVideo.paused &&
+        !playerVideo.ended &&
+        !playInFlight &&
+        now - lastPlayAttempt > 500
+      ) {
+        ensurePlaying();
+      }
+      render();
+      if (running) raf = requestAnimationFrame(frame);
+    };
+
+    root.addEventListener("pointerover", (e) => {
+      hovering = !!(e.target as Element).closest("[data-arc-card]");
+    });
+    root.addEventListener("pointerleave", () => (hovering = false));
+
+    // Cards wait hidden (entrance at 0) until the arc first comes into view.
+    render();
+
+    // Resume automatically when returning to a backgrounded tab (e.g. after HMR reload)
+    const resumeIfVisible = () => {
+      if (document.hidden) return;
+      ensurePlaying();
+      if (centerIdx !== -1) syncCardVideo(centerIdx);
+      setPlaying();
+    };
+    document.addEventListener("visibilitychange", resumeIfVisible);
+    window.addEventListener("focus", resumeIfVisible);
+
+    new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView && !running) {
+          running = true;
+          last = 0;
+          raf = requestAnimationFrame(frame);
+          ensurePlaying();
+        } else if (!inView) {
+          if (running) {
+            running = false;
+            cancelAnimationFrame(raf);
+          }
+          playerVideo.pause();
+        }
+        cards.forEach((_, i) => syncCardVideo(i));
+        setPlaying();
+      },
+      { threshold: 0.05 },
+    ).observe(root);
+  });
+</script>

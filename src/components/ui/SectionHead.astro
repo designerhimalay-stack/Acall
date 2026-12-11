@@ -1,0 +1,98 @@
+---
+/**
+ * Shared section header: pill badge, large heading and lead, in the style of the
+ * "Why AptaCall" header. Optional `accent` renders after the title in italic serif
+ * brand blue (as in the hero). Tone "dark" is for sections on the night/navy background.
+ * Use the `lead` slot when the lead contains links.
+ */
+interface Props {
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  lead?: string;
+  id?: string;
+  align?: "center" | "left";
+  tone?: "light" | "dark";
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  accent,
+  lead,
+  id,
+  align = "center",
+  tone = "light",
+  class: className = "",
+} = Astro.props;
+const dark = tone === "dark";
+const centred = align === "center";
+const hasLeadSlot = Astro.slots.has("lead");
+---
+
+<div
+  class:list={[
+    "flex flex-col",
+    centred ? "mx-auto max-w-[1000px] items-center text-center" : "items-start text-left",
+    className,
+  ]}
+>
+  <span
+    class:list={[
+      "reveal flex h-10 items-center gap-[6px] rounded-[48px] border px-5 text-[16px] leading-[17.6px]",
+      dark
+        ? "border-white/12 bg-white/[0.06] text-white shadow-[inset_0_0_20px_rgba(90,209,255,0.14)]"
+        : "border-[#dadce0] bg-[#f2f3f4] text-ink shadow-[inset_0_0_20px_rgba(36,89,201,0.15)]",
+    ]}
+  >
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="17"
+      viewBox="0 0 24 23"
+      class={dark ? "text-cyan" : "text-brand"}
+      fill="currentColor"
+    >
+      <path d="M12 0.8l3.3 6.9 7.5 1-5.5 5.2 1.4 7.5L12 17.7l-6.7 3.7 1.4-7.5L1.2 8.7l7.5-1L12 0.8z"></path>
+    </svg>
+    {eyebrow}
+  </span>
+
+  <h2
+    id={id}
+    class:list={[
+      "reveal mt-5 text-[36px] leading-[40px] font-medium tracking-[-0.72px] text-balance tablet:text-[52px] tablet:leading-[58px] tablet:tracking-[-1.04px] desktop:text-[60px] desktop:leading-[66px] desktop:tracking-[-1.2px]",
+      dark ? "text-white" : "text-ink",
+    ]}
+    style="--reveal-delay:80ms"
+  >
+    {title}
+    {
+      accent && (
+        <span
+          class:list={[
+            "font-serif font-normal tracking-[-0.02em] italic",
+            dark ? "text-cyan" : "text-brand",
+          ]}
+        >
+          {accent}
+        </span>
+      )
+    }
+  </h2>
+
+  {
+    (lead || hasLeadSlot) && (
+      <p
+        class:list={[
+          "reveal mt-6 max-w-[750px] text-[16px] leading-[25.6px] text-pretty tablet:text-[18px] tablet:leading-[27px]",
+          dark ? "text-white/65" : "text-slate",
+        ]}
+        style="--reveal-delay:160ms"
+      >
+        {hasLeadSlot ? <slot name="lead" /> : lead}
+      </p>
+    )
+  }
+</div>

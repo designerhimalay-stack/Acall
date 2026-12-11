@@ -1,0 +1,33 @@
+---
+/**
+ * The AptaCall "wave" mark: a row of rounded vertical bars.
+ * size="sm"  -> 4 bars, 2px wide, 2px gap, heights 6/12/8/4   (eyebrow pills)
+ * size="logo"-> 5 bars, 4px wide, 2.5px gap, heights 8/22/14/18/7 (nav + footer logo)
+ * Colour comes from `currentColor`, so set text-* on a parent.
+ */
+interface Props {
+  size?: "sm" | "logo";
+  class?: string;
+}
+const { size = "sm", class: className = "" } = Astro.props;
+
+const config = {
+  sm: { w: 2, gap: 2, r: 1, heights: [6, 12, 8, 4], box: [14, 12] },
+  logo: { w: 4, gap: 2.5, r: 2, heights: [8, 22, 14, 18, 7], box: [30, 22] },
+}[size];
+---
+
+<span
+  class:list={["inline-flex shrink-0 items-center", className]}
+  style={`gap:${config.gap}px;width:${config.box[0]}px;height:${config.box[1]}px`}
+  aria-hidden="true"
+>
+  {
+    config.heights.map((h) => (
+      <span
+        class="block bg-current"
+        style={`width:${config.w}px;height:${h}px;border-radius:${config.r}px`}
+      />
+    ))
+  }
+</span>

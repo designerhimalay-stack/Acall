@@ -1,0 +1,46 @@
+---
+/**
+ * Pill button/link: height 48px, padding 0 26px, radius 999px,
+ * label 15px / 500 / 18px, letter-spacing -0.075px.
+ *
+ * variant="white" -> bg #fff, text #0a2540, layered blue glow shadow   (hero/footer "Start free")
+ * variant="glass" -> bg white/10, text #fff, 1px inner white ring       (hero/footer "See how it works")
+ * variant="dark"  -> bg #0b0c14, text #fff, blue glow shadow            (nav "Start free" on light nav)
+ *
+ * Hover: a faint dot-matrix texture fades in and the button lifts 1px.
+ */
+interface Props {
+  href: string;
+  variant?: "white" | "glass" | "dark";
+  class?: string;
+}
+const { href, variant = "white", class: className = "" } = Astro.props;
+
+const variantClass = {
+  white:
+    "bg-white text-ink shadow-[0_1px_2px_0_rgba(10,37,64,0.06),0_10px_22px_-12px_rgba(36,89,201,0.5),0_12px_24px_-14px_rgba(125,184,255,0.5)] [--dot:rgba(36,89,201,0.22)]",
+  glass:
+    "bg-white/10 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.22)] [--dot:rgba(255,255,255,0.28)]",
+  dark: "bg-deep text-white shadow-[0_1px_2px_0_rgba(11,12,20,0.25),0_10px_22px_-12px_rgba(36,89,201,0.5),0_12px_24px_-14px_rgba(125,184,255,0.5)] [--dot:rgba(255,255,255,0.18)]",
+}[variant];
+---
+
+<a
+  href={href}
+  class:list={[
+    "group relative inline-flex h-12 shrink-0 items-center justify-center overflow-clip rounded-full px-[26px] transition-transform duration-300 ease-out-soft hover:-translate-y-px",
+    variantClass,
+    className,
+  ]}
+>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 ease-smooth group-hover:opacity-100"
+    style="background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 6px 6px;"
+  ></span>
+  <span
+    class="relative text-[15px] leading-[18px] font-medium tracking-[-0.075px] whitespace-pre"
+  >
+    <slot />
+  </span>
+</a>

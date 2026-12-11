@@ -1,0 +1,40 @@
+---
+/**
+ * Interlude: one full screen (100svh) between the hero and the sphere ring, ready for new
+ * content. Put it inside the content area below.
+ *
+ * How the height works without touching the background:
+ * - The hero's sky is one screen plus its fade zone (300px phone, 360px from 810px), and
+ *   the fade into the page colour happens in that zone.
+ * - This section is only (one screen - fade) tall, and its content area reaches up over
+ *   the fade zone. So the content area starts exactly where the hero's first screen ends
+ *   and ends exactly where the sphere ring starts: one screen, with the sky fade still
+ *   running through its top part and the page colour below.
+ * - The fade sizes here must match --fade in Hero.astro.
+ */
+---
+
+<section aria-label="Interlude" class="interlude relative z-[2]">
+  <!-- Content area: exactly one screen tall, full width (content adds its own side padding) -->
+  <div class="interlude-area absolute inset-x-0 bottom-0 flex h-svh flex-col items-center justify-center">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .interlude {
+    height: max(0px, calc(100svh - 300px));
+  }
+  @media (min-width: 810px) {
+    .interlude {
+      height: max(0px, calc(100svh - 360px));
+    }
+  }
+  /* Let clicks through to the hero where the area is empty. */
+  .interlude-area {
+    pointer-events: none;
+  }
+  .interlude-area > :global(*) {
+    pointer-events: auto;
+  }
+</style>

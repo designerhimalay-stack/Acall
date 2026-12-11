@@ -1,0 +1,161 @@
+---
+/**
+ * Industries: pill cards on a very soft sky wash, then the integrations card
+ * (id="integrations") with a calm grid of logo tiles.
+ */
+import { Image } from "astro:assets";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import { industries, integrations, links } from "@/data/sections";
+import waGlyph from "@/assets/brands/whatsapp-glyph.svg?raw";
+import gmail from "@/assets/logos/integrations/gmail.png";
+import googleCalendar from "@/assets/logos/integrations/google-calendar.png";
+import googleMeet from "@/assets/logos/integrations/google-meet.png";
+import hubspot from "@/assets/logos/integrations/hubspot.png";
+import jobber from "@/assets/logos/integrations/jobber.png";
+import microsoftTeams from "@/assets/logos/integrations/microsoft-teams.jpg";
+import mindbody from "@/assets/logos/integrations/mindbody.png";
+import outlook from "@/assets/logos/integrations/outlook.png";
+import zohoCrm from "@/assets/logos/integrations/zoho-crm.jpg";
+
+// 24-viewBox line icons, one per industry key.
+const icons: Record<string, string> = {
+  barber:
+    '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>',
+  beauty: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15v4M17 17h4"/>',
+  car: '<path d="M5 17H3.5a1 1 0 0 1-1-1v-3.2a2 2 0 0 1 .4-1.2L5 8.6A2 2 0 0 1 6.6 7.8h8.2a2 2 0 0 1 1.5.7l2.7 3 2 .6a1.4 1.4 0 0 1 1 1.3V16a1 1 0 0 1-1 1H19"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6M3 12h17"/>',
+  clinic:
+    '<path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
+  coaching:
+    '<circle cx="12" cy="12" r="9.5"/><path d="m15.8 8.2-1.6 4.9a1.8 1.8 0 0 1-1.1 1.1l-4.9 1.6 1.6-4.9a1.8 1.8 0 0 1 1.1-1.1z"/>',
+  cpa: '<rect x="4.5" y="2.5" width="15" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 14.5h.01M12 14.5h.01M16 14.5v3.5M8 18h.01M12 18h.01"/>',
+  dentists:
+    '<path d="M12 5.5C10.2 3.6 7.6 3 5.6 4.1 3 5.6 3 9.1 4.2 12.2c.9 2.4 1.3 5 1.8 7.4.3 1.4 2.2 1.5 2.6.1l1.2-4.2c.4-1.3 2.1-1.3 2.4 0l1.2 4.2c.4 1.4 2.3 1.3 2.6-.1.5-2.4.9-5 1.8-7.4C21 9.1 21 5.6 18.4 4.1c-2-1.1-4.6-.5-6.4 1.4Z"/>',
+  education:
+    '<path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.6 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0z"/><path d="M22 10v6M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/>',
+  financial: '<path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+  fitness: '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M10 21v-6h4v6"/>',
+  law: '<path d="m16 16 3-8 3 8c-.9.6-1.9 1-3 1s-2.1-.4-3-1Z"/><path d="m2 16 3-8 3 8c-.9.6-1.9 1-3 1s-2.1-.4-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+};
+
+const logos: Record<string, ImageMetadata> = {
+  "google-calendar": googleCalendar,
+  outlook,
+  "google-meet": googleMeet,
+  gmail,
+  "microsoft-teams": microsoftTeams,
+  hubspot,
+  "zoho-crm": zohoCrm,
+  jobber,
+  mindbody,
+};
+---
+
+<section
+  id="industries"
+  aria-labelledby="industries-title"
+  class="relative isolate overflow-hidden px-3 py-24 tablet:px-8 tablet:py-32"
+>
+  <div class="ind-wash pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="mx-auto max-w-[1200px]">
+    <SectionHead
+      id="industries-title"
+      eyebrow={industries.eyebrow}
+      title={industries.titleBefore + " "}
+      accent={industries.titleAfter}
+      lead={industries.lead}
+    />
+
+    <ul class="mt-14 grid gap-[14px] md:grid-cols-2 desktop:grid-cols-4!">
+      {
+        industries.items.map((item, i) => (
+          <li
+            class="reveal flex items-center gap-[14px] rounded-[40px] bg-white p-3 pr-6 shadow-[inset_0_-2px_0_rgba(10,37,64,0.04),0_1px_2px_rgba(10,37,64,0.04)] transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_-2px_0_rgba(10,37,64,0.04),0_12px_32px_-16px_rgba(10,37,64,0.14)] md:rounded-[66px]"
+            style={`--reveal-delay:${(i % 4) * 60}ms`}
+          >
+            <span class="grid size-16 shrink-0 place-items-center rounded-full bg-brand-50 text-brand">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={icons[item.key]}
+              />
+            </span>
+            <span class="min-w-0">
+              <span class="block text-[17px] leading-[22px] font-medium text-ink">{item.title}</span>
+              <span class="mt-0.5 block text-[13.5px] leading-[19px] text-muted">{item.body}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="reveal mt-8 text-center text-[15px] text-muted">{industries.more}</p>
+
+    <!-- Integrations -->
+    <div
+      id="integrations"
+      class="reveal relative mt-16 grid scroll-mt-24 grid-cols-[minmax(0,1fr)] items-center gap-10 overflow-hidden rounded-[32px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),0_12px_32px_-16px_rgba(10,37,64,0.14)] tablet:p-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 lg:py-12 lg:pr-12 lg:pl-14"
+    >
+      <div class="relative">
+        <span class="inline-flex h-7 items-center rounded-full bg-brand-50 px-3 text-[13px] font-medium text-brand">
+          {integrations.eyebrow}
+        </span>
+        <h3 class="mt-4 text-[28px] leading-[34px] font-medium tracking-[-0.56px] text-ink tablet:text-[34px] tablet:leading-[40px] tablet:tracking-[-0.68px]">
+          {integrations.title}
+        </h3>
+        <p class="mt-4 max-w-[460px] text-[16px] leading-[26px] text-pretty text-slate">{integrations.lead}</p>
+        <a
+          href={links.integrations}
+          class="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white transition-colors hover:bg-navy"
+        >
+          {integrations.more}
+        </a>
+      </div>
+
+      <ul class="relative grid grid-cols-2 gap-3 rounded-[24px] bg-page p-4 sm:grid-cols-5 sm:gap-x-3 sm:gap-y-6 sm:p-6 tablet:p-8">
+        {
+          integrations.items.map((item) => (
+            <li class="flex items-center gap-3 sm:flex-col sm:gap-2 sm:text-center">
+              <span class="grid size-14 shrink-0 place-items-center rounded-2xl sm:size-16 border border-line bg-white shadow-[0_1px_2px_rgba(10,37,64,0.04)] tablet:size-[68px]">
+                {item.key === "whatsapp" ? (
+                  <span
+                    class="grid size-9 place-items-center rounded-[10px] bg-[#25d366] p-[7px] [&_svg]:size-full [&_svg]:fill-white"
+                    set:html={waGlyph}
+                  />
+                ) : (
+                  <Image
+                    src={logos[item.key]}
+                    alt=""
+                    width={96}
+                    class="h-auto max-h-9 w-auto max-w-[48px] object-contain"
+                  />
+                )}
+              </span>
+              <span class="text-[12px] leading-[16px] text-slate">{item.title}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Very soft sky wash in brand tints, fading into the page at the top and bottom. */
+  .ind-wash {
+    background:
+      radial-gradient(48% 36% at 12% 18%, rgba(216, 244, 255, 0.5), transparent 70%),
+      radial-gradient(42% 34% at 88% 30%, rgba(234, 244, 255, 0.7), transparent 70%),
+      radial-gradient(50% 40% at 30% 78%, rgba(234, 244, 255, 0.6), transparent 70%),
+      radial-gradient(44% 36% at 82% 86%, rgba(216, 244, 255, 0.4), transparent 70%),
+      var(--color-page);
+    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  }
+</style>

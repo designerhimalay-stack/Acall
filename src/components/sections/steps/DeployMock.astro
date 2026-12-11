@@ -1,0 +1,61 @@
+---
+/**
+ * Step 2 window: the chat widget on the left, the inbound phone number and its greeting on
+ * the right. The two chat messages pop in one after another when the step plays.
+ */
+import { steps } from "@/data/sections";
+
+const { chat, phone } = steps.screens;
+---
+
+<div class="flex h-full gap-3.5 bg-[#f7f9fc] px-5 pt-5">
+  <!-- Chat widget -->
+  <div class="flex w-[58%] flex-col overflow-hidden rounded-t-[14px] bg-white shadow-[0_18px_36px_-20px_rgba(10,37,64,0.35),0_0_0_1px_rgba(10,37,64,0.06)]">
+    <div class="flex items-center gap-2 bg-[linear-gradient(135deg,#2459c9,#4f86f7)] px-3 py-2.5 text-white">
+      <span class="relative grid size-[28px] shrink-0 place-items-center rounded-full bg-white/20 text-[10px] font-semibold">
+        {chat.initials}
+        <span class="absolute -right-px -bottom-px size-[8px] rounded-full border-2 border-[#3a6fe0] bg-[#34c759]"></span>
+      </span>
+      <span class="min-w-0 flex-1">
+        <span class="block truncate text-[11.5px] leading-[14px] font-semibold">{chat.title}</span>
+        <span class="block text-[9.5px] leading-[12px] text-white/80">Online</span>
+      </span>
+    </div>
+
+    <div class="flex flex-1 flex-col gap-2 bg-[#f7f9fc] px-2.5 py-3 text-[11px] leading-[15.5px]">
+      <p class="st-pop max-w-[92%] self-start rounded-[12px] rounded-bl-[4px] bg-white px-2.5 py-2 text-ink shadow-[0_0_0_1px_rgba(10,37,64,0.06)]" style="--d:0.25s">
+        {chat.greeting}
+      </p>
+      <p class="st-pop max-w-[85%] self-end rounded-[12px] rounded-br-[4px] bg-brand px-2.5 py-2 text-white" style="--d:0.9s">
+        {chat.reply}
+      </p>
+    </div>
+
+    <div class="flex items-center gap-2 border-t border-line bg-white px-2.5 py-2">
+      <span class="min-w-0 flex-1 truncate text-[10px] text-faint">{chat.placeholder}</span>
+      <span class="grid size-[24px] shrink-0 place-items-center rounded-full bg-brand text-white">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l-.1 6.5L15 12 3.3 13.9z"></path></svg>
+      </span>
+    </div>
+  </div>
+
+  <!-- Phone number + greeting -->
+  <div class="flex min-w-0 flex-1 flex-col gap-3">
+    <div class="rounded-[14px] bg-white p-3 shadow-[0_14px_30px_-20px_rgba(10,37,64,0.35),0_0_0_1px_rgba(10,37,64,0.06)]">
+      <span class="grid size-[28px] place-items-center rounded-[9px] bg-brand-50 text-brand">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>
+      </span>
+      <span class="mt-2.5 block text-[10.5px] leading-[13px] font-medium text-muted">{phone.numberTitle}</span>
+      <span class="mt-1 block text-[16px] leading-[20px] font-semibold tracking-[-0.2px] text-ink tabular-nums">{phone.number}</span>
+      <span class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-2 py-[3px] text-[10px] leading-[12px] font-medium text-brand">
+        <span class="size-[5px] rounded-full bg-brand"></span>
+        {phone.status}
+      </span>
+    </div>
+
+    <div class="rounded-[14px] bg-white p-3 shadow-[0_14px_30px_-20px_rgba(10,37,64,0.35),0_0_0_1px_rgba(10,37,64,0.06)]">
+      <span class="block text-[10.5px] leading-[13px] font-medium text-muted">{phone.voiceTitle}</span>
+      <p class="mt-2 text-[10.5px] leading-[14.5px] text-ink">{phone.greeting} {phone.greeting2}</p>
+    </div>
+  </div>
+</div>

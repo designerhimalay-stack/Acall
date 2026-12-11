@@ -1,0 +1,310 @@
+---
+/**
+ * Clinic dashboard, drawn on a fixed 1440 x 750 canvas and scaled to fit by the parent.
+ * Layout: white sidebar, light grey workspace with top bar, greeting row, four stat
+ * cards, an appointments list and a stacked bar chart; the bottom fades to white.
+ */
+import Icon from "@/components/dashboard/Icon.astro";
+import type { IconName } from "@/components/dashboard/icons";
+import { dashboard as d } from "@/data/dashboard";
+
+const navIcons: IconName[] = [
+  "grid",
+  "messages",
+  "phone-outgoing",
+  "calendar",
+  "calendar-check",
+  "users",
+  "user",
+  "briefcase",
+  "tag",
+  "pin",
+  "activity",
+  "users",
+  "bot",
+  "book",
+  "plug",
+  "sliders",
+  "zap",
+];
+const navWithChevron = new Set(["Conversations", "AI Agents", "Agent Knowledge", "Integrations"]);
+
+const statIcons: IconName[] = ["message-square", "calendar-check", "users", "user"];
+
+// "Dec 10, 2026, 9:00 AM at Health Care Clinic - Main" -> date, time, place
+const appointments = d.upcoming.map((a, i) => {
+  const [stamp, place = ""] = a.when.split(" at ");
+  const parts = stamp.split(", ");
+  const time = parts.pop() ?? "";
+  const initials = (s: string) =>
+    s
+      .split(" ")
+      .map((w) => w[0])
+      .join("")
+      .slice(0, 2);
+  return {
+    ...a,
+    date: parts.join(", "),
+    time,
+    place: place.replace("Health Care Clinic - ", ""),
+    initial: a.name[0],
+    providerInitials: initials(a.with),
+    tone: i % 2 === 0 ? "bg-[#0b1430] text-white" : "bg-[#3f7d20] text-white",
+  };
+});
+
+// Last eight days of the 30-day series (Dec 02 - Dec 09).
+const conversations = [6, 5, 7, 6, 8, 6, 7, 9];
+const bookings = [4, 6, 5, 5, 6, 7, 6, 7];
+const newPatients = [2, 3, 2, 2, 3, 2, 3, 3];
+const days = ["Dec 02", "Dec 03", "Dec 04", "Dec 05", "Dec 06", "Dec 07", "Dec 08", "Dec 09"];
+const HIGHLIGHT = 2;
+const PLOT = 186; // px from baseline to the tallest bar
+const maxTotal = Math.max(...conversations.map((c, i) => c + bookings[i] + newPatients[i]));
+const px = (v: number) => Math.round((v / maxTotal) * PLOT);
+const bars = days.map((day, i) => ({
+  day,
+  conv: px(conversations[i]),
+  book: px(bookings[i]),
+  cap: px(newPatients[i]),
+  on: i === HIGHLIGHT,
+}));
+---
+
+<div
+  class="dash relative flex h-[750px] w-[1440px] overflow-hidden bg-[#f3f4f8] text-[15px] text-[#0b0f1a] select-none"
+  aria-hidden="true"
+>
+  <!-- Sidebar -->
+  <aside class="relative w-[250px] shrink-0 bg-white px-3">
+    <div class="flex h-[132px] items-center gap-3 pb-[17px]">
+      <span
+        class="grid size-[52px] place-items-center rounded-full bg-[#0b1430] text-[#7db8ff] shadow-[0_6px_14px_-6px_rgba(11,20,48,0.6)]"
+      >
+        <Icon name="phone-call" size={22} stroke={2} />
+      </span>
+      <span class="text-[18px] leading-none font-semibold tracking-[-0.02em] whitespace-nowrap">{d.workspace}</span>
+    </div>
+    <div class="h-px bg-[#e6e7eb]"></div>
+    <ul class="mt-[25px] flex flex-col gap-5">
+      {
+        d.nav.map((label, i) => (
+          <li
+            class:list={[
+              "flex h-9 items-center gap-[10px] rounded-xl px-[14px] text-[17px] tracking-[-0.01em]",
+              i === 0 ? "bg-[#f3f4f8] font-medium text-[#0b0f1a]" : "text-[#2d3340]",
+            ]}
+          >
+            <Icon
+              name={navIcons[i] ?? "grid"}
+              size={20}
+              stroke={1.6}
+              class={i === 0 ? "text-[#2050ff]" : "text-[#4b5260]"}
+            />
+            <span class="flex-1">{label}</span>
+            {navWithChevron.has(label) && (
+              <Icon name="chevron-down" size={16} stroke={1.8} class="text-[#4b5260]" />
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </aside>
+
+  <!-- Workspace -->
+  <section class="relative flex-1">
+    <!-- Top bar -->
+    <div class="absolute top-6 right-[60px] left-[58px] flex h-10 items-center">
+      <span class="flex h-10 items-center gap-2.5 rounded-full bg-[#fafbfe] pr-4 pl-1.5 text-[17px] font-medium shadow-[0_1px_2px_rgba(11,15,26,0.04)]">
+        <span class="grid size-7 place-items-center rounded-full bg-[#e9eeff] text-[#2050ff]">
+          <Icon name="building" size={15} stroke={1.8} />
+        </span>
+        {d.workspace}
+        <Icon name="chevron-down" size={16} stroke={2} />
+      </span>
+      <span class="ml-auto flex h-10 w-[355px] items-center gap-2.5 rounded-full bg-[#fafbfe] px-4 text-[16px] text-[#8a909c] shadow-[0_1px_2px_rgba(11,15,26,0.04)]">
+        <Icon name="search" size={20} stroke={1.6} class="text-[#4b5260]" />
+        Search
+      </span>
+      <span class="ml-[17px] grid size-10 place-items-center rounded-full bg-[#fafbfe] text-[#3d4454] shadow-[0_1px_2px_rgba(11,15,26,0.04)]">
+        <Icon name="bell" size={20} stroke={1.6} />
+      </span>
+      <span class="ml-4 grid size-10 place-items-center rounded-full bg-[#0c1f73] text-[13px] font-semibold text-white ring-2 ring-white">
+        HC
+      </span>
+    </div>
+
+    <!-- Greeting row -->
+    <div class="absolute top-[112px] left-[58px]">
+      <p class="text-[26px] leading-[32px] font-semibold tracking-[-0.02em]">{d.title}</p>
+      <p class="mt-1.5 text-[15px] text-[#6b7280]">{d.range}</p>
+    </div>
+    <div class="absolute top-[117px] right-[60px] flex gap-4">
+      <span class="flex h-11 items-center gap-2 rounded-full bg-[#fafbfe] px-6 text-[16px] font-medium shadow-[0_1px_2px_rgba(11,15,26,0.05)]">
+        <Icon name="refresh" size={17} stroke={1.8} />
+        {d.switchRole}
+      </span>
+      <span class="flex h-11 items-center gap-2 rounded-full bg-[linear-gradient(180deg,#3d6bff_0%,#2050ff_55%,#1236c9_100%)] px-6 text-[16px] font-medium text-white shadow-[0_0_0_3px_rgba(32,80,255,0.18),0_8px_18px_-8px_rgba(32,80,255,0.8),inset_0_1px_0_rgba(255,255,255,0.3)]">
+        <Icon name="plus" size={18} stroke={2} />
+        {d.newAppointment}
+      </span>
+    </div>
+
+    <!-- Stat cards -->
+    <div class="absolute top-[185px] right-[60px] left-[58px] grid grid-cols-4 gap-5">
+      {
+        d.stats.map((s, i) => (
+          <div class="h-[113px] rounded-2xl bg-white px-5 pt-[20px]">
+            <div class="flex items-center justify-between text-[15px] text-[#4b5260]">
+              {s.label}
+              <Icon name="maximize" size={15} stroke={1.8} class="text-[#6b7280]" />
+            </div>
+            <div class="mt-[15px] flex items-center gap-3">
+              <span class="grid size-10 place-items-center rounded-full border border-[#eceef2] text-[#0b0f1a]">
+                <Icon name={statIcons[i]} size={18} stroke={1.7} />
+              </span>
+              <span class="text-[30px] leading-none font-semibold tracking-[-0.03em]">{s.value}</span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Appointments -->
+    <div class="absolute top-[319px] left-[58px] h-[460px] w-[526px] rounded-2xl bg-[#fbfbfd] p-5">
+      <div class="flex items-center gap-2.5">
+        <span class="grid size-[52px] place-items-center rounded-full border border-[#eceef2] bg-white text-[#2050ff]">
+          <Icon name="calendar-check" size={22} stroke={1.8} />
+        </span>
+        <span class="flex-1">
+          <span class="block text-[19px] leading-[24px] font-semibold tracking-[-0.01em]">{d.upcomingTitle}</span>
+          <span class="block text-[15px] text-[#6b7280]">{d.upcomingSub}</span>
+        </span>
+        <span class="grid size-8 place-items-center rounded-full border border-[#eceef2] bg-white">
+          <Icon name="search" size={16} stroke={1.8} />
+        </span>
+        <span class="ml-1.5 grid size-8 place-items-center rounded-full border border-[#eceef2] bg-white">
+          <Icon name="filter" size={15} stroke={1.8} />
+        </span>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-[13px]">
+        {
+          appointments.map((a) => (
+            <div class="rounded-[14px] bg-white px-4 pt-[17px] pb-4 shadow-[0_1px_2px_rgba(11,15,26,0.04),0_6px_16px_-10px_rgba(11,15,26,0.12)]">
+              <div class="flex items-start gap-2.5">
+                <span class:list={["grid size-10 place-items-center rounded-full text-[19px] font-semibold", a.tone]}>
+                  {a.initial}
+                </span>
+                <span class="flex-1">
+                  <span class="block text-[17px] leading-[22px] font-medium">{a.name}</span>
+                  <span class="block text-[15px] text-[#6b7280]">with {a.with}</span>
+                </span>
+                <span class="grid size-8 place-items-center rounded-full bg-[#e9eeff] text-[12px] font-semibold text-[#2050ff] ring-2 ring-white">
+                  {a.providerInitials}
+                </span>
+              </div>
+              <div class="mt-4 grid grid-cols-3 pl-[50px] text-[12px] text-[#6b7280]">
+                <span>
+                  Date
+                  <span class="mt-1 block text-[14px] font-medium text-[#0b0f1a]">{a.date}</span>
+                </span>
+                <span>
+                  Time
+                  <span class="mt-1 block text-[14px] font-medium text-[#0b0f1a]">{a.time}</span>
+                </span>
+                <span>
+                  Location
+                  <span class="mt-1 block text-[14px] font-medium text-[#0b0f1a]">{a.place}</span>
+                </span>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Trends -->
+    <div class="absolute top-[319px] left-[604px] h-[326px] w-[526px] rounded-2xl bg-white p-5">
+      <div class="flex items-center gap-2.5">
+        <span class="grid size-[52px] place-items-center rounded-full border border-[#eceef2] text-[#2050ff]">
+          <Icon name="bar-chart" size={22} stroke={2.4} />
+        </span>
+        <span class="flex-1">
+          <span class="block text-[19px] leading-[24px] font-semibold tracking-[-0.01em]">{d.trendsTitle}</span>
+          <span class="block text-[15px] text-[#6b7280]">Per day, last 8 days</span>
+        </span>
+        <span class="flex h-9 items-center gap-1.5 rounded-full border border-[#eceef2] px-3.5 text-[15px]">
+          Daily
+          <Icon name="chevron-down" size={15} stroke={2} />
+        </span>
+        <span class="ml-2.5 grid size-8 place-items-center rounded-full border border-[#eceef2]">
+          <Icon name="download" size={15} stroke={1.8} />
+        </span>
+      </div>
+
+      <div class="absolute right-5 bottom-[25px] left-5 h-[210px]">
+        <div class="absolute inset-x-0 bottom-[20px] flex items-end justify-between px-[3px]">
+          {
+            bars.map((b) => (
+              <div class="flex w-[32px] flex-col overflow-hidden rounded-t-[10px] rounded-b-[4px]">
+                <span
+                  class={b.on ? "bg-[#9fd8ff]" : "bg-[#d4e2ff]"}
+                  style={`height:${b.cap}px`}
+                />
+                <span
+                  class={b.on ? "bg-[#4d8cf5]" : "bg-[#e1ecfe]"}
+                  style={`height:${b.book}px`}
+                />
+                <span
+                  class={b.on ? "bg-[linear-gradient(180deg,#2f6fe6_0%,#2050ff_100%)]" : "bg-[#e9f0fe]"}
+                  style={`height:${b.conv}px`}
+                />
+              </div>
+            ))
+          }
+        </div>
+        <div class="absolute inset-x-0 bottom-0 flex justify-between text-[12px] text-[#6b7280]">
+          {bars.map((b) => <span class="w-[38px] text-center whitespace-nowrap">{b.day.slice(4)}</span>)}
+        </div>
+
+        <!-- Tooltip on the highlighted day -->
+        <div class="absolute top-[8px] left-[173px] w-[134px] rounded-[10px] bg-[#03081b] px-3 py-2.5 text-[12px] text-[#c9cfdb] shadow-[0_10px_24px_-10px_rgba(3,8,27,0.6)]">
+          <p class="mb-1 text-[11px] text-[#8a93a6]">{days[HIGHLIGHT]}</p>
+          <p class="flex items-center gap-1.5">
+            <span class="size-1.5 rounded-full bg-[#2f6fe6]"></span>Conversations
+            <span class="ml-auto text-[13px] font-medium text-white">{conversations[HIGHLIGHT]}</span>
+          </p>
+          <p class="mt-1 flex items-center gap-1.5">
+            <span class="size-1.5 rounded-full bg-[#4d8cf5]"></span>Bookings
+            <span class="ml-auto text-[13px] font-medium text-white">{bookings[HIGHLIGHT]}</span>
+          </p>
+          <p class="mt-1 flex items-center gap-1.5">
+            <span class="size-1.5 rounded-full bg-[#9fd8ff]"></span>New patients
+            <span class="ml-auto text-[13px] font-medium text-white">{newPatients[HIGHLIGHT]}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Channels (peeks in under the chart, fading out) -->
+    <div class="absolute top-[666px] left-[604px] h-[140px] w-[526px] rounded-2xl bg-white p-5">
+      <div class="flex items-center gap-2.5">
+        <span class="grid size-[52px] place-items-center rounded-full border border-[#eceef2] text-[#2050ff]">
+          <Icon name="zap" size={22} stroke={1.8} />
+        </span>
+        <span class="flex-1">
+          <span class="block text-[19px] leading-[24px] font-semibold tracking-[-0.01em]">{d.channelsTitle}</span>
+          <span class="block text-[15px] text-[#6b7280]">What's live for patients right now</span>
+        </span>
+        <span class="flex h-9 items-center rounded-full border border-[#eceef2] px-3.5 text-[15px]">{d.plans}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Soft fade into white along the bottom edge -->
+  <div
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-[150px] bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.85)_62%,#fff_100%)]"
+  >
+  </div>
+</div>

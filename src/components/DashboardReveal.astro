@@ -1,0 +1,440 @@
+---
+/**
+ * Product dashboard stage, directly after the hero (its top overlaps the hero's horizon).
+ * Size: 1166 x 613 at 1440px (850 x 448 at 1024,
+ * 330 x 178 at 390), a 6px frosted rim, corner radius ~4.1% of the width.
+ * Scroll: the screen starts tilted back 20deg (perspective 1000px, centred) and
+ * flattens linearly as it rises. A live AI-call card slides up at the bottom right once
+ * the screen is nearly flat.
+ */
+import "@fontsource-variable/geist";
+import Button from "@/components/dashboard/Button.astro";
+import Icon from "@/components/dashboard/Icon.astro";
+import ProductDashboard from "@/components/dashboard/ProductDashboard.astro";
+import { hero } from "@/data/dashboard";
+import { brand } from "@/data/brand";
+
+interface Props {
+  /** Suffix for element ids, so the stage can appear more than once on a page. */
+  idSuffix?: string;
+  /** True when the stage sits directly after the hero and overlaps its horizon. */
+  afterHero?: boolean;
+  /** Keep only the background and an empty area the size of the stage. */
+  empty?: boolean;
+}
+const { idSuffix = "", afterHero = true, empty = false } = Astro.props;
+const formId = `call-me${idSuffix}`;
+const inputId = `call-me-number${idSuffix}`;
+
+const wave = [0.45, 0.9, 0.6, 1, 0.5, 0.8, 0.4];
+---
+
+<section
+  class:list={[
+    "dash-v1 relative isolate z-[1] overflow-x-clip",
+    !empty && "pt-10 pb-24 md:pt-16 md:pb-32",
+    afterHero && "-mt-[110px] tablet:-mt-[170px] desktop:-mt-[200px]",
+  ]}
+  aria-label={`${brand.name} dashboard`}
+>
+  <!-- Glow: only on the first stage right under the hero. Elsewhere the page colour
+       (bg-page) runs unbroken from the hero's bottom edge down. -->
+  {afterHero && !empty && (
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute top-[110px] left-0 -z-10 h-[640px] w-full tablet:top-[170px] desktop:top-[200px]"
+      style="background-image: linear-gradient(rgb(216, 244, 255) 0%, rgba(216, 244, 255, 0.55) 28%, rgba(216, 244, 255, 0) 70%);"
+    >
+    </div>
+  )}
+
+  <!-- empty: one full viewport of background below the hero's horizon, no content -->
+  {empty ? (
+    <div
+      aria-hidden="true"
+      class:list={[
+        afterHero
+          ? "h-[calc(110px+100svh)] tablet:h-[calc(170px+100svh)] desktop:h-[calc(200px+100svh)]"
+          : "h-svh",
+        "relative",
+      ]}
+    >
+      <!-- Content for the empty section: one viewport tall, sitting just under the hero -->
+      <div class="absolute inset-x-0 bottom-0 h-svh">
+        <slot />
+      </div>
+    </div>
+  ) : (
+  <div class="dash-stage relative mx-auto" data-dash-stage>
+    <div class="relative [perspective:1000px]">
+      <div
+        class="dash-tilt relative origin-center will-change-transform"
+        style="transform: rotateX(var(--tilt, 0deg));"
+      >
+        <!-- Frosted rim, 6px -->
+        <div class="dash-frame p-[6px]" data-dash-frame>
+          <div class="dash-inner relative overflow-hidden bg-white" data-dash-fit>
+            <div class="absolute top-0 left-0 origin-top-left" data-dash-scale>
+              <ProductDashboard />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video call card: slides up at the bottom right -->
+      <figure
+        class="vcard relative z-10 mx-auto mt-8 w-[260px] md:absolute md:-right-[60px] md:-bottom-20 md:mt-0 md:w-[200px] lg:-right-[96px] lg:-bottom-[96px] lg:w-[250px]"
+      >
+        <div class="vcard-rim rounded-[30px] p-[6px]">
+          <div class="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[#0b1430]">
+            <!-- The AI agent on the line: ripple circles spreading out while it speaks -->
+            <div aria-hidden="true" class="vc-ai absolute inset-0">
+              <div class="vc-ripples absolute top-[34%] left-1/2 aspect-square w-[22%] -translate-x-1/2 -translate-y-1/2">
+                <span class="vc-ring vc-ring-static" style="--s:1.7"></span>
+                <span class="vc-ring vc-ring-static" style="--s:2.5"></span>
+                <span class="vc-ring vc-ripple"></span>
+                <span class="vc-ring vc-ripple" style="animation-delay:-0.8s"></span>
+                <span class="vc-ring vc-ripple" style="animation-delay:-1.6s"></span>
+                <span class="vc-ring vc-ripple" style="animation-delay:-2.4s"></span>
+              </div>
+            </div>
+
+            <!-- Top row: live timer + AI badge -->
+            <div class="absolute inset-x-3 top-3 flex items-center justify-between">
+              <span class="flex h-7 items-center gap-1.5 rounded-full bg-black/35 px-2.5 text-[11px] font-semibold tracking-[0.06em] text-white ring-1 ring-white/15 backdrop-blur-md">
+                <span class="relative flex size-2">
+                  <span class="absolute inset-0 animate-ping rounded-full bg-[#ff5a5f] opacity-70"></span>
+                  <span class="relative size-2 rounded-full bg-[#ff5a5f]"></span>
+                </span>
+                LIVE
+                <span class="font-medium tracking-normal text-white/80 tabular-nums" data-vcard-timer>00:38</span>
+              </span>
+              <span class="flex h-7 items-center gap-1 rounded-full bg-white/15 px-2.5 text-[11px] font-medium text-white ring-1 ring-white/25 backdrop-blur-md">
+                <Icon name="sparkle" size={12} stroke={2} />
+                AI answering
+              </span>
+            </div>
+
+            <!-- Caller panel -->
+            <figcaption class="absolute inset-x-3 bottom-3 rounded-[18px] bg-white/14 p-3 ring-1 ring-white/25 backdrop-blur-xl">
+              <div class="flex items-center gap-2.5">
+                <span class="relative grid size-9 shrink-0 place-items-center rounded-full bg-brand text-white shadow-[0_6px_14px_-6px_rgba(32,80,255,0.9)]">
+                  <span class="absolute inset-0 animate-[pulse-ring_1.8s_ease-out_infinite] rounded-full bg-brand"></span>
+                  <Icon name="phone-call" size={16} class="relative" />
+                </span>
+                <span class="min-w-0 flex-1 leading-tight">
+                  <span class="block text-[14px] font-semibold text-white">{hero.incoming.label}</span>
+                  <span class="block text-[12.5px] text-white/75 tabular-nums">{hero.incoming.number}</span>
+                </span>
+                <span aria-hidden="true" class="flex h-6 items-center gap-[3px]">
+                  {
+                    wave.map((h, i) => (
+                      <span
+                        class="vcard-bar block w-[3px] rounded-full bg-white"
+                        style={`height:${Math.round(h * 22)}px;animation-delay:${(i * -0.17).toFixed(2)}s`}
+                      />
+                    ))
+                  }
+                </span>
+              </div>
+              <div class="mt-3 flex items-center gap-2" aria-hidden="true">
+                <span class="grid size-8 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/20">
+                  <Icon name="mic-off" size={14} />
+                </span>
+                <span class="h-1 flex-1 overflow-hidden rounded-full bg-white/20">
+                  <span class="vcard-progress block h-full w-2/5 rounded-full bg-white/80"></span>
+                </span>
+                <span class="grid size-8 place-items-center rounded-full bg-[#ff4d4f] text-white shadow-[0_6px_14px_-6px_rgba(255,77,79,0.9)]">
+                  <Icon name="phone-off" size={14} />
+                </span>
+              </div>
+            </figcaption>
+          </div>
+        </div>
+      </figure>
+
+      <!-- Call-me widget -->
+      <form
+        id={formId}
+        class="dash-float relative z-10 mx-auto mt-6 w-full max-w-[360px] rounded-[22px] border border-line bg-white/90 p-4 text-left shadow-(--shadow-float) backdrop-blur-xl md:absolute md:-bottom-14 md:left-0 md:mt-0 lg:-left-12"
+        data-float="1"
+        data-call-form
+        novalidate
+      >
+        <label
+          for={inputId}
+          class="block text-[0.875rem] leading-snug font-medium text-ink"
+        >
+          {hero.callMe.prompt}
+        </label>
+        <div class="mt-3 flex gap-2">
+          <input
+            id={inputId}
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder={hero.callMe.placeholder}
+            class="h-11 min-w-0 flex-1 rounded-xl border border-line bg-white px-3.5 text-[0.9375rem] text-ink placeholder:text-mute focus:border-brand focus:outline-none"
+            required
+          />
+          <Button
+            type="submit"
+            size="md"
+            iconLeft="phone-call"
+            class="rounded-xl!"
+          >
+            {hero.callMe.button}
+          </Button>
+        </div>
+      </form>
+    </div>
+
+    <p
+      class="mx-auto mt-8 max-w-[52ch] px-4 text-center text-[0.9375rem] text-mute md:mt-28"
+      data-reveal
+    >
+      {hero.dashboardCaption}
+    </p>
+  </div>
+  )}
+</section>
+
+<style>
+  .dash-stage {
+    /* Widths: 330 @390, 850 @1024, 1166 @1440 (max) */
+    width: calc(100vw - 60px);
+    max-width: 1166px;
+  }
+  @media (min-width: 768px) {
+    .dash-stage {
+      width: calc(100vw - 174px);
+    }
+  }
+  @media (min-width: 1280px) {
+    .dash-stage {
+      width: calc(100vw - 274px);
+    }
+  }
+
+  /* Frosted rim: white at 30% over whatever sits behind,
+     a brighter top edge, and a faint blue outline so it still reads on the light page. */
+  .dash-frame {
+    border-radius: var(--dash-r, 48px);
+    background: rgb(255 255 255 / 0.3);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.75),
+      inset 0 0 0 1px rgb(255 255 255 / 0.35),
+      0 0 0 1px rgb(125 184 255 / 0.28),
+      0 2px 4px rgb(11 15 26 / 0.04),
+      0 40px 80px -30px rgb(18 54 201 / 0.35);
+  }
+  .dash-inner {
+    border-radius: calc(var(--dash-r, 48px) - 6px);
+  }
+
+  /* Video card */
+  .vcard-rim {
+    background: rgb(255 255 255 / 0.4);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.8),
+      0 0 0 1px rgb(125 184 255 / 0.3),
+      0 30px 60px -24px rgb(11 20 48 / 0.55),
+      0 12px 24px -12px rgb(18 54 201 / 0.35);
+  }
+  /* AI on the line: ripple circles */
+  .vc-ai {
+    background:
+      radial-gradient(70% 55% at 50% 34%, rgb(36 89 201 / 0.55), transparent 70%),
+      linear-gradient(180deg, #0a1f4d 0%, #030a1f 100%);
+  }
+  .vc-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgb(90 209 255 / 0.85);
+  }
+  .vc-ring-static {
+    border-width: 1px;
+    border-color: rgb(216 244 255 / 0.12);
+    transform: scale(var(--s));
+  }
+  .vc-ripple {
+    opacity: 0;
+    animation: vc-ripple 3.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  }
+  @keyframes vc-ripple {
+    0% { transform: scale(0.35); opacity: 0; }
+    12% { opacity: 0.9; }
+    100% { transform: scale(3.1); opacity: 0; }
+  }
+  .vcard-bar {
+    transform-origin: center;
+    animation: vcard-bar 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes vcard-bar {
+    from {
+      transform: scaleY(0.35);
+      opacity: 0.6;
+    }
+    to {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+  .vcard-progress {
+    animation: vcard-progress 6s linear infinite;
+    transform-origin: left;
+  }
+  @keyframes vcard-progress {
+    from {
+      transform: scaleX(0.2);
+    }
+    to {
+      transform: scaleX(2.5);
+    }
+  }
+
+  /* Slide-up entrance (only when the script is running) */
+  [data-anim] .vcard {
+    opacity: 0;
+    transform: translate3d(0, 64px, 0) scale(0.94);
+    transition:
+      opacity 0.7s ease,
+      transform 1.1s var(--ease-soft);
+  }
+  [data-anim].is-live .vcard {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vcard-bar,
+    .vcard-progress,
+    .vc-ripple {
+      animation: none;
+    }
+    .vc-ripple {
+      opacity: 0.5;
+      transform: scale(1);
+    }
+    .vc-ripple ~ .vc-ripple {
+      display: none;
+    }
+  }
+
+  .dash-v1 {
+    --color-ink: #0b0f1a;
+    --color-line: #e4e6eb;
+    --color-brand: #2050ff;
+    --color-surface: #ffffff;
+    font-family:
+      "Geist Variable",
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      sans-serif;
+  }
+</style>
+
+<script>
+  const DESIGN_WIDTH = 1440;
+  const DESIGN_HEIGHT = 750;
+  const MAX_TILT = 20; // degrees at rest, flattens linearly to 0 while scrolling
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll<HTMLElement>("[data-dash-stage]").forEach((stage) => {
+    const frame = stage.querySelector<HTMLElement>("[data-dash-frame]");
+    const fit = stage.querySelector<HTMLElement>("[data-dash-fit]");
+    const scaler = stage.querySelector<HTMLElement>("[data-dash-scale]");
+    const tilt = stage.querySelector<HTMLElement>(".dash-tilt");
+    const floats = stage.querySelectorAll<HTMLElement>("[data-float]");
+    const timer = stage.querySelector<HTMLElement>("[data-vcard-timer]");
+    if (!frame || !fit || !scaler || !tilt) return;
+
+    // Scale the 1440 x 750 canvas to the available width; radius scales with it
+    // (48px at 1166px wide, ~4.1% of the width; 10px on phones).
+    const resize = () => {
+      const scale = fit.clientWidth / DESIGN_WIDTH;
+      scaler.style.transform = `scale(${scale})`;
+      fit.style.height = `${DESIGN_HEIGHT * scale}px`;
+      const fw = frame.offsetWidth;
+      const r = fw < 500 ? 10 : fw * (48 / 1166);
+      stage.style.setProperty("--dash-r", `${r.toFixed(1)}px`);
+    };
+    resize();
+    new ResizeObserver(resize).observe(fit);
+
+    // Live call timer on the video card.
+    let seconds = 38;
+    const tick = () => {
+      seconds++;
+      if (timer)
+        timer.textContent = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+    };
+
+    const goLive = () => {
+      if (stage.classList.contains("is-live")) return;
+      stage.classList.add("is-live");
+      if (!reduceMotion) window.setInterval(tick, 1000);
+    };
+    if (reduceMotion) {
+      goLive();
+      return;
+    }
+    stage.dataset.anim = "";
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      const top = stage.getBoundingClientRect().top;
+      // 0 while the screen's top sits ~86% down the viewport, 1 after rising ~78% of it.
+      const p = Math.min(Math.max((vh * 0.86 - top) / (vh * 0.78), 0), 1);
+      tilt.style.setProperty("--tilt", `${(MAX_TILT * (1 - p)).toFixed(2)}deg`);
+      floats.forEach((el) => {
+        const dir = Number(el.dataset.float || 0);
+        el.style.transform = `translate3d(0, ${((1 - p) * 40 * dir).toFixed(1)}px, 0)`;
+      });
+      if (p > 0.55) goLive();
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+  });
+
+  // The call-me form has no backend yet: validate and acknowledge locally.
+  document
+    .querySelectorAll<HTMLFormElement>("[data-call-form]")
+    .forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = form.querySelector<HTMLInputElement>("input[type=tel]");
+        if (!input) return;
+        const digits = input.value.replace(/\D/g, "");
+        input.setAttribute(
+          "aria-invalid",
+          digits.length < 7 ? "true" : "false",
+        );
+        input.classList.toggle("border-alert", digits.length < 7);
+        if (digits.length >= 7)
+          form.dispatchEvent(
+            new CustomEvent("call-request", {
+              detail: { phone: input.value },
+              bubbles: true,
+            }),
+          );
+      });
+    });
+</script>

@@ -1,0 +1,156 @@
+---
+/**
+ * "More than inbound": the first dark section. Three plan-style cards (outer frame with
+ * an inner night card holding icon, title, first sentence and a trial button) and a
+ * checklist below made from the rest of each item's copy. The middle card is highlighted.
+ * Copy comes from `beyond`, `links` and `closing` in the shared data file.
+ */
+import SectionHead from "@/components/ui/SectionHead.astro";
+import { beyond, links, closing } from "@/data/sections";
+import whatsappGlyph from "@/assets/brands/whatsapp-glyph.svg?raw";
+
+const [overage, outbound, whatsapp] = beyond.items;
+
+// Split a body into its first sentence and the remaining sentences.
+const sentences = (body: string) => body.match(/[^.]+\.(\s|$)/g)?.map((s) => s.trim()) ?? [body];
+const lead = (body: string) => sentences(body)[0];
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// Checklists: remaining sentences, or word-for-word fragments of the body where a
+// sentence is a list in itself.
+const outboundRest = sentences(outbound.body).slice(1);
+const outboundList = [
+  ...outboundRest[0]
+    .replace(/\.$/, "")
+    .split(/,\s*(?:and\s+)?/)
+    .map(cap),
+  ...outboundRest.slice(1),
+];
+
+const cards = [
+  {
+    title: overage.title,
+    desc: lead(overage.body),
+    list: sentences(overage.body).slice(1),
+    icon: "overage",
+  },
+  {
+    title: outbound.title,
+    desc: lead(outbound.body),
+    list: outboundList,
+    icon: "outbound",
+    featured: true,
+  },
+  {
+    title: whatsapp.title,
+    desc: whatsapp.body,
+    list: ["Same knowledge and booking rules", "Calls, chat, and email"],
+    icon: "whatsapp",
+  },
+];
+---
+
+<section id="beyond" class="relative isolate overflow-hidden px-3 pt-28 pb-20 tablet:px-8 tablet:pt-36" aria-labelledby="beyond-title">
+  <!-- Soft navy glow at the top -->
+  <div class="bp-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px]" aria-hidden="true"></div>
+
+  <div class="mx-auto max-w-[1200px]">
+    <SectionHead id="beyond-title" tone="dark" eyebrow={beyond.eyebrow} title={beyond.title}>
+      <Fragment slot="lead">
+        {beyond.lead.before}<a href={links.pricing} class="text-cyan underline-offset-4 hover:underline"
+          >{beyond.lead.link}</a
+        >{beyond.lead.after}
+      </Fragment>
+    </SectionHead>
+
+    <ul
+      class="mx-auto mt-14 grid max-w-[560px] grid-cols-1 gap-4 lg:max-w-none lg:grid-cols-3 lg:gap-y-0"
+      role="list"
+    >
+      {
+        cards.map((card, i) => (
+          <li
+            class:list={[
+              "reveal flex flex-col rounded-[24px] border lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-0 bg-white/[0.035] p-4 pb-6",
+              card.featured ? "border-cyan/30" : "border-white/[0.07]",
+            ]}
+            style={`--reveal-delay:${120 + i * 110}ms`}
+          >
+            <div class="relative isolate flex flex-col overflow-hidden rounded-[14px] border border-white/[0.06] bg-night p-5">
+              {card.featured && <div class="bp-card-glow pointer-events-none absolute -z-10" aria-hidden="true" />}
+
+              <span class="grid size-9 place-items-center rounded-[10px] bg-cyan text-night" aria-hidden="true">
+                {card.icon === "overage" && (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 15a8 8 0 1 1 16 0" />
+                    <path d="M12 15l3.5-4.5" />
+                    <path d="M4 19h16" />
+                    <path d="M18.5 4.5v4M16.5 6.5h4" />
+                  </svg>
+                )}
+                {card.icon === "outbound" && (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 2h6v6M22 2l-7 7" />
+                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+                  </svg>
+                )}
+                {card.icon === "whatsapp" && <span class="bp-wa size-[18px]" set:html={whatsappGlyph} />}
+              </span>
+
+              <h3 class="mt-5 text-[22px] leading-[28px] font-medium tracking-[-0.3px] text-white">{card.title}</h3>
+              <p class="mt-2 mb-6 text-[15px] leading-[23px] text-pretty text-white/60">{card.desc}</p>
+
+              <a
+                href={links.trial}
+                class:list={[
+                  "mt-auto flex h-11 w-full items-center justify-center rounded-full text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan",
+                  card.featured
+                    ? "bg-cyan text-night hover:bg-white"
+                    : "border border-white/15 text-white hover:bg-white/5",
+                ]}
+              >
+                {closing.button}
+              </a>
+            </div>
+
+            <ul class="mt-6 flex flex-col gap-3 self-start px-2" role="list">
+              {card.list.map((item) => (
+                <li class="flex gap-2.5 text-[14px] leading-[21px] text-white/75">
+                  <svg class="mt-[3.5px] shrink-0 text-cyan" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 12.5l5 5 10-11" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .bp-glow {
+    background:
+      radial-gradient(60% 70% at 50% 0%, rgba(36, 89, 201, 0.35), transparent 70%),
+      radial-gradient(35% 40% at 50% 0%, rgba(90, 209, 255, 0.1), transparent 70%);
+  }
+  .bp-card-glow {
+    top: -70px;
+    right: -60px;
+    width: 240px;
+    height: 200px;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgba(90, 209, 255, 0.28), rgba(36, 89, 201, 0.2) 55%, transparent);
+    filter: blur(28px);
+  }
+  .bp-wa :global(svg) {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+  .bp-wa :global(title) {
+    display: none;
+  }
+</style>
