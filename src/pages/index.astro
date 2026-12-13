@@ -2,10 +2,8 @@
 import Layout from "@/layouts/Layout.astro";
 import Nav from "@/components/Nav.astro";
 import Hero from "@/components/Hero.astro";
-import HeroInterlude from "@/components/HeroInterlude.astro";
-import CardArc from "@/components/CardArc.astro";
+import HeadlineScreen from "@/components/HeadlineScreen.astro";
 import DashboardReveal from "@/components/DashboardReveal.astro";
-import SphereRing from "@/components/SphereRing.astro";
 import RingCopy from "@/components/RingCopy.astro";
 import MorningHandoff from "@/components/MorningHandoff.astro";
 import TrustAbout from "@/components/TrustAbout.astro";
@@ -28,14 +26,11 @@ import SiteFooter from "@/components/sections/SiteFooter.astro";
   <Nav />
   <main class="relative">
     <Hero />
-    <HeroInterlude>
-      <CardArc />
-    </HeroInterlude>
-    <DashboardReveal empty>
-      <SphereRing>
+    <HeadlineScreen>
+      <div class="grid size-full place-items-center px-6">
         <RingCopy />
-      </SphereRing>
-    </DashboardReveal>
+      </div>
+    </HeadlineScreen>
     <MorningHandoff />
     <DashboardReveal idSuffix="-2" afterHero={false} />
     <TrustAbout />

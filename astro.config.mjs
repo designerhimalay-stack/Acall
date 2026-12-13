@@ -3,7 +3,10 @@ import { defineConfig } from "astro/config";
 
 import tailwindcss from "@tailwindcss/vite";
 
-const isGitHubPages = process.env.GITHUB_PAGES === "true";
+const isGitHubPages =
+  /** @type {{ process?: { env?: Record<string, string | undefined> } }} */ (
+    globalThis
+  ).process?.env?.GITHUB_PAGES === "true";
 
 // https://astro.build/config
 export default defineConfig({

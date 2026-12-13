@@ -1,16 +1,136 @@
 ---
 /**
- * Centre of the sphere ring: a two-line, four-word headline in the hero's style
- * (sans first line, italic serif accent second line).
+ * Headline that gets a screen to itself after the hero: a two-line, four-word headline in
+ * the hero's style (sans first line, italic serif accent second line).
+ *
+ * Reveal (once, when it scrolls into view; about 2.4s):
+ *   0.00s  "Any business," words rise from behind their masks, out of a soft blur
+ *   0.45s  "always answered." writes itself in, letter by letter
+ *   1.35s  a wave of light runs through those letters, like "never" in the hero
+ * The text is plain and fully visible until the script arms it, so no JS and reduced
+ * motion just show the headline.
  */
 import { ring } from "@/data/dashboard";
+
+const leadWords = ring.title.lead.split(" ");
+// letters grouped by word, numbered across the whole line
+let n = 0;
+const accentWords = ring.title.accent.split(" ").map((w) => [...w].map((ch) => ({ ch, j: n++ })));
 ---
 
 <h2
-  class="text-center text-[clamp(26px,3.4vw,48px)] leading-[1.02] font-medium tracking-[-0.04em] whitespace-nowrap text-ink"
+  class="rc text-center text-[clamp(26px,3.4vw,48px)] leading-[1.02] font-medium tracking-[-0.04em] whitespace-nowrap text-ink"
+  aria-label={`${ring.title.lead} ${ring.title.accent}`}
+  data-ring-copy
 >
-  {ring.title.lead}
-  <span class="block font-serif font-normal tracking-[-0.02em] text-brand italic">
-    {ring.title.accent}
+  <span aria-hidden="true">
+    {
+      leadWords.map((w, i) => (
+        <>
+          {i > 0 && " "}
+          <span class="rc-mask">
+            <span class="rc-word" style={`--i:${i}`}>
+              {w}
+            </span>
+          </span>
+        </>
+      ))
+    }
+    <span class="block font-serif font-normal tracking-[-0.02em] text-brand italic">
+      {
+        accentWords.map((letters, i) => (
+          <>
+            {i > 0 && " "}
+            <span class="rc-wordbox">
+              {letters.map(({ ch, j }) => (
+                <span class="rc-ch" style={`--j:${j}`}>
+                  {ch}
+                </span>
+              ))}
+            </span>
+          </>
+        ))
+      }
+    </span>
   </span>
 </h2>
+
+<style>
+  .rc-mask,
+  .rc-word,
+  .rc-wordbox,
+  .rc-ch {
+    display: inline-block;
+  }
+  /* Masks let the words rise from below the line; a little room for descenders */
+  .rc-mask {
+    clip-path: inset(-30% -10% -0.18em -10%);
+  }
+
+  /* Armed by the script: hidden until it comes into view */
+  .rc.is-armed .rc-word,
+  .rc.is-armed .rc-ch {
+    opacity: 0;
+  }
+  .rc.is-playing .rc-word {
+    animation: rc-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.1s) both;
+  }
+  .rc.is-playing .rc-ch {
+    animation:
+      rc-write 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(0.45s + var(--j) * 0.035s) both,
+      rc-light 0.9s ease-out calc(1.35s + var(--j) * 0.045s) both;
+  }
+
+  @keyframes rc-rise {
+    0% {
+      opacity: 0;
+      transform: translateY(105%) rotate(4deg);
+      filter: blur(6px);
+    }
+    35% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
+  }
+  @keyframes rc-write {
+    from {
+      opacity: 0;
+      transform: translateY(0.3em) scale(0.92);
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
+  }
+  @keyframes rc-light {
+    40% {
+      color: #5ad1ff;
+      text-shadow: 0 0 18px rgba(90, 209, 255, 0.55);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-ring-copy]").forEach((el) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Already on screen when the script runs (e.g. a reload part-way down): leave it as is.
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) return;
+    el.classList.add("is-armed");
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.classList.add("is-playing");
+        io.disconnect();
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+  });
+</script>

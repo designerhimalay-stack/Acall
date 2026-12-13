@@ -1,0 +1,21 @@
+---
+/**
+ * Headline screen: the section right after the hero. One full screen of page colour that
+ * tucks up under the hero's sky fade (by 110 / 170 / 200px at phone / tablet / desktop)
+ * and centres its content in the screen below that. Holds RingCopy
+ * ("Any business, always answered.").
+ */
+import { brand } from "@/data/brand";
+---
+
+<section
+  class="relative isolate z-[1] -mt-[110px] overflow-x-clip tablet:-mt-[170px] desktop:-mt-[200px]"
+  aria-label={`${brand.name} headline`}
+>
+  <div class="relative h-[calc(110px+100svh)] tablet:h-[calc(170px+100svh)] desktop:h-[calc(200px+100svh)]">
+    <!-- Content: one screen tall, sitting just under the hero -->
+    <div class="absolute inset-x-0 bottom-0 h-svh">
+      <slot />
+    </div>
+  </div>
+</section>

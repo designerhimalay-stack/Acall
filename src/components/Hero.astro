@@ -2,7 +2,8 @@
 /**
  * Hero: dark "sky" with the animated dot field and the headline copy. The sky fills the
  * whole first screen; only below the fold does it fade (with a soft blur over the dots)
- * into the page colour. The product dashboard follows directly below (DashboardReveal).
+ * into the page colour. Split layout from 1200px: copy on the left, the looping video
+ * player (HeroPlayer) on the right; below that the player sits under the copy.
  *
  * Opening animation (about 3s, once per page load, armed in Layout.astro as html.intro):
  *   0.35s  film letterbox bars pull away
@@ -14,23 +15,24 @@
  *   0.90s  a soft beam of light sweeps across the sky
  *   1.20s  lead text unblurs; 1.45s buttons rise; 2.25s "Start free" rings twice
  *   1.00s  nav drops in as a small circle and opens to full width, then its contents fade in
+ *   1.50s  the video player swings in and its screen opens (HeroPlayer)
  * The end state of every step is the normal page, so removing the classes changes nothing.
  */
 import Eyebrow from "@/components/shared/Eyebrow.astro";
 import Button from "@/components/shared/Button.astro";
 import { hero } from "@/data/sections";
 import DotField from "@/components/shared/DotField.astro";
+import HeroPlayer from "@/components/HeroPlayer.astro";
 ---
 
 <header id="top" data-hero class="relative flex w-full flex-col items-center overflow-clip">
   <!-- Sky -->
   <div
     data-hero-sky
-    class="hero-sky relative flex w-full flex-col items-center px-6 pt-[145px] pb-[156px] tablet:px-8 tablet:pt-[176px] tablet:pb-[184px] desktop:pt-[200px] desktop:pb-[208px]"
-    
+    class="hero-sky relative flex w-full flex-col items-center px-6 pt-[145px] pb-[156px] tablet:px-8 tablet:pt-[176px] tablet:pb-[184px] desktop:pt-[210px] desktop:pb-[208px]"
   >
     <!-- Backdrop -->
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-clip">
+    <div aria-hidden="true" class="hero-backdrop pointer-events-none absolute inset-x-0 top-0 overflow-clip">
       <!-- Intro: night veil that opens from the headline -->
       <div class="hero-veil absolute inset-0"></div>
       <div
@@ -53,39 +55,48 @@ import DotField from "@/components/shared/DotField.astro";
       </div>
     </div>
 
-    <!-- Hero copy -->
-    <div class="relative flex w-full max-w-[860px] flex-col items-center gap-6 desktop:gap-7">
-      <div data-intro="eyebrow"><Eyebrow tone="glass">Stop losing leads to voicemail</Eyebrow></div>
+    <div
+      class="relative grid w-full max-w-[860px] items-center gap-y-16 desktop:max-w-[1240px] desktop:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] desktop:gap-x-16"
+    >
+      <!-- Hero copy -->
+      <div class="relative flex w-full flex-col items-center gap-6 desktop:items-start desktop:gap-7">
+        <div data-intro="eyebrow"><Eyebrow tone="glass">Stop losing leads to voicemail</Eyebrow></div>
 
-      <h1
-        data-intro="title"
-        class="w-full text-center font-sans text-[40px] leading-[43.2px] font-medium tracking-[-0.04em] text-white tablet:text-[60px] tablet:leading-[61.2px] desktop:text-[76px] desktop:leading-[77.52px]"
-      >
-        <span class="hw"><span class="hw-in" style="--i:0">Evening</span></span>{" "}<span class="hw"
-          ><span class="hw-in" style="--i:1">callers,</span></span
-        ><br />{" "}<span class="hw"
-          ><span class="hw-in hw-never font-serif font-normal tracking-[-0.02em] text-brand-100 italic" style="--i:2"
-            >never</span
-          ></span
-        >{" "}<span class="hw"><span class="hw-in" style="--i:3">missed.</span></span>
-      </h1>
-
-      <div data-intro="lead" class="w-full max-w-[540px]">
-        <p
-          class="text-center text-[16px] leading-[25.6px] tracking-[-0.005em] text-brand-100 opacity-90 tablet:text-[18px] tablet:leading-[28.8px]"
+        <h1
+          data-intro="title"
+          class="w-full text-center font-sans text-[40px] leading-[43.2px] font-medium tracking-[-0.04em] text-white tablet:text-[60px] tablet:leading-[61.2px] desktop:text-left desktop:text-[clamp(56px,4.6vw,68px)] desktop:leading-[1.03]"
         >
-          {hero.lead}
-        </p>
+          <span class="hw"><span class="hw-in" style="--i:0">Evening</span></span>{" "}<span class="hw"
+            ><span class="hw-in" style="--i:1">callers,</span></span
+          ><br />{" "}<span class="hw"
+            ><span class="hw-in hw-never font-serif font-normal tracking-[-0.02em] text-brand-100 italic" style="--i:2"
+              >never</span
+            ></span
+          >{" "}<span class="hw"><span class="hw-in" style="--i:3">missed.</span></span>
+        </h1>
+
+        <div data-intro="lead" class="w-full max-w-[540px] desktop:max-w-[480px]">
+          <p
+            class="text-center text-[16px] leading-[25.6px] tracking-[-0.005em] text-brand-100 opacity-90 tablet:text-[18px] tablet:leading-[28.8px] desktop:text-left"
+          >
+            {hero.lead}
+          </p>
+        </div>
+
+        <div data-intro="cta" class="flex items-center justify-center gap-3 desktop:justify-start">
+          <span class="relative inline-flex" style="--i:0">
+            <span aria-hidden="true" class="cta-ring pointer-events-none absolute inset-0 rounded-full"></span>
+            <Button href="#start" variant="white">Start free</Button>
+          </span>
+          <span class="inline-flex" style="--i:1">
+            <Button href="#how-it-works" variant="glass">See how it works</Button>
+          </span>
+        </div>
       </div>
 
-      <div data-intro="cta" class="flex items-center justify-center gap-3">
-        <span class="relative inline-flex" style="--i:0">
-          <span aria-hidden="true" class="cta-ring pointer-events-none absolute inset-0 rounded-full"></span>
-          <Button href="#start" variant="white">Start free</Button>
-        </span>
-        <span class="inline-flex" style="--i:1">
-          <Button href="#how-it-works" variant="glass">See how it works</Button>
-        </span>
+      <!-- Looping video player -->
+      <div class="relative mx-auto w-full max-w-[620px] desktop:max-w-none">
+        <HeroPlayer />
       </div>
     </div>
   </div>
@@ -97,10 +108,15 @@ import DotField from "@/components/shared/DotField.astro";
 
 <style>
   /* Sky = one full screen plus the fade zone. The fade's stops are measured from the bottom
-     edge, so the first screen always stays blue and the fade starts just below the fold. */
+     edge, so the first screen always stays blue and the fade starts just below the fold.
+     The sky is drawn on the backdrop, which keeps that size even if the hero's content
+     makes the hero taller (on phones the player can run past the first screen). */
   .hero-sky {
     --fade: 300px;
     min-height: calc(100svh + var(--fade));
+  }
+  .hero-backdrop {
+    height: calc(100svh + var(--fade));
     background-image: linear-gradient(
       rgb(3, 10, 31) 0%,
       rgb(10, 31, 77) 36%,
