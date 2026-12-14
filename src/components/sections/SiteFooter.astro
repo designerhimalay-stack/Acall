@@ -9,8 +9,28 @@ import Logo from "@/components/shared/Logo.astro";
 import featuredBadge from "@/assets/logos/badge-featured.jpg";
 import { footer } from "@/data/sections";
 import { brand } from "@/data/brand";
+import { mobileBusinessTypes } from "@/data/nav";
 
 const [solutions, product, legal] = footer.columns;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const businessHref = Object.fromEntries(mobileBusinessTypes.map((b) => [b.label, b.href]));
+const productHref: Record<string, string> = {
+  Features: `${base}/features`,
+  Integrations: `${base}/#integrations`,
+  Pricing: `${base}/pricing`,
+  "AI Receptionist": `${base}/ai-receptionist`,
+  "AI Outbound": `${base}/ai-outbound-calling`,
+  "AI Bookings": `${base}/ai-appointment-booking`,
+  "AI Dispatch": `${base}/ai-dispatch`,
+  "Lead Qualification": `${base}/ai-lead-qualification`,
+  "AI Answering": `${base}/ai-answering-service`,
+  "AI Customer Service": `${base}/ai-customer-service`,
+  "After-Hours Answering": `${base}/after-hours-answering-service`,
+  "Inbound Call Handling": `${base}/inbound-call-handling`,
+  Blog: `${base}/blogs`,
+  FAQ: `${base}/faq`,
+  "Knowledge Base": `${base}/knowledge-base`,
+};
 
 const socials = [
   {
@@ -82,7 +102,7 @@ const linkClass =
           {
             solutions.links.map((l) => (
               <li>
-                <a href="#" class={linkClass}>
+                <a href={businessHref[l] ?? "#"} class={linkClass}>
                   {l}
                 </a>
               </li>
@@ -100,7 +120,7 @@ const linkClass =
           {
             product.links.map((l) => (
               <li>
-                <a href="#" class={linkClass}>
+                <a href={productHref[l] ?? "#"} class={linkClass}>
                   {l}
                 </a>
               </li>

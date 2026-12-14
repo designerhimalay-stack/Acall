@@ -105,26 +105,7 @@
 }
 
 @layer utilities {
-  /* Fade/slide-in on first view. Toggled by the observer in Layout.astro. */
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition:
-      opacity 0.8s var(--ease-out-soft),
-      transform 0.8s var(--ease-out-soft);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-  }
+  /* Entrances live in the "Assemble" block below (driven by Motion.astro). */
 }
 
 /* Incoming-call ring on the dashboard photo card. */
@@ -137,4 +118,136 @@
     transform: scale(1.9);
     opacity: 0;
   }
+}
+
+/* ------------------------------------------------------------------------------------
+ * Inner pages motion system (see docs/inner-pages-design.md). Driven by
+ * components/page/Motion.astro. Everything rests on its final, readable state when
+ * scripts don't run (no html.js) or motion is reduced.
+ * ---------------------------------------------------------------------------------- */
+
+/* Page transitions between pages of the site (browsers that support it). */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: 0.28s ease both vt-out;
+}
+::view-transition-new(root) {
+  animation: 0.45s cubic-bezier(0.22, 1, 0.36, 1) both vt-in;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Assemble: blocks (.reveal) and cards (.asm) enter from their own side and settle into
+   place. Motion.astro measures where each one sits and sets the start offset:
+   left of centre -> from the left, right of centre -> from the right, centred -> from
+   below; a slight tilt straightens as it lands. Siblings in [data-asm-group] follow one
+   another. Only the entrance is animated (fill "backwards"), so hover lifts still work.
+   No skeletons, no loaders. */
+html.js :is(.reveal, .asm):not(.is-in) {
+  opacity: 0;
+}
+html.js :is(.reveal, .asm).is-in {
+  animation: assemble 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--ad, var(--reveal-delay, 0ms)) backwards;
+}
+@keyframes assemble {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--ax, 0), var(--ay, 40px), 0) rotate(var(--ar, 0deg)) scale(0.96);
+    filter: blur(6px);
+  }
+  60% {
+    filter: blur(0);
+  }
+}
+/* Headlines: the line stays put and its words slide in from either side to the middle. */
+html.js .asm-text.is-in {
+  animation: none;
+}
+.asm-w {
+  display: inline-block;
+}
+html.js .is-in .asm-w {
+  animation: assemble-word 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--wd, 0s) backwards;
+}
+html.js :is(.reveal, .asm):not(.is-in) .asm-w {
+  opacity: 0;
+}
+@keyframes assemble-word {
+  from {
+    opacity: 0;
+    transform: translateX(var(--wx, 0));
+    filter: blur(10px);
+  }
+}
+
+/* Product visuals: their animations wait until the visual scrolls into view. */
+html.js [data-play]:not(.is-playing) *,
+html.js [data-play]:not(.is-playing)::before,
+html.js [data-play]:not(.is-playing)::after {
+  animation-play-state: paused !important;
+}
+
+/* Pointer light: a soft spot that follows the pointer inside a card. */
+.spot {
+  --mx: 50%;
+  --my: 0%;
+}
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    380px circle at var(--mx) var(--my),
+    var(--spot, rgb(36 89 201 / 0.07)),
+    transparent 60%
+  );
+}
+.spot:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  html.js :is(.reveal, .asm):not(.is-in),
+  html.js :is(.reveal, .asm):not(.is-in) .asm-w {
+    opacity: 1;
+  }
+  html.js :is(.reveal, .asm).is-in,
+  html.js .is-in .asm-w {
+    animation: none;
+  }
+  [data-play] *,
+  [data-play]::before,
+  [data-play]::after {
+    animation-delay: 0s !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Keyboard focus: one visible ring for every link, button, tab and field. */
+:where(a, button, input, summary, [role="tab"], [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+:where([data-hero-sky], .bg-night, .bg-deep) :where(a, button, input, summary):focus-visible {
+  outline-color: var(--color-cyan);
 }

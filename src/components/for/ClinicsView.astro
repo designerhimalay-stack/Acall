@@ -1,0 +1,267 @@
+---
+/**
+ * /for/clinics sections:
+ * - Night Hero: clinic.jpg + "7:10 AM. The clinic opens at 8." incoming call card + HIPAA badge
+ * - Interactive Specialty Care & HIPAA Guardrail Inspector (white band)
+ * - 3-Step < 10 min Setup + Lunch-break Parent Call + Action Dual Preview (page band)
+ * - IntegrationsBand (with Zapier) (white band)
+ * - 3 Clinic Scenarios + Related Guides (page band)
+ */
+import { Image } from "astro:assets";
+import PageHero from "@/components/page/PageHero.astro";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import CallMeWidget from "@/components/page/CallMeWidget.astro";
+import FeatureCard from "@/components/page/FeatureCard.astro";
+import IntegrationsBand from "@/components/page/IntegrationsBand.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import Button from "@/components/shared/Button.astro";
+import WaveGlyph from "@/components/shared/WaveGlyph.astro";
+import clinicPhoto from "@/assets/photos/industry/clinic.jpg";
+import {
+  clinicsHero as h,
+  clinicsTriage as tr,
+  clinicsWorkflow as wf,
+  clinicsIntegrations as integ,
+  clinicsScenarios as sc,
+  clinicsGuides,
+  clinicsLinks as links,
+} from "@/data/for-clinics";
+---
+
+<PageHero eyebrow={h.eyebrow} titleBefore={h.titleBefore} titleAccent={h.titleAccent} lead={h.lead} id="clinics-title">
+  <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
+    <Button href={links.trial} variant="white">{h.actions.trial}</Button>
+    <Button href={links.demo} variant="glass">{h.actions.demo}</Button>
+    <button
+      type="button"
+      data-focus-callme
+      class="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-white/16 bg-white/[0.04] px-5 text-[15px] font-medium text-brand-100 transition-colors hover:bg-white/10 hover:text-white"
+    >
+      <span class="size-2 rounded-full bg-cyan" aria-hidden="true"></span>
+      {h.actions.tryLive}
+    </button>
+  </div>
+
+  <CallMeWidget title={h.callMeTitle} />
+  <p class="mt-4 max-w-[500px] text-[13.5px] leading-[21px] text-brand-100/70">{h.marketLine} {h.proofLine}</p>
+
+  <div slot="visual" class="mx-auto w-full max-w-[490px]">
+    <div class="relative aspect-[3/4.35] overflow-hidden rounded-[28px] shadow-[0_50px_100px_-40px_rgba(3,10,31,0.85),0_0_0_1px_rgba(255,255,255,0.12)] tablet:aspect-[4/4.9] tablet:rounded-[32px]">
+      <Image
+        src={clinicPhoto}
+        alt="Clinician consulting with a patient at a clinic desk"
+        widths={[720, 1080, 1600]}
+        sizes="(min-width: 1200px) 860px, 140vw"
+        class="absolute inset-0 size-full object-cover object-[42%_20%]"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-night/90 via-night/15 to-night/30"></div>
+
+      <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 rounded-[16px] bg-night/85 px-3.5 py-2.5 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)] backdrop-blur-md">
+        <span class="text-[12.5px] font-medium">{h.visualCard.timeBanner}</span>
+        <span class="rounded-full bg-[#0a1f4d] px-2.5 py-0.5 font-mono text-[11px] font-medium text-cyan shadow-[inset_0_0_0_1px_rgba(90,209,255,0.35)]">HIPAA + BAA</span>
+      </div>
+
+      <div class="absolute inset-x-3 bottom-3 rounded-[24px] bg-white/95 p-4 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl tablet:inset-x-4 tablet:bottom-4">
+        <div class="flex items-center justify-between gap-2 border-b border-line pb-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="grid size-7 place-items-center rounded-full bg-brand text-white"><WaveGlyph /></span>
+            <p class="text-[12.5px] font-medium text-ink">{h.visualCard.clinicName}</p>
+          </div>
+          <span class="rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-medium text-positive">Live</span>
+        </div>
+        <p class="mt-3 rounded-[12px] bg-surface px-3 py-2 text-[13px] text-ink">“{h.visualCard.callerLine}”</p>
+        <p class="mt-2.5 flex items-center justify-between text-[12px] font-medium text-positive">
+          <span>{h.visualCard.outcome}</span>
+          <span class="font-mono text-[11px] text-muted">No clinical advice</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <ul slot="below" class="grid grid-cols-2 gap-x-5 gap-y-4 border-t border-ink/10 pt-6 tablet:gap-x-8 desktop:grid-cols-4">
+    {
+      h.checks.map((c) => (
+        <li class="flex items-start gap-2 text-[13px] leading-[18px] font-medium text-slate tablet:text-[13.5px]">
+          <svg aria-hidden="true" class="mt-px shrink-0 text-brand" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+          </svg>
+          {c}
+        </li>
+      ))
+    }
+  </ul>
+</PageHero>
+
+<!-- 1. Interactive Specialty & HIPAA Guardrail Inspector -->
+<PageSection id="practice-coverage" tone="white">
+  <SectionHead id="cl-triage-title" eyebrow={tr.eyebrow} title={tr.titleBefore} accent={tr.titleAccent} lead={tr.lead} />
+
+  <div data-cl-triage class="reveal mt-12 grid gap-5 lg:grid-cols-[1.25fr_0.85fr]">
+    <div class="rounded-[26px] bg-[#eef5ff] p-4 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.1)] tablet:p-6">
+      <div role="tablist" aria-label="Clinic specialties" class="flex flex-wrap gap-2">
+        {
+          tr.specialties.map((s, i) => (
+            <button
+              type="button"
+              role="tab"
+              data-cl-tab={i}
+              aria-selected={i === 0 ? "true" : "false"}
+              class="cursor-pointer rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors aria-[selected=true]:bg-ink aria-[selected=true]:text-white aria-[selected=false]:bg-white aria-[selected=false]:text-slate aria-[selected=false]:hover:text-ink"
+            >
+              {s.title}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        tr.specialties.map((s, i) => (
+          <div data-cl-panel={i} class:list={["mt-4 rounded-[20px] border border-line bg-white p-6", i !== 0 && "hidden"]}>
+            <h3 class="text-[21px] font-medium text-ink">{s.title}</h3>
+            <p class="mt-2 text-[15px] leading-[23px] text-slate">{s.body}</p>
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+              <div class="rounded-[14px] bg-[#f4f8ff] p-3.5">
+                <span class="font-mono text-[10.5px] font-medium text-brand uppercase">Approved script</span>
+                <p class="mt-1 text-[13.5px] leading-[20px] text-ink">{s.rule}</p>
+              </div>
+              <div class="rounded-[14px] bg-surface p-3.5">
+                <span class="font-mono text-[10.5px] font-medium text-muted uppercase">Clinical escalation</span>
+                <p class="mt-1 text-[13.5px] leading-[20px] text-ink">{s.escalation}</p>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- HIPAA + BAA dark highlight card -->
+    <aside class="flex flex-col justify-between rounded-[26px] bg-night p-6 text-white tablet:p-7">
+      <div>
+        <span class="inline-flex h-8 items-center rounded-full bg-cyan/15 px-3 text-[12px] font-medium text-cyan">
+          Compliance & Safety
+        </span>
+        <h3 class="mt-4 text-[22px] font-medium text-white">{tr.hipaaCard.title}</h3>
+        <p class="mt-2.5 text-[15px] leading-[23px] text-white/70">{tr.hipaaCard.body}</p>
+      </div>
+      <ul class="mt-6 grid grid-cols-2 gap-2">
+        {
+          tr.hipaaCard.badges.map((b) => (
+            <li class="rounded-[12px] bg-white/[0.06] px-3 py-2 text-[12.5px] font-medium text-white/90 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+              ✓ {b}
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </div>
+</PageSection>
+
+<!-- 2. How It Works + See It In Action -->
+<PageSection id="how">
+  <SectionHead id="cl-how-title" eyebrow={wf.eyebrow} title={wf.titleBefore} accent={wf.titleAccent} />
+
+  <ol data-asm-group class="mt-12 grid gap-4 desktop:grid-cols-3">
+    {
+      wf.steps.map((st) => (
+        <li class="asm rounded-[22px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_rgba(227,232,238,0.8)]">
+          <span class="inline-flex h-7 items-center rounded-full bg-brand-50 px-2.5 font-mono text-[11.5px] font-medium text-brand">
+            Step {st.num}
+          </span>
+          <h3 class="mt-4 text-[19px] font-medium text-ink">{st.title}</h3>
+          <p class="mt-2 text-[14.5px] leading-[22px] text-slate">{st.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="reveal mt-8 rounded-[24px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_var(--color-line)]">
+    <span class="inline-flex h-7 items-center rounded-full bg-brand-50 px-3 text-[12px] font-medium text-brand">
+      {wf.illustrativeExample.label}
+    </span>
+    <p class="mt-3 text-[17px] leading-[27px] font-medium text-ink">“{wf.illustrativeExample.body}”</p>
+  </div>
+
+  <!-- See it in action dual card -->
+  <div class="mt-20">
+    <SectionHead
+      id="cl-action-title"
+      eyebrow={wf.actionSection.eyebrow}
+      title={wf.actionSection.titleBefore}
+      accent={wf.actionSection.titleAccent}
+      size="md"
+    />
+
+    <div data-asm-group class="mt-12 grid gap-5 lg:grid-cols-2">
+      <article class="asm rounded-[24px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_var(--color-line)]">
+        <h3 class="text-[19px] font-medium text-ink">{wf.actionSection.sampleCall.title}</h3>
+        <p class="mt-2 text-[14.5px] text-slate">{wf.actionSection.sampleCall.body}</p>
+        <ul class="mt-4 space-y-2">
+          {
+            wf.actionSection.sampleCall.lines.map((l) => (
+              <li class="rounded-[12px] bg-surface px-3.5 py-2.5 text-[13.5px] text-ink">{l}</li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <article class="asm rounded-[24px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_var(--color-line)]">
+        <h3 class="text-[19px] font-medium text-ink">{wf.actionSection.chatDemo.title}</h3>
+        <p class="mt-2 text-[14.5px] text-slate">{wf.actionSection.chatDemo.body}</p>
+        <div class="mt-4 flex flex-col gap-2 text-[13.5px]">
+          <p class="max-w-[85%] self-end rounded-[14px] rounded-br-[4px] bg-brand px-3.5 py-2 text-white">
+            {wf.actionSection.chatDemo.visitor}
+          </p>
+          <p class="max-w-[85%] self-start rounded-[14px] rounded-bl-[4px] bg-surface px-3.5 py-2 text-ink">
+            {wf.actionSection.chatDemo.agent}
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</PageSection>
+
+<!-- 3. Integrations -->
+<IntegrationsBand
+  tone="white"
+  eyebrow={integ.eyebrow}
+  titleBefore={integ.titleBefore}
+  titleAccent={integ.titleAccent}
+  lead={integ.lead}
+  moreLabel="See all integrations"
+  moreHref={links.integrations}
+  items={integ.items}
+/>
+
+<!-- 4. Clinic Scenarios + Related Guides -->
+<PageSection id="scenarios">
+  <SectionHead id="cl-sc-title" eyebrow={sc.eyebrow} title={sc.titleBefore} accent={sc.titleAccent} />
+
+  <div data-asm-group class="mt-12 grid gap-4 desktop:grid-cols-3">
+    {
+      sc.items.map((item) => (
+        <FeatureCard icon="clinic" title={item.cite} body={`“${item.quote}”`} />
+      ))
+    }
+  </div>
+
+  <RelatedStrip links={clinicsGuides} />
+</PageSection>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-cl-triage]").forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-cl-tab]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-cl-panel]"));
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = tab.dataset.clTab;
+        tabs.forEach((t) => {
+          t.setAttribute("aria-selected", String(t.dataset.clTab === idx));
+        });
+        panels.forEach((p) => p.classList.toggle("hidden", p.dataset.clPanel !== idx));
+      });
+    });
+  });
+</script>

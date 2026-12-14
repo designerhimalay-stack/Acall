@@ -1,0 +1,57 @@
+---
+/**
+ * Features page. Three acts, like every inner page (docs/inner-pages-design.md):
+ * night hero, daylight chapters, night close (FAQ, call to action, footer).
+ * Copy: src/data/features.ts (verbatim from the Features page content).
+ */
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import FeaturesHero from "@/components/features/FeaturesHero.astro";
+import TrainSection from "@/components/features/TrainSection.astro";
+import ChannelsSection from "@/components/features/ChannelsSection.astro";
+import ChatSection from "@/components/features/ChatSection.astro";
+import VoiceSection from "@/components/features/VoiceSection.astro";
+import PlansSection from "@/components/features/PlansSection.astro";
+import OutboundSection from "@/components/features/OutboundSection.astro";
+import WhatsAppSection from "@/components/features/WhatsAppSection.astro";
+import BookingSection from "@/components/features/BookingSection.astro";
+import LocationsSection from "@/components/features/LocationsSection.astro";
+import IntegrationsSection from "@/components/features/IntegrationsSection.astro";
+import SecuritySection from "@/components/features/SecuritySection.astro";
+import BundleSection from "@/components/features/BundleSection.astro";
+import FaqSplit from "@/components/sections/FaqSplit.astro";
+import ClosingCta from "@/components/sections/ClosingCta.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { featuresMeta, featuresFaq } from "@/data/features";
+---
+
+<Layout title={featuresMeta.title} description={featuresMeta.description} intro={false}>
+  <Nav current="features" />
+  <main class="relative">
+    <FeaturesHero />
+    <div class="relative">
+      <div>
+        <TrainSection />
+        <ChannelsSection />
+        <ChatSection />
+        <VoiceSection />
+        <PlansSection />
+        <OutboundSection />
+        <WhatsAppSection />
+        <BookingSection />
+        <LocationsSection />
+        <IntegrationsSection />
+        <SecuritySection />
+        <BundleSection />
+      </div>
+      <!-- Night close -->
+      <div class="mt-10 overflow-clip rounded-t-[32px] bg-night tablet:mt-16 tablet:rounded-t-[48px]">
+        <FaqSplit data={featuresFaq} />
+        <ClosingCta />
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+  <ChatLauncher />
+</Layout>

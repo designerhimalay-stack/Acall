@@ -1,0 +1,270 @@
+---
+/**
+ * Body chapters for /ai-appointment-booking:
+ * 1. Interactive LiveSlotMatcher (white band)
+ * 2. Booking Rules Bento + 4-Step Flow + 9:40 PM Salon Spotlight (page band)
+ * 3. Where Bookings Go (IntegrationsBand + 3 Pillars) (night + white bands)
+ * 4. Where It Fits + Related Guides (white band)
+ */
+import { Image } from "astro:assets";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import FeatureCard from "@/components/page/FeatureCard.astro";
+import IntegrationsBand from "@/components/page/IntegrationsBand.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import salonPhoto from "@/assets/photos/work/industry-beauty.jpg";
+import {
+  slotMatcher as sm,
+  bookingCapabilities as cap,
+  bookingWorkflow as wf,
+  bookingDestinations as dest,
+  bookingFits as fits,
+  bookingGuides,
+  bookingLinks as links,
+} from "@/data/ai-booking";
+---
+
+<!-- 1. Interactive Service-to-Slot Matcher -->
+<PageSection id="slot-matcher" tone="white">
+  <SectionHead
+    id="matcher-title"
+    eyebrow={sm.eyebrow}
+    title={sm.titleBefore}
+    accent={sm.titleAccent}
+    lead={sm.lead}
+  />
+
+  <div data-bk-matcher class="reveal mt-12 rounded-[28px] bg-[#eef5ff] p-4 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.1)] tablet:p-7">
+    <div role="tablist" aria-label="Service types" class="flex flex-wrap gap-2">
+      {
+        sm.services.map((svc, i) => (
+          <button
+            type="button"
+            role="tab"
+            data-bk-tab={i}
+            aria-selected={i === 0 ? "true" : "false"}
+            class="cursor-pointer rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors aria-[selected=true]:bg-ink aria-[selected=true]:text-white aria-[selected=false]:bg-white aria-[selected=false]:text-slate aria-[selected=false]:hover:text-ink"
+          >
+            {svc.name}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      sm.services.map((svc, i) => (
+        <div
+          data-bk-panel={i}
+          class:list={[
+            "mt-5 grid gap-5 rounded-[22px] border border-line bg-white p-6 md:grid-cols-[1fr_1.15fr]",
+            i !== 0 && "hidden",
+          ]}
+        >
+          <div class="flex flex-col justify-between gap-4">
+            <div>
+              <span class="font-mono text-[11.5px] font-medium text-brand uppercase">{svc.channel}</span>
+              <h3 class="mt-1.5 text-[22px] font-medium text-ink">{svc.name}</h3>
+              <dl class="mt-4 space-y-2 text-[14px]">
+                <div class="flex justify-between gap-2 border-b border-line pb-2">
+                  <dt class="text-muted">Assigned provider</dt>
+                  <dd class="font-medium text-ink">{svc.provider}</dd>
+                </div>
+                <div class="flex justify-between gap-2 border-b border-line pb-2">
+                  <dt class="text-muted">Location / mode</dt>
+                  <dd class="font-medium text-ink">{svc.location}</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-muted">Calendar rule</dt>
+                  <dd class="font-mono text-[12px] text-brand">{svc.busyNote}</dd>
+                </div>
+              </dl>
+            </div>
+            <p class="rounded-[12px] bg-surface px-3.5 py-2.5 text-[13px] font-medium text-slate">
+              {svc.confirmNote}
+            </p>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-[18px] bg-[#f8fafc] p-5 shadow-[inset_0_0_0_1px_var(--color-line)]">
+            <div>
+              <p class="text-[12.5px] font-medium text-muted">Click an open slot to simulate booking:</p>
+              <div class="mt-3 grid gap-2 sm:grid-cols-3">
+                {svc.slots.map((slot, sIdx) => (
+                  <button
+                    type="button"
+                    data-bk-slot={slot}
+                    class:list={[
+                      "cursor-pointer rounded-[12px] border px-3 py-3 text-center text-[13.5px] font-medium transition-colors",
+                      sIdx === 0
+                        ? "border-brand bg-brand text-white"
+                        : "border-line bg-white text-ink hover:border-brand-200",
+                    ]}
+                  >
+                    {slot}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between gap-3 rounded-[14px] bg-positive-soft/75 px-4 py-3 text-[13px]">
+              <span class="font-medium text-ink">
+                Selected: <strong data-bk-chosen class="text-positive">{svc.slots[0]}</strong>
+              </span>
+              <span class="rounded-full bg-white px-2.5 py-0.5 text-[11.5px] font-medium text-positive">
+                Reschedule / cancel ready
+              </span>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</PageSection>
+
+<!-- 2. Capabilities Bento + 4-Step Flow + Salon Example -->
+<PageSection id="rules">
+  <SectionHead
+    id="rules-title"
+    eyebrow={cap.eyebrow}
+    title={cap.titleBefore}
+    accent={cap.titleAccent}
+    lead={cap.lead}
+  />
+
+  <div data-asm-group class="mt-14 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
+    {cap.items.map((it) => <FeatureCard icon={it.key} title={it.title} body={it.body} />)}
+  </div>
+
+  <div class="mt-20">
+    <SectionHead
+      id="bk-how-title"
+      eyebrow={wf.eyebrow}
+      title={wf.titleBefore}
+      accent={wf.titleAccent}
+      lead={wf.lead}
+      size="md"
+    />
+
+    <ol data-asm-group class="mt-12 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-4">
+      {
+        wf.steps.map((st) => (
+          <li class="asm rounded-[22px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_rgba(227,232,238,0.8)]">
+            <span class="inline-flex h-7 items-center rounded-full bg-brand-50 px-2.5 font-mono text-[11.5px] font-medium text-brand">
+              Step {st.num}
+            </span>
+            <h3 class="mt-4 text-[18px] font-medium text-ink">{st.title}</h3>
+            <p class="mt-2 text-[14.5px] leading-[22px] text-slate">{st.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="reveal mt-8 grid items-center gap-6 rounded-[26px] bg-white p-5 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_var(--color-line)] md:grid-cols-[260px_1fr] tablet:p-6">
+      <div class="relative aspect-[16/10] overflow-hidden rounded-[18px]">
+        <Image
+          src={salonPhoto}
+          alt="Salon stylist working with a client"
+          widths={[480, 800]}
+          sizes="260px"
+          class="size-full object-cover"
+        />
+        <span class="absolute top-2.5 left-2.5 rounded-full bg-night/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+          {wf.illustrativeExample.label}
+        </span>
+      </div>
+      <p class="text-[17px] leading-[27px] font-medium text-ink">“{wf.illustrativeExample.body}”</p>
+    </div>
+  </div>
+</PageSection>
+
+<!-- 3. Destinations Night Pillars + Integrations -->
+<div class="mx-2 overflow-clip rounded-[32px] bg-night tablet:mx-4 tablet:rounded-[48px]">
+  <PageSection id="destinations-pillars" tone="night" class="mx-0! rounded-none! py-20">
+    <SectionHead
+      id="dest-pillars-title"
+      tone="dark"
+      eyebrow={dest.eyebrow}
+      title={dest.titleBefore}
+      accent={dest.titleAccent}
+      lead={dest.lead}
+    />
+    <div data-asm-group class="mt-12 grid gap-4 desktop:grid-cols-3">
+      {dest.pillars.map((p) => <FeatureCard icon="availability" title={p.title} body={p.body} tone="dark" />)}
+    </div>
+  </PageSection>
+</div>
+
+<IntegrationsBand
+  eyebrow="Connected tools"
+  titleBefore="Calendars, CRMs, and"
+  titleAccent="field software."
+  lead="Google Calendar & Microsoft 365 stay your source of truth, with one-way CRM and field-tool sync on supported plans."
+  note="Plus outbound webhooks and custom HTTP tools when your stack uses another scheduler or practice system."
+  moreLabel="See integrations"
+  moreHref={links.integrations}
+  items={dest.tools}
+/>
+
+<!-- 4. Where It Fits + Related Guides -->
+<PageSection id="where-it-fits" tone="white">
+  <SectionHead id="bk-fits-title" eyebrow={fits.eyebrow} title={fits.titleBefore} accent={fits.titleAccent} />
+
+  <div data-asm-group class="mt-12 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
+    {
+      fits.items.map((item) => (
+        <a
+          href={item.href}
+          class="asm spot group flex flex-col justify-between rounded-[24px] bg-[#f8fafc] p-6 shadow-[inset_0_0_0_1px_var(--color-line)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_1px_var(--color-brand-200),0_16px_32px_-20px_rgba(10,37,64,0.2)]"
+        >
+          <div>
+            <h3 class="text-[19px] font-medium text-ink group-hover:text-brand">{item.title}</h3>
+            <p class="mt-2.5 text-[14.5px] leading-[22px] text-slate">{item.body}</p>
+          </div>
+          <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-brand">
+            See industry workflow
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+
+  <RelatedStrip links={bookingGuides} />
+</PageSection>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-bk-matcher]").forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-bk-tab]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-bk-panel]"));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = tab.dataset.bkTab;
+        tabs.forEach((t) => {
+          t.setAttribute("aria-selected", String(t.dataset.bkTab === idx));
+        });
+        panels.forEach((p) => p.classList.toggle("hidden", p.dataset.bkPanel !== idx));
+      });
+    });
+
+    panels.forEach((panel) => {
+      const slots = Array.from(panel.querySelectorAll<HTMLButtonElement>("[data-bk-slot]"));
+      const chosen = panel.querySelector<HTMLElement>("[data-bk-chosen]");
+      slots.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          slots.forEach((s) => {
+            const active = s === btn;
+            s.classList.toggle("border-brand", active);
+            s.classList.toggle("bg-brand", active);
+            s.classList.toggle("text-white", active);
+            s.classList.toggle("border-line", !active);
+            s.classList.toggle("bg-white", !active);
+            s.classList.toggle("text-ink", !active);
+          });
+          if (chosen) chosen.textContent = btn.dataset.bkSlot ?? "";
+        });
+      });
+    });
+  });
+</script>

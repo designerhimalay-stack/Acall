@@ -9,10 +9,14 @@ interface Props {
   eyebrow: string;
   title: string;
   accent?: string;
+  /** Text after the accent, back in the title style. */
+  after?: string;
   lead?: string;
   id?: string;
   align?: "center" | "left";
   tone?: "light" | "dark";
+  /** "lg" (default) or "md" for headers in a half-width column. */
+  size?: "lg" | "md";
   class?: string;
 }
 
@@ -20,15 +24,27 @@ const {
   eyebrow,
   title,
   accent,
+  after,
   lead,
   id,
   align = "center",
   tone = "light",
+  size = "lg",
   class: className = "",
 } = Astro.props;
 const dark = tone === "dark";
 const centred = align === "center";
 const hasLeadSlot = Astro.slots.has("lead");
+
+// Headline words assemble: each starts out to its side of the line's middle and slides in.
+const parts = [
+  ...title.split(" ").map((w) => ({ w, accent: false })),
+  ...(accent ? accent.split(" ").map((w) => ({ w, accent: true })) : []),
+  ...(after ? after.split(" ").map((w) => ({ w, accent: false })) : []),
+].filter((p) => p.w);
+const mid = (parts.length - 1) / 2;
+const wordStyle = (i: number) =>
+  `--wx:${Math.round((i - mid) * 30)}px;--wd:${(0.05 + Math.abs(i - mid) * 0.055).toFixed(2)}s`;
 ---
 
 <div
@@ -62,23 +78,26 @@ const hasLeadSlot = Astro.slots.has("lead");
   <h2
     id={id}
     class:list={[
-      "reveal mt-5 text-[36px] leading-[40px] font-medium tracking-[-0.72px] text-balance tablet:text-[52px] tablet:leading-[58px] tablet:tracking-[-1.04px] desktop:text-[60px] desktop:leading-[66px] desktop:tracking-[-1.2px]",
+      "reveal asm-text mt-5 text-[36px] leading-[40px] font-medium tracking-[-0.72px] text-balance",
+      size === "md"
+        ? "tablet:text-[44px] tablet:leading-[50px] tablet:tracking-[-0.9px] desktop:text-[48px] desktop:leading-[54px] desktop:tracking-[-1px]"
+        : "tablet:text-[52px] tablet:leading-[58px] tablet:tracking-[-1.04px] desktop:text-[60px] desktop:leading-[66px] desktop:tracking-[-1.2px]",
       dark ? "text-white" : "text-ink",
     ]}
     style="--reveal-delay:80ms"
   >
-    {title}
     {
-      accent && (
-        <span
-          class:list={[
-            "font-serif font-normal tracking-[-0.02em] italic",
-            dark ? "text-cyan" : "text-brand",
-          ]}
-        >
-          {accent}
-        </span>
-      )
+      parts.map((p, i) => (
+        <Fragment>
+          <span
+            class:list={["asm-w", p.accent && ["font-serif font-normal tracking-[-0.02em] italic", dark ? "text-cyan" : "text-brand"]]}
+            style={wordStyle(i)}
+          >
+            {p.w}
+          </span>
+          {i < parts.length - 1 && " "}
+        </Fragment>
+      ))
     }
   </h2>
 

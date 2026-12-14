@@ -1,0 +1,81 @@
+---
+/**
+ * Feature card: icon, title, body, optional visual (default slot, above the text) and
+ * optional footer slot. Slides in from its side of the row as it comes into view (see
+ * Motion.astro); a soft light follows the pointer and the card lifts 2px on hover.
+ *
+ * tone: "white" (on the page background), "mist" (on white bands), "dark" (night).
+ * layout: "stack" (icon above text) or "row" (icon beside text, compact lists).
+ */
+import FeatureIcon from "./FeatureIcon.astro";
+
+interface Props {
+  icon?: string;
+  title: string;
+  body?: string;
+  tone?: "white" | "mist" | "dark";
+  layout?: "stack" | "row";
+  class?: string;
+  bodyClass?: string;
+}
+const {
+  icon,
+  title,
+  body,
+  tone = "white",
+  layout = "stack",
+  class: className = "",
+  bodyClass = "",
+} = Astro.props;
+const dark = tone === "dark";
+const hasVisual = Astro.slots.has("default");
+// A card with a visual lets the visual carry it: no icon tile on top of a picture.
+const showIcon = icon && !hasVisual;
+---
+
+<article
+  class:list={[
+    "asm spot group relative flex flex-col overflow-hidden rounded-[24px] transition-[transform,box-shadow] duration-500 ease-out-soft hover:-translate-y-0.5 motion-reduce:transition-none",
+    dark
+      ? "bg-white/[0.04] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] [--spot:rgba(90,209,255,0.09)] hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]"
+      : tone === "mist"
+        ? "bg-[#f8fafc] shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1px_var(--color-brand-100),0_18px_40px_-24px_rgba(10,37,64,0.25)]"
+        : "bg-white shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_rgba(227,232,238,0.7)] hover:shadow-[0_1px_2px_rgba(10,37,64,0.04),0_18px_40px_-20px_rgba(10,37,64,0.22),inset_0_0_0_1px_var(--color-brand-100)]",
+    className,
+  ]}
+>
+  <div class="relative flex flex-1 flex-col p-6 tablet:p-7">
+    {hasVisual && (
+      <div class="mb-6 flex h-[200px] flex-col justify-center">
+        <slot />
+      </div>
+    )}
+    <div class:list={[layout === "row" ? "flex gap-4" : "flex flex-1 flex-col"]}>
+      {showIcon && <FeatureIcon name={icon} tone={dark ? "dark" : "light"} />}
+      <div class:list={[layout === "stack" && showIcon ? "mt-6" : ""]}>
+        <h3
+          class:list={[
+            "text-[18px] leading-[25px] font-medium tracking-[-0.27px] text-balance tablet:text-[19px] tablet:leading-[26px]",
+            dark ? "text-white" : "text-ink",
+          ]}
+        >
+          {title}
+        </h3>
+        {
+          body && (
+            <p
+              class:list={[
+                "mt-2.5 text-[15px] leading-[23.5px] text-pretty",
+                dark ? "text-white/60" : "text-slate",
+                bodyClass,
+              ]}
+            >
+              {body}
+            </p>
+          )
+        }
+        <slot name="footer" />
+      </div>
+    </div>
+  </div>
+</article>

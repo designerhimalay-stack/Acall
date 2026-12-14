@@ -67,11 +67,11 @@ const logos: Record<string, ImageMetadata> = {
       lead={industries.lead}
     />
 
-    <ul class="mt-14 grid gap-[14px] md:grid-cols-2 desktop:grid-cols-4!">
+    <ul data-asm-group class="mt-14 grid gap-[14px] md:grid-cols-2 desktop:grid-cols-4!">
       {
         industries.items.map((item, i) => (
           <li
-            class="reveal flex items-center gap-[14px] rounded-[40px] bg-white p-3 pr-6 shadow-[inset_0_-2px_0_rgba(10,37,64,0.04),0_1px_2px_rgba(10,37,64,0.04)] transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_-2px_0_rgba(10,37,64,0.04),0_12px_32px_-16px_rgba(10,37,64,0.14)] md:rounded-[66px]"
+            class="reveal spot relative flex items-center gap-[14px] overflow-hidden rounded-[40px] bg-white p-3 pr-6 shadow-[inset_0_-2px_0_rgba(10,37,64,0.04),0_1px_2px_rgba(10,37,64,0.04)] transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_-2px_0_rgba(10,37,64,0.04),0_12px_32px_-16px_rgba(10,37,64,0.14)] md:rounded-[66px]"
             style={`--reveal-delay:${(i % 4) * 60}ms`}
           >
             <span class="grid size-16 shrink-0 place-items-center rounded-full bg-brand-50 text-brand">
@@ -107,8 +107,19 @@ const logos: Record<string, ImageMetadata> = {
         <span class="inline-flex h-7 items-center rounded-full bg-brand-50 px-3 text-[13px] font-medium text-brand">
           {integrations.eyebrow}
         </span>
-        <h3 class="mt-4 text-[28px] leading-[34px] font-medium tracking-[-0.56px] text-ink tablet:text-[34px] tablet:leading-[40px] tablet:tracking-[-0.68px]">
-          {integrations.title}
+        <h3 class="reveal asm-text mt-4 text-[28px] leading-[34px] font-medium tracking-[-0.56px] text-ink tablet:text-[34px] tablet:leading-[40px] tablet:tracking-[-0.68px]">
+          {
+            integrations.title.split(" ").map((w, i, arr) => {
+              const mid = (arr.length - 1) / 2;
+              const st = `--wx:${Math.round((i - mid) * 24)}px;--wd:${(0.05 + Math.abs(i - mid) * 0.05).toFixed(2)}s`;
+              return (
+                <Fragment>
+                  <span class="asm-w" style={st}>{w}</span>
+                  {i < arr.length - 1 && " "}
+                </Fragment>
+              );
+            })
+          }
         </h3>
         <p class="mt-4 max-w-[460px] text-[16px] leading-[26px] text-pretty text-slate">{integrations.lead}</p>
         <a

@@ -1,0 +1,210 @@
+---
+/**
+ * /for/dentists sections:
+ * - Night Hero: dentist.jpg + "Incoming call (512) 555-0142" Saturday cleaning card
+ * - Empty-Chair Problem 4v4 Comparison (white band)
+ * - Dental Appointment Type Bento (6 types via FeatureCard + interactive rule preview) (page band)
+ * - 3-Step Setup + Saturday Morning Spotlight + New Patient Chat (white band)
+ * - IntegrationsBand + 3 Dental Scenarios + Related Guides
+ */
+import { Image } from "astro:assets";
+import PageHero from "@/components/page/PageHero.astro";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import CallMeWidget from "@/components/page/CallMeWidget.astro";
+import FeatureCard from "@/components/page/FeatureCard.astro";
+import IntegrationsBand from "@/components/page/IntegrationsBand.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import Button from "@/components/shared/Button.astro";
+import WaveGlyph from "@/components/shared/WaveGlyph.astro";
+import dentistPhoto from "@/assets/photos/industry/dentist.jpg";
+import {
+  dentistsHero as h,
+  dentistsProblem as prob,
+  dentistsCoverage as cov,
+  dentistsWorkflow as wf,
+  dentistsIntegrations as integ,
+  dentistsScenarios as sc,
+  dentistsGuides,
+  dentistsLinks as links,
+} from "@/data/for-dentists";
+---
+
+<PageHero eyebrow={h.eyebrow} titleBefore={h.titleBefore} titleAccent={h.titleAccent} lead={h.lead} id="dentists-title">
+  <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
+    <Button href={links.trial} variant="white">{h.actions.trial}</Button>
+    <Button href={links.demo} variant="glass">{h.actions.demo}</Button>
+    <button
+      type="button"
+      data-focus-callme
+      class="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-white/16 bg-white/[0.04] px-5 text-[15px] font-medium text-brand-100 transition-colors hover:bg-white/10 hover:text-white"
+    >
+      <span class="size-2 rounded-full bg-cyan" aria-hidden="true"></span>
+      {h.actions.tryLive}
+    </button>
+  </div>
+
+  <CallMeWidget title={h.callMeTitle} />
+  <p class="mt-4 max-w-[500px] text-[13.5px] leading-[21px] text-brand-100/70">{h.marketLine} {h.proofLine}</p>
+
+  <div slot="visual" class="mx-auto w-full max-w-[490px]">
+    <div class="relative aspect-[3/4.35] overflow-hidden rounded-[28px] shadow-[0_50px_100px_-40px_rgba(3,10,31,0.85),0_0_0_1px_rgba(255,255,255,0.12)] tablet:aspect-[4/4.9] tablet:rounded-[32px]">
+      <Image
+        src={dentistPhoto}
+        alt="Dentist greeting a patient in a bright dental suite"
+        widths={[720, 1080, 1600]}
+        sizes="(min-width: 1200px) 860px, 140vw"
+        class="absolute inset-0 size-full object-cover object-[42%_20%]"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-night/90 via-night/15 to-night/30"></div>
+
+      <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 rounded-[16px] bg-night/85 px-3.5 py-2.5 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)] backdrop-blur-md">
+        <span class="text-[12.5px] font-medium">HIPAA compliant</span>
+        <span class="rounded-full bg-[#0a1f4d] px-2.5 py-0.5 font-mono text-[11px] font-medium text-cyan shadow-[inset_0_0_0_1px_rgba(90,209,255,0.35)]">0 clinical advice</span>
+      </div>
+
+      <div class="absolute inset-x-3 bottom-3 rounded-[24px] bg-white/95 p-4 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl tablet:inset-x-4 tablet:bottom-4">
+        <div class="flex items-center justify-between gap-2 border-b border-line pb-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="grid size-7 place-items-center rounded-full bg-brand text-white"><WaveGlyph /></span>
+            <div>
+              <p class="text-[13px] font-medium text-ink">{h.visualCard.caller}</p>
+              <p class="text-[11px] text-muted">{h.visualCard.note}</p>
+            </div>
+          </div>
+          <span class="rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-medium text-positive">Booked</span>
+        </div>
+        <p class="mt-3 flex items-center justify-between text-[12.5px] font-medium text-ink">
+          <span>{h.visualCard.booked}</span>
+          <span class="font-mono text-[11px] text-brand">Reminder queued</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <ul slot="below" class="grid grid-cols-2 gap-x-5 gap-y-4 border-t border-ink/10 pt-6 tablet:gap-x-8 desktop:grid-cols-4">
+    {
+      h.checks.map((c) => (
+        <li class="flex items-start gap-2 text-[13px] leading-[18px] font-medium text-slate tablet:text-[13.5px]">
+          <svg aria-hidden="true" class="mt-px shrink-0 text-brand" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+          </svg>
+          {c}
+        </li>
+      ))
+    }
+  </ul>
+</PageHero>
+
+<!-- 1. Empty-chair problem -->
+<PageSection id="empty-chair" tone="white">
+  <SectionHead id="den-prob-title" eyebrow={prob.eyebrow} title={prob.titleBefore} accent={prob.titleAccent} />
+
+  <div data-asm-group class="mt-12 grid gap-5 lg:grid-cols-2">
+    <article class="asm rounded-[24px] border border-[#f5d5d5] bg-[#fffafa] p-7">
+      <h3 class="text-[20px] font-medium text-[#b42318]">{prob.withoutTitle}</h3>
+      <ul class="mt-5 space-y-3">
+        {
+          prob.without.map((item) => (
+            <li class="flex items-start gap-3 text-[15px] leading-[22px] text-slate">
+              <span aria-hidden="true" class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#fef2f2] text-[#dc2626]">✕</span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+
+    <article class="asm rounded-[24px] border border-brand-100 bg-[#f4f8ff] p-7">
+      <h3 class="text-[20px] font-medium text-ink">{prob.withTitle}</h3>
+      <ul class="mt-5 space-y-3">
+        {
+          prob.withPoints.map((item) => (
+            <li class="flex items-start gap-3 text-[15px] leading-[22px] text-ink">
+              <span aria-hidden="true" class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-positive-soft text-positive">✓</span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+  </div>
+</PageSection>
+
+<!-- 2. Dental Appointment Types -->
+<PageSection id="dental-types">
+  <SectionHead id="den-cov-title" eyebrow={cov.eyebrow} title={cov.titleBefore} accent={cov.titleAccent} lead={cov.lead} />
+
+  <div data-asm-group class="mt-12 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
+    {
+      cov.types.map((t) => (
+        <FeatureCard icon={t.key} title={t.title} body={t.body}>
+          <p slot="footer" class="mt-3 rounded-[10px] bg-surface px-3 py-2 text-[12.5px] font-medium text-brand">
+            {t.rule}
+          </p>
+        </FeatureCard>
+      ))
+    }
+  </div>
+</PageSection>
+
+<!-- 3. How It Works + Saturday Spotlight + New-Patient Chat -->
+<PageSection id="how" tone="white">
+  <SectionHead id="den-how-title" eyebrow={wf.eyebrow} title={wf.titleBefore} accent={wf.titleAccent} />
+
+  <ol data-asm-group class="mt-12 grid gap-4 desktop:grid-cols-3">
+    {
+      wf.steps.map((st) => (
+        <li class="asm rounded-[22px] bg-[#f8fafc] p-6 shadow-[inset_0_0_0_1px_var(--color-line)]">
+          <span class="inline-flex h-7 items-center rounded-full bg-brand-50 px-2.5 font-mono text-[11.5px] font-medium text-brand">
+            Step {st.num}
+          </span>
+          <h3 class="mt-4 text-[19px] font-medium text-ink">{st.title}</h3>
+          <p class="mt-2 text-[14.5px] leading-[22px] text-slate">{st.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="reveal mt-10 grid gap-5 lg:grid-cols-2">
+    <div class="rounded-[24px] bg-[#eef5ff] p-6">
+      <span class="inline-flex h-7 items-center rounded-full bg-white px-3 text-[12px] font-medium text-brand">
+        {wf.illustrativeExample.label}
+      </span>
+      <p class="mt-4 text-[17px] leading-[27px] font-medium text-ink">“{wf.illustrativeExample.body}”</p>
+    </div>
+
+    <div class="rounded-[24px] bg-[#f8fafc] p-6 shadow-[inset_0_0_0_1px_var(--color-line)]">
+      <p class="font-mono text-[11px] font-medium text-brand uppercase">Dental practice website chat</p>
+      <div class="mt-4 flex flex-col gap-2 text-[13.5px]">
+        <p class="max-w-[85%] self-end rounded-[14px] rounded-br-[4px] bg-brand px-3.5 py-2 text-white">
+          {wf.chatHighlight.visitor}
+        </p>
+        <p class="max-w-[85%] self-start rounded-[14px] rounded-bl-[4px] bg-white px-3.5 py-2 text-ink shadow-[inset_0_0_0_1px_var(--color-line)]">
+          {wf.chatHighlight.agent}
+        </p>
+      </div>
+    </div>
+  </div>
+</PageSection>
+
+<!-- 4. Integrations + Scenarios + Guides -->
+<IntegrationsBand
+  eyebrow={integ.eyebrow}
+  titleBefore={integ.titleBefore}
+  titleAccent={integ.titleAccent}
+  lead={integ.lead}
+  moreLabel="See all integrations"
+  moreHref={links.integrations}
+  items={integ.items}
+/>
+
+<PageSection id="dental-scenarios" tone="white">
+  <SectionHead id="den-sc-title" eyebrow={sc.eyebrow} title={sc.titleBefore} accent={sc.titleAccent} />
+  <div data-asm-group class="mt-12 grid gap-4 desktop:grid-cols-3">
+    {sc.items.map((item) => <FeatureCard icon="tooth" title={item.cite} body={`“${item.quote}”`} tone="mist" />)}
+  </div>
+  <RelatedStrip links={dentistsGuides} />
+</PageSection>

@@ -1,0 +1,27 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import QualifyHero from "@/components/ai-qualification/QualifyHero.astro";
+import QualifyBody from "@/components/ai-qualification/QualifyBody.astro";
+import FaqSplit from "@/components/sections/FaqSplit.astro";
+import ClosingCta from "@/components/sections/ClosingCta.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { qualifyMeta, qualifyFaq, qualifyClosing, qualifyLinks } from "@/data/ai-qualification";
+---
+
+<Layout title={qualifyMeta.title} description={qualifyMeta.description} intro={false}>
+  <Nav current="lead-qualification" />
+  <main class="relative">
+    <QualifyHero />
+    <div class="relative">
+      <QualifyBody />
+      <div class="mt-10 overflow-clip rounded-t-[32px] bg-night tablet:mt-16 tablet:rounded-t-[48px]">
+        <FaqSplit data={qualifyFaq} />
+        <ClosingCta data={qualifyClosing} accent="even at 2 AM." trialHref={qualifyLinks.trial} />
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+  <ChatLauncher />
+</Layout>

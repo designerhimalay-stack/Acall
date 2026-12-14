@@ -1,0 +1,18 @@
+---
+/**
+ * Chapter "Booking": the landing page's booking card (split card + BookingMock) with the
+ * four booking abilities under the lead.
+ */
+import PageSection from "@/components/page/PageSection.astro";
+import SplitCard from "@/components/page/SplitCard.astro";
+import AbilityList from "@/components/page/AbilityList.astro";
+import BookingMock from "@/components/channels/BookingMock.astro";
+import { booking } from "@/data/features";
+---
+
+<PageSection id="booking">
+  <SplitCard id="booking-title" chip={{ key: "booking", label: "Booking" }} title={booking.titleBefore} accent={booking.titleAccent} lead={booking.lead} flip>
+    <AbilityList items={booking.items} />
+    <BookingMock slot="mock" />
+  </SplitCard>
+</PageSection>

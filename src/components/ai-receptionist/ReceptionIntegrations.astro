@@ -1,0 +1,66 @@
+---
+/**
+ * Chapter "Integrations": reuses the landing/features Integrations white card layout
+ * with the 7 core tools highlighted on the AI Receptionist page.
+ */
+import { Image } from "astro:assets";
+import PageSection from "@/components/page/PageSection.astro";
+import gmail from "@/assets/logos/integrations/gmail.png";
+import googleCalendar from "@/assets/logos/integrations/google-calendar.png";
+import googleMeet from "@/assets/logos/integrations/google-meet.png";
+import hubspot from "@/assets/logos/integrations/hubspot.png";
+import microsoftTeams from "@/assets/logos/integrations/microsoft-teams.jpg";
+import outlook from "@/assets/logos/integrations/outlook.png";
+import zohoCrm from "@/assets/logos/integrations/zoho-crm.jpg";
+import { receptionistIntegrations as hooks, receptionistLinks as links } from "@/data/ai-receptionist";
+
+const logos: Record<string, ImageMetadata> = {
+  "google-calendar": googleCalendar,
+  outlook,
+  "google-meet": googleMeet,
+  gmail,
+  "microsoft-teams": microsoftTeams,
+  hubspot,
+  "zoho-crm": zohoCrm,
+};
+---
+
+<PageSection id="integrations">
+  <div
+    class="reveal relative grid grid-cols-[minmax(0,1fr)] items-center gap-10 overflow-hidden rounded-[32px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),0_12px_32px_-16px_rgba(10,37,64,0.14)] tablet:p-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 lg:py-12 lg:pr-12 lg:pl-14"
+  >
+    <div class="relative">
+      <span class="inline-flex h-7 items-center rounded-full bg-brand-50 px-3 text-[13px] font-medium text-brand">
+        {hooks.eyebrow}
+      </span>
+      <h2
+        id="integrations-title"
+        class="mt-4 text-[28px] leading-[34px] font-medium tracking-[-0.56px] text-ink tablet:text-[34px] tablet:leading-[40px] tablet:tracking-[-0.68px]"
+      >
+        {hooks.titleBefore}{" "}
+        <span class="font-serif font-normal tracking-[-0.02em] text-brand italic">{hooks.titleAccent}</span>
+      </h2>
+      <p class="mt-4 max-w-[460px] text-[16px] leading-[26px] text-pretty text-slate">{hooks.lead}</p>
+      <p class="mt-3 max-w-[460px] text-[14px] leading-[22px] text-muted">{hooks.note}</p>
+      <a
+        href={links.integrations}
+        class="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white transition-colors hover:bg-navy"
+      >
+        {hooks.more}
+      </a>
+    </div>
+
+    <ul class="relative grid grid-cols-2 gap-3 rounded-[24px] bg-page p-4 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-6 sm:p-6 tablet:p-8">
+      {
+        hooks.items.map((item) => (
+          <li class="flex items-center gap-3 sm:flex-col sm:gap-2 sm:text-center">
+            <span class="grid size-14 shrink-0 place-items-center rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(10,37,64,0.04)] sm:size-16 tablet:size-[68px]">
+              <Image src={logos[item.key]} alt="" width={96} class="h-auto max-h-9 w-auto max-w-[48px] object-contain" />
+            </span>
+            <span class="text-[12px] leading-[16px] text-slate">{item.title}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</PageSection>

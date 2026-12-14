@@ -1,0 +1,169 @@
+---
+/**
+ * Chapter "What it covers": asymmetric 2 + 4 bento grid reusing FeatureCard.
+ * Top two cards ("Phone reception" in dark night tone and "Calendar booking" in white)
+ * carry bespoke visual slots; the remaining four channels/rules fill the 4-column row.
+ */
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import FeatureCard from "@/components/page/FeatureCard.astro";
+import gcalMark from "@/assets/brands/gcal.svg?raw";
+import outlookLogo from "@/assets/logos/integrations/outlook.png";
+import { coverage } from "@/data/ai-receptionist";
+
+const [phoneCard, bookingCard, ...restCards] = coverage.items;
+const bars = [22, 46, 72, 38, 86, 56, 94, 44, 78, 62, 34, 68, 48, 28];
+---
+
+<PageSection id="covers">
+  <SectionHead
+    id="covers-title"
+    eyebrow={coverage.eyebrow}
+    title={coverage.titleBefore}
+    accent={coverage.titleAccent}
+    lead={coverage.lead}
+  />
+
+  <!-- Top featured pair -->
+  <div data-asm-group class="mt-14 grid gap-4 lg:grid-cols-2">
+    <!-- Phone reception (dark visual card) -->
+    <FeatureCard title={phoneCard.title} body={phoneCard.body} tone="dark" class="bg-night!">
+      <div
+        data-play
+        class="rc-voice relative flex h-full flex-col justify-between overflow-hidden rounded-[16px] bg-white/[0.04] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2 rounded-full bg-cyan/15 px-3 py-1 text-[11.5px] font-medium text-cyan">
+            <span class="size-1.5 rounded-full bg-cyan"></span>
+            Inbound call · Answered in 0.8s
+          </span>
+          <span class="font-mono text-[11px] text-white/55">No hold music</span>
+        </div>
+
+        <!-- Animated waveform -->
+        <div class="my-auto flex h-14 items-center justify-center gap-1.5" aria-hidden="true">
+          {
+            bars.map((h, i) => (
+              <span
+                class="rc-bar w-1.5 rounded-full bg-gradient-to-t from-brand to-cyan"
+                style={`height:${h}%;--i:${i}`}
+              />
+            ))
+          }
+        </div>
+
+        <div class="flex items-center justify-between text-[12px] text-white/60">
+          <span>Answers FAQs from your content</span>
+          <span class="font-mono text-cyan">24/7</span>
+        </div>
+      </div>
+    </FeatureCard>
+
+    <!-- Calendar booking (light visual card) -->
+    <FeatureCard title={bookingCard.title} body={bookingCard.body}>
+      <div
+        data-play
+        class="relative flex h-full flex-col justify-between rounded-[16px] bg-[#f4f8ff] p-4 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.1)]"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="grid size-7 place-items-center rounded-[8px] bg-white shadow-xs [&>svg]:size-4" set:html={gcalMark} />
+            <span class="grid size-7 place-items-center rounded-[8px] bg-white p-1 shadow-xs">
+              <img src={outlookLogo.src} alt="" class="size-4 object-contain" />
+            </span>
+            <span class="text-[12px] font-medium text-ink">Live calendar sync</span>
+          </div>
+          <span class="rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-medium text-positive">
+            Confirmed
+          </span>
+        </div>
+
+        <div class="mt-3 grid grid-cols-3 gap-2">
+          {[
+            { day: "Tue", time: "10:30 AM", active: true },
+            { day: "Wed", time: "2:00 PM", active: false },
+            { day: "Thu", time: "9:15 AM", active: false },
+          ].map((slot) => (
+            <div
+              class:list={[
+                "rounded-[12px] px-2.5 py-2 text-center",
+                slot.active
+                  ? "bg-brand text-white shadow-brand"
+                  : "bg-white text-ink shadow-[inset_0_0_0_1px_var(--color-line)]",
+              ]}
+            >
+              <span class:list={["block text-[10.5px]", slot.active ? "text-brand-100" : "text-muted"]}>
+                {slot.day}
+              </span>
+              <span class="block text-[12px] font-medium">{slot.time}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-3 flex items-center justify-between text-[11.5px] text-muted">
+          <span>Checks buffers & staff availability</span>
+          <span class="font-medium text-brand">No double-booking</span>
+        </div>
+      </div>
+
+      {
+        bookingCard.href && (
+          <a
+            slot="footer"
+            href={bookingCard.href}
+            class="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-brand hover:underline"
+          >
+            {bookingCard.linkLabel}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        )
+      }
+    </FeatureCard>
+  </div>
+
+  <!-- Remaining 4 capabilities -->
+  <div data-asm-group class="mt-4 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-4">
+    {
+      restCards.map((item) => (
+        <FeatureCard icon={item.key} title={item.title} body={item.body}>
+          {item.href && (
+            <a
+              slot="footer"
+              href={item.href}
+              class="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-brand hover:underline"
+            >
+              {item.linkLabel}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          )}
+        </FeatureCard>
+      ))
+    }
+  </div>
+</PageSection>
+
+<style>
+  .rc-bar {
+    transform-origin: center;
+    animation: rc-wave 1.3s ease-in-out calc(var(--i, 0) * 0.08s) infinite alternate;
+  }
+  @keyframes rc-wave {
+    from {
+      transform: scaleY(0.42);
+      opacity: 0.65;
+    }
+    to {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rc-bar {
+      animation: none;
+    }
+  }
+</style>

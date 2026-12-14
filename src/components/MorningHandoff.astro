@@ -10,6 +10,12 @@
 import Icon from "@/components/dashboard/Icon.astro";
 import { handoff } from "@/data/dashboard";
 
+const leadWords = handoff.title.lead.split(" ").filter(Boolean);
+const accentWords = handoff.title.accent.split(" ").filter(Boolean);
+const totalWords = leadWords.length + accentWords.length;
+const midWord = (totalWords - 1) / 2;
+const wordStyle = (i: number) =>
+  `--wx:${Math.round((i - midWord) * 28)}px;--wd:${(0.05 + Math.abs(i - midWord) * 0.055).toFixed(2)}s`;
 ---
 
 <section class="px-5 py-16 tablet:px-8 tablet:py-24" aria-labelledby="handoff-title">
@@ -20,11 +26,25 @@ import { handoff } from "@/data/dashboard";
     <div class="text-center md:text-left">
       <h2
         id="handoff-title"
-        class="reveal text-[clamp(32px,3.6vw,52px)] leading-[1.02] font-medium tracking-[-0.04em] text-ink"
+        class="reveal asm-text text-[clamp(32px,3.6vw,52px)] leading-[1.02] font-medium tracking-[-0.04em] text-ink"
       >
-        {handoff.title.lead}
+        {
+          leadWords.map((w, i) => (
+            <Fragment>
+              <span class="asm-w" style={wordStyle(i)}>{w}</span>
+              {i < leadWords.length - 1 && " "}
+            </Fragment>
+          ))
+        }
         <span class="block font-serif font-normal tracking-[-0.02em] text-brand italic">
-          {handoff.title.accent}
+          {
+            accentWords.map((w, i) => (
+              <Fragment>
+                <span class="asm-w" style={wordStyle(leadWords.length + i)}>{w}</span>
+                {i < accentWords.length - 1 && " "}
+              </Fragment>
+            ))
+          }
         </span>
       </h2>
       <p

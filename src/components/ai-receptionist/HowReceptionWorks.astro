@@ -1,0 +1,184 @@
+---
+/**
+ * Chapter "How it works": 3-step horizontal setup cards with bespoke miniature UI previews
+ * (URL crawl chips, Calendar & handoff toggles, Dual-channel live status), centered CTAs,
+ * and an integrated "Illustrative example" spotlight card showing 2 simultaneous lines.
+ */
+import { Image } from "astro:assets";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import Button from "@/components/shared/Button.astro";
+import practicePhoto from "@/assets/photos/work/caller-studio.jpg";
+import gcalMark from "@/assets/brands/gcal.svg?raw";
+import outlookLogo from "@/assets/logos/integrations/outlook.png";
+import { howItWorks as h, receptionistLinks as links } from "@/data/ai-receptionist";
+---
+
+<PageSection id="how" tone="white">
+  <SectionHead
+    id="how-title"
+    eyebrow={h.eyebrow}
+    title={h.titleBefore}
+    accent={h.titleAccent}
+    lead={h.lead}
+  />
+
+  <!-- 3-step architecture -->
+  <ol data-asm-group class="mt-14 grid gap-5 desktop:grid-cols-3">
+    {
+      h.steps.map((step) => (
+        <li class="asm spot relative flex flex-col overflow-hidden rounded-[24px] bg-[#f8fafc] p-5 shadow-[inset_0_0_0_1px_var(--color-line)] transition-[transform,box-shadow] duration-500 ease-out-soft hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_1px_var(--color-brand-100),0_18px_40px_-24px_rgba(10,37,64,0.22)] tablet:p-6">
+          <!-- Miniature UI well -->
+          <div
+            data-play
+            aria-hidden="true"
+            class="hw-well relative mb-6 flex h-[172px] flex-col justify-center overflow-hidden rounded-[16px] bg-[#eef5ff] p-4 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.08)]"
+          >
+            {step.key === "train" && (
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center gap-2 rounded-full bg-white px-3 py-1.5 shadow-[0_1px_2px_rgba(10,37,64,0.05)]">
+                  <span class="size-2 rounded-full bg-brand"></span>
+                  <span class="font-mono text-[11.5px] text-ink">yourbusiness.com</span>
+                  <span class="ml-auto rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-medium text-brand">
+                    Indexed
+                  </span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  {["Services", "Pricing", "FAQs", "Policies.pdf"].map((tag, k) => (
+                    <span
+                      class="hw-chip flex items-center justify-between rounded-[10px] bg-white/90 px-2.5 py-1.5 text-[11.5px] font-medium text-ink shadow-[inset_0_0_0_1px_rgba(227,232,238,0.8)]"
+                      style={`--d:${(0.15 + k * 0.1).toFixed(2)}s`}
+                    >
+                      {tag}
+                      <span class="size-1.5 rounded-full bg-positive"></span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {step.key === "calendar" && (
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2 rounded-[12px] bg-white p-2.5 shadow-[0_1px_2px_rgba(10,37,64,0.05)]">
+                  <div class="flex items-center gap-2">
+                    <span class="grid size-7 place-items-center rounded-[8px] bg-surface [&>svg]:size-4" set:html={gcalMark} />
+                    <span class="text-[12px] font-medium text-ink">Google Calendar</span>
+                  </div>
+                  <span class="rounded-full bg-positive-soft px-2 py-0.5 text-[10.5px] font-medium text-positive">
+                    Synced
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-2 rounded-[12px] bg-white p-2.5 shadow-[0_1px_2px_rgba(10,37,64,0.05)]">
+                  <div class="flex items-center gap-2">
+                    <span class="grid size-7 place-items-center rounded-[8px] bg-surface p-1">
+                      <img src={outlookLogo.src} alt="" class="size-4 object-contain" />
+                    </span>
+                    <span class="text-[12px] font-medium text-ink">Microsoft 365</span>
+                  </div>
+                  <span class="font-mono text-[10.5px] text-muted">15m buffer · Handoff ON</span>
+                </div>
+              </div>
+            )}
+
+            {step.key === "live" && (
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between rounded-[12px] bg-night px-3.5 py-2.5 text-white shadow-sm">
+                  <span class="flex items-center gap-2 text-[12px] font-medium">
+                    <span class="size-2 rounded-full bg-cyan"></span>
+                    Dedicated phone line
+                  </span>
+                  <span class="font-mono text-[11px] text-cyan">Active 24/7</span>
+                </div>
+                <div class="flex items-center justify-between rounded-[12px] bg-white px-3.5 py-2.5 shadow-[inset_0_0_0_1px_var(--color-line)]">
+                  <span class="flex items-center gap-2 text-[12px] font-medium text-ink">
+                    <span class="size-2 rounded-full bg-brand"></span>
+                    Website chat widget
+                  </span>
+                  <span class="rounded-full bg-brand-50 px-2 py-0.5 text-[10.5px] font-medium text-brand">
+                    Embedded
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex h-6 items-center rounded-full bg-brand-50 px-2.5 font-mono text-[11.5px] font-medium text-brand">
+              Step {step.num}
+            </span>
+          </div>
+          <h3 class="mt-3 text-[20px] leading-[26px] font-medium tracking-[-0.35px] text-ink">{step.title}</h3>
+          <p class="mt-2 text-[15px] leading-[23px] text-pretty text-slate">{step.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <!-- Centered CTAs -->
+  <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-3">
+    <Button href={links.trial} variant="dark">{h.ctaPrimary}</Button>
+    <a
+      href={links.features}
+      class="inline-flex h-12 items-center justify-center rounded-full border border-line bg-white px-6 text-[15px] font-medium text-ink transition-colors hover:border-brand-200 hover:bg-surface"
+    >
+      {h.ctaSecondary}
+    </a>
+  </div>
+
+  <!-- Illustrative example spotlight -->
+  <div
+    class="reveal mt-14 grid items-center gap-8 overflow-hidden rounded-[28px] bg-[#eef5ff] p-4 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.1)] tablet:p-6 lg:grid-cols-[340px_1fr] lg:gap-10"
+  >
+    <div class="relative aspect-[4/3] overflow-hidden rounded-[20px] lg:aspect-[5/4]">
+      <Image
+        src={practicePhoto}
+        alt="Advisor on a call helping a client from her desk"
+        widths={[640, 960, 1280]}
+        sizes="(min-width: 1024px) 480px, 90vw"
+        class="size-full object-cover object-[55%_20%]"
+      />
+      <span class="absolute top-3 left-3 inline-flex h-7 items-center rounded-full bg-night/75 px-3 text-[11.5px] font-medium text-white backdrop-blur-md">
+        {h.illustrativeExample.label}
+      </span>
+    </div>
+
+    <div class="flex flex-col gap-5 p-1 lg:pr-4">
+      <p class="text-[18px] leading-[28px] font-medium tracking-[-0.25px] text-pretty text-ink tablet:text-[20px] tablet:leading-[30px]">
+        “{h.illustrativeExample.body}”
+      </p>
+
+      <div class="grid gap-3 sm:grid-cols-2">
+        {
+          h.illustrativeExample.lines.map((row) => (
+            <div class="flex items-center justify-between gap-3 rounded-[14px] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(10,37,64,0.04)]">
+              <div class="min-w-0">
+                <span class="block font-mono text-[11px] font-medium text-brand uppercase">{row.line}</span>
+                <span class="block truncate text-[13.5px] font-medium text-ink">{row.caller}</span>
+              </div>
+              <span class="shrink-0 rounded-full bg-positive-soft px-2.5 py-1 text-[11.5px] font-medium text-positive">
+                {row.result}
+              </span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</PageSection>
+
+<style>
+  .hw-chip {
+    animation: hw-pop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) var(--d, 0.1s) both;
+  }
+  @keyframes hw-pop {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.95);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hw-chip {
+      animation: none;
+    }
+  }
+</style>

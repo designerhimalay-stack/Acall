@@ -1,0 +1,27 @@
+---
+/**
+ * A section's abilities inside a split card: the landing StepsTabs list style (small
+ * brand line icon beside a medium label) with the ability's sentence under it.
+ */
+import { icons } from "./icons";
+
+interface Props {
+  items: { key: string; title: string; body: string }[];
+  class?: string;
+}
+const { items, class: className = "" } = Astro.props;
+---
+
+<ul class:list={["mt-8 grid gap-x-8 gap-y-6 lg:grid-cols-2", className]}>
+  {
+    items.map((it) => (
+      <li>
+        <p class="flex items-center gap-2.5 text-[15px] leading-[20px] font-medium text-ink">
+          <svg class="shrink-0 text-brand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[it.key] ?? icons.spark} />
+          {it.title}
+        </p>
+        <p class="mt-1.5 text-[14px] leading-[21px] text-pretty text-slate">{it.body}</p>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,42 @@
+---
+/**
+ * Icon tile from the shared line-icon set (icons.ts).
+ * tone="light": brand-50 tile, brand icon. tone="dark": white/8 tile, cyan icon.
+ * The icon nudges on hover of the nearest .group card.
+ */
+import { icons } from "./icons";
+
+interface Props {
+  name: string;
+  tone?: "light" | "dark";
+  size?: "md" | "sm";
+  class?: string;
+}
+const { name, tone = "light", size = "md", class: className = "" } = Astro.props;
+const box = size === "sm" ? "size-9 rounded-[10px]" : "size-11 rounded-[12px]";
+const px = size === "sm" ? 18 : 22;
+---
+
+<span
+  aria-hidden="true"
+  class:list={[
+    "grid shrink-0 place-items-center transition-transform duration-500 ease-out-soft group-hover:-rotate-6 group-hover:scale-105 motion-reduce:transition-none",
+    box,
+    tone === "dark"
+      ? "bg-white/[0.08] text-cyan shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)]"
+      : "bg-brand-50 text-brand shadow-[inset_0_0_0_1px_#d8f4ff]",
+    className,
+  ]}
+>
+  <svg
+    width={px}
+    height={px}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    set:html={icons[name] ?? icons.spark}
+  />
+</span>

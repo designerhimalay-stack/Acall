@@ -11,13 +11,24 @@ const logos = [
   { src: celina, alt: "Celina Chamber of Commerce" },
   { src: insuranceMentor, alt: "Insurance Mentor" },
 ];
+const trustWords = "Trusted by growing businesses".split(" ");
+const trustMid = (trustWords.length - 1) / 2;
+const wordStyle = (i: number) =>
+  `--wx:${Math.round((i - trustMid) * 24)}px;--wd:${(0.05 + Math.abs(i - trustMid) * 0.05).toFixed(2)}s`;
 ---
 
 <section class="relative pt-20 pb-20 tablet:pb-24" aria-label="Trusted by growing businesses">
   <p
-    class="reveal px-6 text-center text-[20px] leading-[28px] font-medium tracking-[-0.01em] text-ink tablet:text-[25px] tablet:leading-[35px]"
+    class="reveal asm-text px-6 text-center text-[20px] leading-[28px] font-medium tracking-[-0.01em] text-ink tablet:text-[25px] tablet:leading-[35px]"
   >
-    Trusted by growing businesses
+    {
+      trustWords.map((w, i) => (
+        <Fragment>
+          <span class="asm-w" style={wordStyle(i)}>{w}</span>
+          {i < trustWords.length - 1 && " "}
+        </Fragment>
+      ))
+    }
   </p>
 
   <!-- Static row (no scrolling) -->

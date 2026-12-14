@@ -1,0 +1,173 @@
+---
+/**
+ * Chapter "Outbound": left, the header, the three rules (ticks), the "in detail" link and
+ * the two plan notes as one footnote. Right, two product visuals:
+ *  - the three-step sequence (text, AI call, reminder) with its caption;
+ *  - the list status (in progress, completed, opted out) counting up, with the contacts
+ *    caption. The glance caption has no visual of its own yet (it describes the list of
+ *    sequences), so it is not shown.
+ * Then the three guard rails (hours, consent, limits) as a row.
+ * Wait times, counts and the run time inside the visuals are illustrative.
+ */
+import { Image } from "astro:assets";
+import CheckList from "@/components/page/CheckList.astro";
+import FeatureCard from "@/components/page/FeatureCard.astro";
+import PageSection from "@/components/page/PageSection.astro";
+import ProductFrame from "@/components/page/ProductFrame.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import owner from "@/assets/photos/work/owner-laptop.jpg";
+import { outbound, featureLinks } from "@/data/features";
+
+const steps = [
+  { kind: "Text", title: "A friendly text first", wait: "Immediately", icon: "messaging" },
+  { kind: "AI call", title: outbound.captions.script, wait: "2 days later", icon: "calls" },
+  { kind: "Text", title: "A last reminder", wait: "3 days later", icon: "messaging" },
+];
+const counts = [
+  { label: "In progress", value: 48, cls: "text-brand", bar: "bg-brand", w: "48%" },
+  { label: "Completed", value: 37, cls: "text-positive", bar: "bg-positive", w: "37%" },
+  { label: "Opted out", value: 4, cls: "text-muted", bar: "bg-faint", w: "6%" },
+];
+const iconPaths: Record<string, string> = {
+  messaging: '<path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.6A8.5 8.5 0 1 1 21 12z"/>',
+  calls: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+};
+---
+
+<PageSection id="outbound" tone="white">
+  <div class="grid items-start gap-12 desktop:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] desktop:gap-16">
+    <div class="desktop:sticky desktop:top-[150px]">
+      <SectionHead id="outbound-title" eyebrow={outbound.eyebrow} title={outbound.titleBefore} accent={outbound.titleAccent} lead={outbound.lead} align="left" size="md" />
+      <CheckList items={outbound.checks} class="reveal mt-8" />
+      <a href={featureLinks.outbound} class="reveal group mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-brand">
+        {outbound.more}
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+      <p class="reveal mt-8 max-w-[520px] border-t border-line pt-4 text-[12.5px] leading-[19px] text-muted">{outbound.notes.join(" ")}</p>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <!-- Sequence -->
+      <figure class="reveal">
+        <div data-play class="ob">
+          <ProductFrame title="Sequence" badge="Running">
+            <ol class="relative p-5 tablet:p-6">
+              {
+                steps.map((s, i) => (
+                  <li class="ob-step relative flex items-start gap-4 py-3" style={`--i:${i}`}>
+                    {i < steps.length - 1 && (
+                      <>
+                        <span aria-hidden="true" class="absolute top-[30px] -bottom-[30px] left-[17.5px] w-px bg-line tablet:top-8 tablet:-bottom-8 tablet:left-[19.5px]" />
+                        <span aria-hidden="true" class="ob-line absolute top-[30px] -bottom-[30px] left-[17px] w-[2px] origin-top bg-brand tablet:top-8 tablet:-bottom-8 tablet:left-[19px]" />
+                      </>
+                    )}
+                    <span class="ob-node relative z-[1] grid size-9 shrink-0 place-items-center rounded-full bg-white text-brand shadow-[inset_0_0_0_1px_var(--color-line)] tablet:size-10">
+                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={iconPaths[s.icon]} />
+                    </span>
+                    <div class="flex-1 rounded-[14px] bg-[#f8fafc] p-3.5 shadow-[inset_0_0_0_1px_var(--color-line)]">
+                      <div class="flex items-center justify-between gap-3">
+                        <p class="text-[11.5px] font-medium tracking-wide text-brand uppercase">Step {i + 1} · {s.kind}</p>
+                        <p class="text-[11.5px] text-muted">{s.wait}</p>
+                      </div>
+                      <p class="mt-1 text-[14px] leading-[20px] text-ink">{s.title}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </ProductFrame>
+        </div>
+        <figcaption class="mt-3 px-2 text-[13.5px] leading-[20px] text-muted">{outbound.captions.steps}</figcaption>
+      </figure>
+
+      <!-- List status -->
+      <figure class="reveal">
+        <div data-play class="ob grid gap-4 rounded-[18px] bg-white p-5 shadow-[0_1px_2px_rgba(10,37,64,0.05),0_24px_48px_-24px_rgba(10,37,64,0.22),inset_0_0_0_1px_rgba(227,232,238,0.9)] tablet:grid-cols-[120px_1fr] tablet:p-6">
+          <div class="hidden overflow-hidden rounded-[14px] tablet:block">
+            <Image src={owner} alt="A business owner reviewing follow-ups on her laptop" widths={[240]} sizes="120px" class="size-full object-cover object-[60%_40%]" />
+          </div>
+          <ul class="grid grid-cols-3 gap-3">
+            {
+              counts.map((c) => (
+                <li class="rounded-[14px] bg-[#f8fafc] p-3.5 shadow-[inset_0_0_0_1px_var(--color-line)]">
+                  <p class="text-[12px] text-muted">{c.label}</p>
+                  <p class:list={["mt-1 text-[26px] leading-none font-medium tabular-nums", c.cls]} data-count={c.value}>{c.value}</p>
+                  <span class="mt-3 block h-1 overflow-hidden rounded-full bg-surface">
+                    <span class:list={["ob-bar block h-full rounded-full", c.bar]} style={`width:${c.w}`} />
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <figcaption class="mt-3 px-2 text-[13.5px] leading-[20px] text-muted">{outbound.captions.contacts}</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div data-asm-group class="mt-14 grid gap-4 tablet:grid-cols-3">
+    {outbound.guards.map((g) => <FeatureCard icon={g.key} title={g.title} body={g.body} tone="mist" />)}
+  </div>
+</PageSection>
+
+<style>
+  .ob-line {
+    animation: ob-line 0.8s cubic-bezier(0.65, 0, 0.35, 1) calc(0.6s + var(--i) * 1.1s) both;
+  }
+  .ob-node {
+    animation: ob-node 0.6s ease calc(0.3s + var(--i) * 1.1s) both;
+  }
+  .ob-step > div {
+    animation: ob-card 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--i) * 1.1s) both;
+  }
+  .ob-bar {
+    transform-origin: left;
+    animation: ob-bar 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+  @keyframes ob-line {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes ob-node {
+    50% {
+      transform: scale(1.12);
+    }
+    to {
+      background: var(--color-brand);
+      color: #fff;
+      box-shadow: 0 6px 16px -6px rgb(36 89 201 / 0.6);
+    }
+  }
+  @keyframes ob-card {
+    from {
+      opacity: 0;
+      transform: translateX(10px);
+    }
+  }
+  @keyframes ob-bar {
+    from {
+      transform: scaleX(0);
+    }
+  }
+</style>
+
+<script>
+  // Count the list figures up once they're on screen.
+  document.querySelectorAll<HTMLElement>(".ob [data-count]").forEach((el) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const target = Number(el.dataset.count);
+    el.textContent = "0";
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / 1200);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.6 }).observe(el);
+  });
+</script>

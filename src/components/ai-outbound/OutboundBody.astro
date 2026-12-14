@@ -1,0 +1,274 @@
+---
+/**
+ * Daylight & Night body chapters for /ai-outbound-calling:
+ * 1. Interactive 3-Step Sequence & Retry Simulator (white band)
+ * 2. Guardrails & Limits Bento + 4-Step Upload-to-Report Flow + Clinic Example (page band)
+ * 3. Consent & Plans (night band)
+ * 4. Where It Fits + Related Guides (white band)
+ */
+import { Image } from "astro:assets";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import FeatureCard from "@/components/page/FeatureCard.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import clinicPhoto from "@/assets/photos/industry/clinic.jpg";
+import {
+  sequenceBuilder as sb,
+  outboundCapabilities as cap,
+  outboundWorkflow as wf,
+  outboundCompliance as comp,
+  outboundFits as fits,
+  outboundGuides,
+  outboundLinks as links,
+} from "@/data/ai-outbound";
+
+const [dncCard, ...restCaps] = cap.items;
+---
+
+<!-- 1. Interactive 3-Step Sequence Builder -->
+<PageSection id="sequence-builder" tone="white">
+  <SectionHead
+    id="sequence-title"
+    eyebrow={sb.eyebrow}
+    title={sb.titleBefore}
+    accent={sb.titleAccent}
+    lead={sb.lead}
+  />
+
+  <div data-ob-sim class="reveal mt-12 rounded-[28px] bg-[#eef5ff] p-4 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.1)] tablet:p-7">
+    <div class="grid gap-6 lg:grid-cols-[300px_1fr]">
+      <!-- Step selector -->
+      <div role="tablist" aria-label="Sequence steps" class="flex flex-col gap-2.5">
+        {
+          sb.steps.map((s, i) => (
+            <button
+              type="button"
+              role="tab"
+              data-ob-tab={i}
+              aria-selected={i === 0 ? "true" : "false"}
+              class:list={[
+                "flex cursor-pointer flex-col items-start rounded-[18px] border p-4 text-left transition-all",
+                i === 0
+                  ? "border-brand-200 bg-white shadow-[0_8px_24px_-12px_rgba(36,89,201,0.22)]"
+                  : "border-transparent bg-white/60 hover:bg-white",
+              ]}
+            >
+              <span class="font-mono text-[11px] font-medium text-brand uppercase">{s.stepLabel}</span>
+              <span class="mt-1 text-[16px] font-medium text-ink">{s.channel}</span>
+              <span class="mt-0.5 text-[12.5px] text-muted">{s.wait}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Active step inspector -->
+      <div class="rounded-[22px] border border-line bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04)]">
+        {
+          sb.steps.map((s, i) => (
+            <div data-ob-panel={i} class={i !== 0 ? "hidden" : ""}>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+                <div>
+                  <span class="font-mono text-[11.5px] font-medium text-brand uppercase">{s.stepLabel}</span>
+                  <h3 class="mt-0.5 text-[22px] font-medium text-ink">{s.channel}</h3>
+                </div>
+                <span class="rounded-full bg-brand-50 px-3 py-1 font-mono text-[11.5px] text-brand">{s.window}</span>
+              </div>
+
+              <div class="mt-5 rounded-[16px] bg-surface p-4">
+                <p class="font-mono text-[11px] font-medium text-muted uppercase">Opening line (up to 200 chars)</p>
+                <p class="mt-1.5 text-[15px] leading-[23px] text-ink">“{s.opening}”</p>
+              </div>
+
+              <p class="mt-4 text-[14.5px] leading-[22px] text-slate">
+                <strong class="font-medium text-ink">Step rule:</strong> {s.instruction}
+              </p>
+            </div>
+          ))
+        }
+
+        <div class="mt-6 border-t border-line pt-5">
+          <p class="text-[12.5px] font-medium text-ink">Retry triggers (configurable count & gap):</p>
+          <div class="mt-2.5 flex flex-wrap gap-2">
+            {
+              sb.retryTriggers.map((t, idx) => (
+                <button
+                  type="button"
+                  data-ob-retry
+                  aria-pressed={idx < 2 ? "true" : "false"}
+                  class:list={[
+                    "cursor-pointer rounded-full border px-3 py-1 text-[12.5px] font-medium transition-colors",
+                    idx < 2
+                      ? "border-brand bg-brand text-white"
+                      : "border-line bg-surface text-slate hover:text-ink",
+                  ]}
+                >
+                  {t}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PageSection>
+
+<!-- 2. Guardrails Bento + 4-Step Workflow -->
+<PageSection id="controls">
+  <SectionHead
+    id="controls-title"
+    eyebrow={cap.eyebrow}
+    title={cap.titleBefore}
+    accent={cap.titleAccent}
+    lead={cap.lead}
+  />
+
+  <div data-asm-group class="mt-14 grid gap-4 desktop:grid-cols-3 desktop:grid-rows-2">
+    <FeatureCard title={dncCard.title} body={dncCard.body} tone="dark" class="bg-night! desktop:row-span-2">
+      <div class="flex h-full flex-col justify-between rounded-[16px] bg-white/[0.04] p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+        <div class="flex items-center justify-between text-[11.5px]">
+          <span class="rounded-full bg-cyan/15 px-2.5 py-0.5 font-medium text-cyan">DNC Guardrail</span>
+          <span class="font-mono text-white/55">Pre-dial check</span>
+        </div>
+        <div class="my-auto space-y-2 py-2 font-mono text-[12px]">
+          <div class="flex items-center justify-between rounded-[10px] bg-white/[0.05] px-3 py-2 text-white/80">
+            <span>Reply: STOP</span>
+            <span class="text-cyan">Added to DNC</span>
+          </div>
+          <div class="flex items-center justify-between rounded-[10px] bg-white/[0.05] px-3 py-2 text-white/80">
+            <span>Pending steps 2–3</span>
+            <span class="text-[#fda4af]">Canceled</span>
+          </div>
+        </div>
+        <p class="text-[11.5px] text-white/55">Blocked numbers cannot be re-uploaded.</p>
+      </div>
+    </FeatureCard>
+    {restCaps.map((it) => <FeatureCard icon={it.key} title={it.title} body={it.body} />)}
+  </div>
+
+  <!-- 4-step workflow -->
+  <div class="mt-20">
+    <SectionHead
+      id="workflow-title"
+      eyebrow={wf.eyebrow}
+      title={wf.titleBefore}
+      accent={wf.titleAccent}
+      lead={wf.lead}
+      size="md"
+    />
+
+    <ol data-asm-group class="mt-12 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-4">
+      {
+        wf.steps.map((st) => (
+          <li class="asm rounded-[22px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_rgba(227,232,238,0.8)]">
+            <span class="inline-flex h-7 items-center rounded-full bg-brand-50 px-2.5 font-mono text-[11.5px] font-medium text-brand">
+              Step {st.num}
+            </span>
+            <h3 class="mt-4 text-[18px] font-medium text-ink">{st.title}</h3>
+            <p class="mt-2 text-[14.5px] leading-[22px] text-slate">{st.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <!-- Illustrative example -->
+    <div class="reveal mt-8 grid items-center gap-6 rounded-[26px] bg-white p-5 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_var(--color-line)] md:grid-cols-[260px_1fr] tablet:p-6">
+      <div class="relative aspect-[16/10] overflow-hidden rounded-[18px]">
+        <Image
+          src={clinicPhoto}
+          alt="Clinic coordinator managing patient appointment reminders"
+          widths={[480, 800]}
+          sizes="260px"
+          class="size-full object-cover"
+        />
+        <span class="absolute top-2.5 left-2.5 rounded-full bg-night/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+          {wf.illustrativeExample.label}
+        </span>
+      </div>
+      <p class="text-[17px] leading-[27px] font-medium text-ink">“{wf.illustrativeExample.body}”</p>
+    </div>
+  </div>
+</PageSection>
+
+<!-- 3. Plans & Consent (Night Band) -->
+<div id="plans" class="mx-2 scroll-mt-24 overflow-clip rounded-[32px] bg-night tablet:mx-4 tablet:rounded-[48px]">
+  <PageSection id="consent-plans" tone="night" class="mx-0! rounded-none! py-20 tablet:py-28">
+    <SectionHead id="consent-title" tone="dark" eyebrow={comp.eyebrow} title={comp.titleBefore} accent={comp.titleAccent}>
+      <Fragment slot="lead">
+        {comp.leadBefore}<a href={links.pricing} class="text-cyan underline-offset-4 hover:underline">{comp.leadLink}</a>{comp.leadAfter}
+      </Fragment>
+    </SectionHead>
+
+    <div data-asm-group class="mt-12 grid gap-4 desktop:grid-cols-3">
+      {
+        comp.pillars.map((p) => (
+          <FeatureCard icon="shield" title={p.title} body={p.body} tone="dark" />
+        ))
+      }
+    </div>
+  </PageSection>
+</div>
+
+<!-- 4. Where It Fits + Related Guides -->
+<PageSection id="where-it-fits" tone="white">
+  <SectionHead id="fits-title" eyebrow={fits.eyebrow} title={fits.titleBefore} accent={fits.titleAccent} />
+
+  <div data-asm-group class="mt-12 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
+    {
+      fits.items.map((item) => (
+        <a
+          href={item.href}
+          class="asm spot group flex flex-col justify-between rounded-[24px] bg-[#f8fafc] p-6 shadow-[inset_0_0_0_1px_var(--color-line)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_1px_var(--color-brand-200),0_16px_32px_-20px_rgba(10,37,64,0.2)]"
+        >
+          <div>
+            <h3 class="text-[19px] font-medium text-ink group-hover:text-brand">{item.title}</h3>
+            <p class="mt-2.5 text-[14.5px] leading-[22px] text-slate">{item.body}</p>
+          </div>
+          <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-brand">
+            Explore workflow
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+
+  <RelatedStrip links={outboundGuides} />
+</PageSection>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-ob-sim]").forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-ob-tab]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-ob-panel]"));
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = tab.dataset.obTab;
+        tabs.forEach((t) => {
+          const on = t.dataset.obTab === idx;
+          t.setAttribute("aria-selected", String(on));
+          t.classList.toggle("border-brand-200", on);
+          t.classList.toggle("bg-white", on);
+          t.classList.toggle("shadow-[0_8px_24px_-12px_rgba(36,89,201,0.22)]", on);
+          t.classList.toggle("border-transparent", !on);
+          t.classList.toggle("bg-white/60", !on);
+        });
+        panels.forEach((p) => p.classList.toggle("hidden", p.dataset.obPanel !== idx));
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>("[data-ob-retry]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const on = btn.getAttribute("aria-pressed") !== "true";
+        btn.setAttribute("aria-pressed", String(on));
+        btn.classList.toggle("border-brand", on);
+        btn.classList.toggle("bg-brand", on);
+        btn.classList.toggle("text-white", on);
+        btn.classList.toggle("border-line", !on);
+        btn.classList.toggle("bg-surface", !on);
+        btn.classList.toggle("text-slate", !on);
+      });
+    });
+  });
+</script>

@@ -9,7 +9,18 @@ import SectionHead from "@/components/ui/SectionHead.astro";
 import { beyond, links, closing } from "@/data/sections";
 import whatsappGlyph from "@/assets/brands/whatsapp-glyph.svg?raw";
 
-const [overage, outbound, whatsapp] = beyond.items;
+interface Props {
+  /** Inner pages: their own header copy (defaults: the landing page's). */
+  head?: { eyebrow: string; title: string; lead: { before: string; link: string; after: string } };
+  /** Inner pages: their own overage / WhatsApp copy (outbound keeps the landing copy). */
+  overrides?: { overage?: { title: string; body: string }; whatsapp?: { title: string; body: string } };
+  /** Optional override for the pricing link target inside the lead copy. */
+  pricingHref?: string;
+}
+const { head = beyond, overrides = {}, pricingHref = links.pricing } = Astro.props;
+const [baseOverage, outbound, baseWhatsapp] = beyond.items;
+const overage = { ...baseOverage, ...overrides.overage };
+const whatsapp = { ...baseWhatsapp, ...overrides.whatsapp };
 
 // Split a body into its first sentence and the remaining sentences.
 const sentences = (body: string) => body.match(/[^.]+\.(\s|$)/g)?.map((s) => s.trim()) ?? [body];
@@ -55,26 +66,27 @@ const cards = [
   <div class="bp-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px]" aria-hidden="true"></div>
 
   <div class="mx-auto max-w-[1200px]">
-    <SectionHead id="beyond-title" tone="dark" eyebrow={beyond.eyebrow} title={beyond.title}>
+    <SectionHead id="beyond-title" tone="dark" eyebrow={head.eyebrow} title={head.title}>
       <Fragment slot="lead">
-        {beyond.lead.before}<a href={links.pricing} class="text-cyan underline-offset-4 hover:underline"
-          >{beyond.lead.link}</a
-        >{beyond.lead.after}
+        {head.lead.before}<a href={pricingHref} class="text-cyan underline-offset-4 hover:underline"
+          >{head.lead.link}</a
+        >{head.lead.after}
       </Fragment>
     </SectionHead>
 
     <ul
+      data-asm-group
       class="mx-auto mt-14 grid max-w-[560px] grid-cols-1 gap-4 lg:max-w-none lg:grid-cols-3 lg:gap-y-0"
       role="list"
     >
       {
-        cards.map((card, i) => (
+        cards.map((card) => (
           <li
+            data-play
             class:list={[
-              "reveal flex flex-col rounded-[24px] border lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-0 bg-white/[0.035] p-4 pb-6",
+              "asm spot relative flex flex-col overflow-hidden rounded-[24px] border bg-white/[0.035] p-4 pb-6 [--spot:rgba(90,209,255,0.08)] lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-0",
               card.featured ? "border-cyan/30" : "border-white/[0.07]",
             ]}
-            style={`--reveal-delay:${120 + i * 110}ms`}
           >
             <div class="relative isolate flex flex-col overflow-hidden rounded-[14px] border border-white/[0.06] bg-night p-5">
               {card.featured && <div class="bp-card-glow pointer-events-none absolute -z-10" aria-hidden="true" />}
@@ -114,10 +126,10 @@ const cards = [
             </div>
 
             <ul class="mt-6 flex flex-col gap-3 self-start px-2" role="list">
-              {card.list.map((item) => (
-                <li class="flex gap-2.5 text-[14px] leading-[21px] text-white/75">
-                  <svg class="mt-[3.5px] shrink-0 text-cyan" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4.5 12.5l5 5 10-11" />
+              {card.list.map((item, k) => (
+                <li class="flex gap-2.5 text-[14px] leading-[21px] text-white/75" style={`--k:${k}`}>
+                  <svg class="bp-check mt-[3.5px] shrink-0 text-cyan" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path class="bp-tick" d="M4.5 12.5l5 5 10-11" pathLength="1" />
                   </svg>
                   <span>{item}</span>
                 </li>
@@ -149,6 +161,27 @@ const cards = [
     width: 100%;
     height: 100%;
     fill: currentColor;
+  }
+  .bp-check {
+    animation: bp-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.12s + var(--k, 0) * 0.1s) both;
+  }
+  .bp-tick {
+    stroke-dasharray: 1;
+    animation: bp-draw 0.42s ease calc(0.25s + var(--k, 0) * 0.1s) both;
+  }
+  @keyframes bp-pop {
+    from {
+      transform: scale(0.35);
+      opacity: 0;
+    }
+  }
+  @keyframes bp-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
   }
   .bp-wa :global(title) {
     display: none;

@@ -1,0 +1,80 @@
+---
+import { Image } from "astro:assets";
+import PageHero from "@/components/page/PageHero.astro";
+import CallMeWidget from "@/components/page/CallMeWidget.astro";
+import Button from "@/components/shared/Button.astro";
+import WaveGlyph from "@/components/shared/WaveGlyph.astro";
+import photo from "@/assets/photos/work/owner-laptop.jpg";
+import { serviceHero as h, serviceLinks as links } from "@/data/ai-customer-service";
+---
+
+<PageHero
+  eyebrow={h.eyebrow}
+  titleBefore={h.titleBefore}
+  titleAccent={h.titleAccent}
+  lead={h.lead}
+  id="service-title"
+>
+  <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
+    <Button href={links.trial} variant="white">{h.actions.trial}</Button>
+    <Button href={links.demo} variant="glass">{h.actions.demo}</Button>
+    <button
+      type="button"
+      data-focus-callme
+      class="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-white/16 bg-white/[0.04] px-5 text-[15px] font-medium text-brand-100 transition-colors hover:bg-white/10 hover:text-white"
+    >
+      <span class="size-2 rounded-full bg-cyan" aria-hidden="true"></span>
+      {h.actions.tryLive}
+    </button>
+  </div>
+
+  <CallMeWidget title={h.callMeTitle} />
+  <p class="mt-4 max-w-[500px] text-[13.5px] leading-[21px] text-brand-100/70">{h.marketLine}</p>
+
+  <div slot="visual" class="mx-auto w-full max-w-[490px]">
+    <div class="relative aspect-[3/4.35] overflow-hidden rounded-[28px] shadow-[0_50px_100px_-40px_rgba(3,10,31,0.85),0_0_0_1px_rgba(255,255,255,0.12)] tablet:aspect-[4/4.9] tablet:rounded-[32px]">
+      <Image
+        src={photo}
+        alt="Business owner managing customer service conversations at a laptop"
+        widths={[720, 1080, 1600]}
+        sizes="(min-width: 1200px) 860px, 140vw"
+        class="absolute inset-0 size-full object-cover object-[50%_20%]"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-night/90 via-night/15 to-night/25"></div>
+
+      <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 rounded-[16px] bg-night/85 px-3.5 py-2.5 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)] backdrop-blur-md">
+        <span class="text-[12.5px] font-medium">Zero guessed policies</span>
+        <span class="rounded-full bg-[#0a1f4d] px-2.5 py-0.5 font-mono text-[11px] font-medium text-cyan shadow-[inset_0_0_0_1px_rgba(90,209,255,0.35)]">Handoff with context</span>
+      </div>
+
+      <div class="absolute inset-x-3 bottom-3 rounded-[24px] bg-white/95 p-4 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl tablet:inset-x-4 tablet:bottom-4">
+        <div class="flex items-center justify-between border-b border-line pb-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="grid size-7 place-items-center rounded-full bg-brand text-white"><WaveGlyph /></span>
+            <div>
+              <p class="text-[13px] font-medium text-ink">Sunday Session Rescheduled</p>
+              <p class="text-[11px] text-muted">Moved from Mon 9 AM → Tue 3 PM</p>
+            </div>
+          </div>
+          <span class="rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-medium text-positive">Email Sent</span>
+        </div>
+        <p class="mt-3 text-[11.5px] leading-[16px] text-muted">{h.caption}</p>
+      </div>
+    </div>
+  </div>
+
+  <ul slot="below" class="grid grid-cols-2 gap-x-5 gap-y-4 border-t border-ink/10 pt-6 tablet:gap-x-8 desktop:grid-cols-4">
+    {
+      h.checks.map((c) => (
+        <li class="flex items-start gap-2 text-[13px] leading-[18px] font-medium text-slate tablet:text-[13.5px]">
+          <svg aria-hidden="true" class="mt-px shrink-0 text-brand" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+          </svg>
+          {c}
+        </li>
+      ))
+    }
+  </ul>
+</PageHero>

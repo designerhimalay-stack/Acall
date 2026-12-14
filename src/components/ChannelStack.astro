@@ -25,6 +25,7 @@ import ChatMock from "@/components/channels/ChatMock.astro";
 import WhatsAppMock from "@/components/channels/WhatsAppMock.astro";
 import EmailMock from "@/components/channels/EmailMock.astro";
 import BookingMock from "@/components/channels/BookingMock.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
 
 type Key = "calls" | "website" | "whatsapp" | "email" | "booking";
 
@@ -78,29 +79,13 @@ const chips: Record<Key, { mark: string; tone: string }> = {
 <section id="channels" class="px-5 pt-[70px] md:pt-[100px] lg:pt-[120px] xl:pt-[150px]" aria-labelledby="channels-title">
   <div class="mx-auto max-w-[1200px]">
     <!-- Header -->
-    <div class="mx-auto flex max-w-[800px] flex-col items-center text-center">
-      <span
-        class="reveal flex h-10 items-center gap-[5px] rounded-[48px] border border-[#dadce0] bg-[#f2f3f4] px-5 text-[16px] leading-[17.6px] text-ink shadow-[inset_0_0_20px_rgba(36,89,201,0.15)]"
-      >
-        <svg aria-hidden="true" width="18" height="17" viewBox="0 0 24 23" class="text-brand" fill="currentColor">
-          <path d="M12 0.8l3.3 6.9 7.5 1-5.5 5.2 1.4 7.5L12 17.7l-6.7 3.7 1.4-7.5L1.2 8.7l7.5-1L12 0.8z"></path>
-        </svg>
-        Every channel
-      </span>
-      <h2
-        id="channels-title"
-        class="reveal mt-5 text-[32px] leading-[35.2px] font-medium tracking-[-0.64px] text-ink md:text-[45px] md:leading-[49.5px] md:tracking-[-0.9px] lg:text-[50px] lg:leading-[55px] lg:tracking-[-1px] xl:text-[60px] xl:leading-[66px] xl:tracking-[-1.2px]"
-        style="--reveal-delay:80ms"
-      >
-        Answer customers wherever they reach you
-      </h2>
-      <p
-        class="reveal max-w-[750px] pt-6 text-[16px] leading-[22.4px] text-slate md:text-[18px] md:leading-[25.2px]"
-        style="--reveal-delay:160ms"
-      >
-        One trained agent on the channels you enable. Answer, qualify, book.
-      </p>
-    </div>
+    <SectionHead
+      id="channels-title"
+      eyebrow="Every channel"
+      title="Answer customers wherever they reach you"
+      lead="One trained agent on the channels you enable. Answer, qualify, book."
+      class="max-w-[800px]!"
+    />
 
     <!-- Stack -->
     <div data-cs-holder class="relative flex flex-col pb-[50px] md:pt-[15px] md:pb-[70px] lg:pt-[25px] lg:pb-[80px]">

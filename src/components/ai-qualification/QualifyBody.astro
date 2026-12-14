@@ -1,0 +1,190 @@
+---
+/**
+ * Daylight & night chapters for /ai-lead-qualification:
+ * 1. Interactive Branching Intake Playbook (white band)
+ * 2. Qualification Capabilities + 4-Step Flow + Home Showing Spotlight (page band)
+ * 3. Outbound Follow-up Pair (night band)
+ * 4. Where It Fits + Related Guides (white band)
+ */
+import { Image } from "astro:assets";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import FeatureCard from "@/components/page/FeatureCard.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import agentPhoto from "@/assets/photos/work/caller-bright-office.jpg";
+import {
+  intakePlaybook as ip,
+  qualifyCapabilities as cap,
+  qualifyWorkflow as wf,
+  qualifyOutbound as ob,
+  qualifyFits as fits,
+  qualifyGuides,
+  qualifyLinks as links,
+} from "@/data/ai-qualification";
+---
+
+<!-- 1. Interactive Intake Playbook -->
+<PageSection id="intake-playbook" tone="white">
+  <SectionHead
+    id="playbook-title"
+    eyebrow={ip.eyebrow}
+    title={ip.titleBefore}
+    accent={ip.titleAccent}
+    lead={ip.lead}
+  />
+
+  <div data-lq-book class="reveal mt-12 rounded-[28px] bg-[#eef5ff] p-4 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.1)] tablet:p-7">
+    <div role="tablist" aria-label="Industry intake presets" class="flex flex-wrap gap-2">
+      {
+        ip.presets.map((pr, i) => (
+          <button
+            type="button"
+            role="tab"
+            data-lq-tab={i}
+            aria-selected={i === 0 ? "true" : "false"}
+            class="cursor-pointer rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors aria-[selected=true]:bg-ink aria-[selected=true]:text-white aria-[selected=false]:bg-white aria-[selected=false]:text-slate aria-[selected=false]:hover:text-ink"
+          >
+            {pr.label}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      ip.presets.map((pr, i) => (
+        <div
+          data-lq-panel={i}
+          class:list={[
+            "mt-5 grid gap-5 rounded-[22px] border border-line bg-white p-6 md:grid-cols-[1.2fr_0.9fr]",
+            i !== 0 && "hidden",
+          ]}
+        >
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-[11px] font-medium text-brand uppercase">{pr.sourceTag}</span>
+            {pr.questions.map((row) => (
+              <div class="rounded-[14px] bg-[#f8fafc] p-3.5 shadow-[inset_0_0_0_1px_var(--color-line)]">
+                <p class="text-[12.5px] font-medium text-muted">Q: {row.q}</p>
+                <p class="mt-1 text-[14.5px] font-medium text-ink">A: {row.a}</p>
+              </div>
+            ))}
+          </div>
+
+          <div class="flex flex-col justify-between gap-4 rounded-[18px] bg-night p-5 text-white">
+            <div>
+              <span class="inline-flex rounded-full bg-cyan/15 px-3 py-1 font-mono text-[11px] text-cyan">
+                {pr.crmTarget}
+              </span>
+              <h3 class="mt-4 text-[19px] leading-[26px] font-medium text-white">Routing outcome</h3>
+              <p class="mt-2 text-[14.5px] leading-[22px] text-white/75">{pr.outcome}</p>
+            </div>
+            <p class="border-t border-white/10 pt-3 text-[12px] text-white/55">
+              Summary + full transcript saved in dashboard.
+            </p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</PageSection>
+
+<!-- 2. Capabilities + 4-Step Flow -->
+<PageSection id="qualify-capabilities">
+  <SectionHead
+    id="lq-cap-title"
+    eyebrow={cap.eyebrow}
+    title={cap.titleBefore}
+    accent={cap.titleAccent}
+    lead={cap.lead}
+  />
+
+  <div data-asm-group class="mt-14 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
+    {cap.items.map((it) => <FeatureCard icon={it.key} title={it.title} body={it.body} />)}
+  </div>
+
+  <div class="mt-20">
+    <SectionHead id="lq-how-title" eyebrow={wf.eyebrow} title={wf.titleBefore} accent={wf.titleAccent} size="md" />
+
+    <ol data-asm-group class="mt-12 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-4">
+      {
+        wf.steps.map((st) => (
+          <li class="asm rounded-[22px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_rgba(227,232,238,0.8)]">
+            <span class="inline-flex h-7 items-center rounded-full bg-brand-50 px-2.5 font-mono text-[11.5px] font-medium text-brand">
+              Step {st.num}
+            </span>
+            <h3 class="mt-4 text-[18px] font-medium text-ink">{st.title}</h3>
+            <p class="mt-2 text-[14.5px] leading-[22px] text-slate">{st.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="reveal mt-8 grid items-center gap-6 rounded-[26px] bg-white p-5 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_var(--color-line)] md:grid-cols-[260px_1fr] tablet:p-6">
+      <div class="relative aspect-[16/10] overflow-hidden rounded-[18px]">
+        <Image src={agentPhoto} alt="Real estate team reviewing qualified showing requests" widths={[480, 800]} sizes="260px" class="size-full object-cover object-[50%_20%]" />
+        <span class="absolute top-2.5 left-2.5 rounded-full bg-night/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+          {wf.illustrativeExample.label}
+        </span>
+      </div>
+      <p class="text-[17px] leading-[27px] font-medium text-ink">“{wf.illustrativeExample.body}”</p>
+    </div>
+  </div>
+</PageSection>
+
+<!-- 3. Follow up on your own lists (Night Band) -->
+<div class="mx-2 overflow-clip rounded-[32px] bg-night tablet:mx-4 tablet:rounded-[48px]">
+  <PageSection id="your-lists" tone="night" class="mx-0! rounded-none! py-20 tablet:py-28">
+    <SectionHead id="lq-lists-title" tone="dark" eyebrow={ob.eyebrow} title={ob.titleBefore} accent={ob.titleAccent}>
+      <Fragment slot="lead">
+        {ob.leadBefore}<a href={links.outbound} class="text-cyan underline-offset-4 hover:underline">{ob.leadLink}</a>{ob.leadAfter}
+      </Fragment>
+    </SectionHead>
+    <div data-asm-group class="mt-12 grid gap-4 desktop:grid-cols-3">
+      {ob.pillars.map((p) => <FeatureCard icon="qualify" title={p.title} body={p.body} tone="dark" />)}
+    </div>
+  </PageSection>
+</div>
+
+<!-- 4. Where It Fits + Related Guides -->
+<PageSection id="where-it-fits" tone="white">
+  <SectionHead id="lq-fits-title" eyebrow={fits.eyebrow} title={fits.titleBefore} accent={fits.titleAccent} />
+
+  <div data-asm-group class="mt-12 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
+    {
+      fits.items.map((item) => (
+        <a
+          href={item.href}
+          class="asm spot group flex flex-col justify-between rounded-[24px] bg-[#f8fafc] p-6 shadow-[inset_0_0_0_1px_var(--color-line)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_1px_var(--color-brand-200),0_16px_32px_-20px_rgba(10,37,64,0.2)]"
+        >
+          <div>
+            <h3 class="text-[19px] font-medium text-ink group-hover:text-brand">{item.title}</h3>
+            <p class="mt-2.5 text-[14.5px] leading-[22px] text-slate">{item.body}</p>
+          </div>
+          <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-brand">
+            See industry intake
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+
+  <RelatedStrip links={qualifyGuides} />
+</PageSection>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-lq-book]").forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-lq-tab]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-lq-panel]"));
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = tab.dataset.lqTab;
+        tabs.forEach((t) => {
+          t.setAttribute("aria-selected", String(t.dataset.lqTab === idx));
+        });
+        panels.forEach((p) => p.classList.toggle("hidden", p.dataset.lqPanel !== idx));
+      });
+    });
+  });
+</script>

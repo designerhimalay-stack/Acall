@@ -1,0 +1,26 @@
+---
+/**
+ * Chapter "WhatsApp": the landing page's WhatsApp card (split card + WhatsAppMock: the
+ * customer asks, the AI replies, a voice note, booked, then the WhatsApp voice call) with
+ * the two WhatsApp abilities; then the landing page's own follow-up cards (AutomationBento:
+ * unfinished chat follow-up and re-engagement) carrying this page's follow-up copy.
+ */
+import PageSection from "@/components/page/PageSection.astro";
+import SplitCard from "@/components/page/SplitCard.astro";
+import AbilityList from "@/components/page/AbilityList.astro";
+import WhatsAppMock from "@/components/channels/WhatsAppMock.astro";
+import AutomationBento from "@/components/sections/AutomationBento.astro";
+import { whatsapp } from "@/data/features";
+
+const [unfinished, reengage] = whatsapp.followUps;
+---
+
+<PageSection id="whatsapp">
+  <SplitCard id="whatsapp-title" chip={{ key: "whatsapp", label: "WhatsApp" }} title={whatsapp.titleBefore} accent={whatsapp.titleAccent} lead={whatsapp.lead}>
+    <AbilityList items={whatsapp.items} class="lg:grid-cols-1" />
+    <WhatsAppMock slot="mock" />
+  </SplitCard>
+  <div class="mt-4">
+    <AutomationBento embedded show={["unfinished", "reengage"]} copy={{ unfinished, reengage }} />
+  </div>
+</PageSection>

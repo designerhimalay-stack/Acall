@@ -1,0 +1,92 @@
+---
+/**
+ * Chapter "What's included": everything in the bundle, grouped as in the content, with
+ * "By plan" and "Paid add-on" chips where the content marks them. Ticks draw in group by
+ * group. Beside it (sticky on desktop), the dark plan details card with the live-from-
+ * pricing figures and the trial button.
+ */
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import Button from "@/components/shared/Button.astro";
+import WaveGlyph from "@/components/shared/WaveGlyph.astro";
+import { bundle, featureLinks, featuresHero } from "@/data/features";
+import { brand } from "@/data/brand";
+---
+
+<PageSection id="included" tone="white">
+  <SectionHead id="included-title" eyebrow={bundle.eyebrow} title={bundle.titleBefore} accent={bundle.titleAccent} lead={bundle.lead} />
+
+  <div class="mt-14 grid items-start gap-6 desktop:grid-cols-[minmax(0,1fr)_360px]">
+    <div class="columns-1 gap-4 tablet:columns-2">
+      {
+        bundle.groups.map((g) => (
+          <div data-play class="bd reveal mb-4 break-inside-avoid rounded-[24px] bg-[#f8fafc] p-6 shadow-[inset_0_0_0_1px_var(--color-line)]">
+            <p class="text-[12px] font-semibold tracking-[0.1em] text-brand uppercase">{g.title}</p>
+            <ul class="mt-4 flex flex-col gap-3">
+              {g.items.map((it, i) => (
+                <li class="flex items-start gap-3" style={`--i:${i}`}>
+                  <span aria-hidden="true" class="bd-dot mt-[1px] grid size-5 shrink-0 place-items-center rounded-full bg-brand text-white">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="bd-tick" d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" /></svg>
+                  </span>
+                  <span class="flex-1 text-[14.5px] leading-[21px] text-slate">
+                    {it.text}
+                    {it.byPlan && <span class="ml-1.5 inline-flex translate-y-[-1px] rounded-full bg-brand-50 px-2 py-0.5 align-middle text-[10.5px] font-semibold tracking-wide text-brand uppercase shadow-[inset_0_0_0_1px_#d8f4ff]">{bundle.byPlan}</span>}
+                    {it.addOn && <span class="ml-1.5 inline-flex translate-y-[-1px] rounded-full bg-coral-50 px-2 py-0.5 align-middle text-[10.5px] font-semibold tracking-wide text-[#c2410c] uppercase">{bundle.addOn}</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Plan details -->
+    <aside class="reveal relative overflow-hidden rounded-[28px] bg-night p-7 text-white desktop:sticky desktop:top-[150px]">
+      <div aria-hidden="true" class="absolute -top-24 -right-24 size-64 rounded-full bg-brand/40 blur-[80px]"></div>
+      <div class="relative">
+        <div class="flex items-center gap-2.5">
+          <span class="grid size-9 place-items-center rounded-full bg-white/10 text-cyan"><WaveGlyph /></span>
+          <p class="text-[16px] font-medium">{brand.name}</p>
+        </div>
+        <p class="mt-6 text-[12px] font-semibold tracking-[0.1em] text-cyan uppercase">{bundle.details.title}</p>
+        <dl class="mt-4 divide-y divide-white/[0.08]">
+          {
+            bundle.details.rows.map((r) => (
+              <div class="flex flex-col gap-1 py-3.5">
+                <dt class="text-[13px] text-white/50">{r.label}</dt>
+                <dd class="text-[16px] font-medium">{r.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <Button href={featureLinks.trial} variant="white" class="mt-6 w-full">{featuresHero.actions.trial}</Button>
+        <p class="mt-3 text-center text-[12.5px] text-white/50">{featuresHero.checks[3]}</p>
+      </div>
+    </aside>
+  </div>
+</PageSection>
+
+<style>
+  .bd-dot {
+    animation: bd-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.1s + var(--i) * 0.08s) both;
+  }
+  .bd-tick {
+    stroke-dasharray: 1;
+    animation: bd-draw 0.4s ease calc(0.25s + var(--i) * 0.08s) both;
+  }
+  @keyframes bd-pop {
+    from {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+  }
+  @keyframes bd-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

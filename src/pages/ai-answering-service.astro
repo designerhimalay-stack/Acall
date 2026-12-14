@@ -1,0 +1,27 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import AnsweringHero from "@/components/ai-answering/AnsweringHero.astro";
+import AnsweringBody from "@/components/ai-answering/AnsweringBody.astro";
+import FaqSplit from "@/components/sections/FaqSplit.astro";
+import ClosingCta from "@/components/sections/ClosingCta.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { answeringMeta, answeringFaq, answeringClosing, answeringLinks } from "@/data/ai-answering";
+---
+
+<Layout title={answeringMeta.title} description={answeringMeta.description} intro={false}>
+  <Nav current="ai-answering" />
+  <main class="relative">
+    <AnsweringHero />
+    <div class="relative">
+      <AnsweringBody />
+      <div class="mt-10 overflow-clip rounded-t-[32px] bg-night tablet:mt-16 tablet:rounded-t-[48px]">
+        <FaqSplit data={answeringFaq} />
+        <ClosingCta data={answeringClosing} accent="to voicemail again." trialHref={answeringLinks.trial} />
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+  <ChatLauncher />
+</Layout>

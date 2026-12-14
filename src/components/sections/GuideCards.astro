@@ -13,12 +13,11 @@ const linkCls = "font-medium text-brand underline-offset-4 hover:underline";
   <div class="mx-auto max-w-[1200px]">
     <SectionHead id="guide-title" eyebrow={guide.eyebrow} title={guide.title} lead={guide.lead} />
 
-    <ol class="mt-14 grid gap-4 lg:grid-cols-3" role="list">
+    <ol data-asm-group class="mt-14 grid gap-4 lg:grid-cols-3" role="list">
       {
         guide.items.map((item, i) => (
           <li
-            class="reveal flex flex-col rounded-[20px] border border-line bg-white p-7 tablet:p-8"
-            style={`--reveal-delay:${120 + i * 90}ms`}
+            class="asm spot relative flex flex-col overflow-hidden rounded-[20px] border border-line bg-white p-7 transition-[transform,box-shadow] duration-500 ease-out-soft hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-22px_rgba(10,37,64,0.22)] motion-reduce:transition-none tablet:p-8"
           >
             <span class="grid size-10 place-items-center rounded-[12px] bg-brand-50 text-[15px] font-semibold text-brand tabular-nums">
               {i + 1}

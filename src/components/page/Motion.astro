@@ -1,0 +1,105 @@
+---
+/**
+ * Motion driver for inner pages (styles in global.css, "Assemble").
+ *
+ * - Entrances: every block (.reveal) and card (.asm) enters from its own side as it comes
+ *   into view and settles into place. Its start offset comes from where it sits: left of
+ *   the page's centre line -> from the left, right of it -> from the right, on it -> from
+ *   below; a slight tilt straightens as it lands. Siblings in one [data-asm-group] follow
+ *   one another 110ms apart. Headline words (.asm-w) converge on the middle of the line.
+ * - Product visuals ([data-play]): get .is-playing when they come into view, which starts
+ *   their CSS animations (paused until then); inside a card, once the card has landed.
+ * - Pointer light (.spot): writes the pointer position to --mx / --my.
+ * No loaders and no skeletons. Reduced motion: everything shows at once (CSS).
+ */
+---
+
+<script>
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Entrances.
+  const blocks = document.querySelectorAll<HTMLElement>(".reveal, .asm");
+  const groupIndex = (el: HTMLElement) => {
+    const group = el.closest("[data-asm-group]");
+    return group ? Array.from(group.querySelectorAll(":scope > .asm, :scope > * > .asm, :scope > .reveal")).indexOf(el) : 0;
+  };
+  const aim = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    const mid = document.documentElement.clientWidth / 2;
+    const off = (r.left + r.width / 2 - mid) / mid; // -1 (far left) .. 1 (far right)
+    if (Math.abs(off) < 0.12 || r.width > mid * 1.5) {
+      el.style.setProperty("--ax", "0px");
+      el.style.setProperty("--ay", "44px");
+      el.style.setProperty("--ar", "0deg");
+    } else {
+      const dir = Math.sign(off);
+      el.style.setProperty("--ax", `${Math.round(dir * (70 + Math.abs(off) * 60))}px`);
+      el.style.setProperty("--ay", "18px");
+      el.style.setProperty("--ar", `${(dir * 2.5).toFixed(1)}deg`);
+    }
+    const i = Math.max(0, groupIndex(el));
+    if (i) el.style.setProperty("--ad", `${i * 110}ms`);
+  };
+  if (calm) {
+    blocks.forEach((b) => b.classList.add("is-in"));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          io.unobserve(el);
+          aim(el);
+          el.classList.add("is-in");
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
+    );
+    blocks.forEach((b) => io.observe(b));
+  }
+
+  // Product visuals.
+  const players = document.querySelectorAll<HTMLElement>("[data-play]");
+  const play = (el: HTMLElement) => {
+    el.classList.add("is-playing");
+    el.dispatchEvent(new CustomEvent("play"));
+  };
+  const pio = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const el = e.target as HTMLElement;
+        pio.unobserve(el);
+        // Inside an entering card or block: start once it has landed.
+        const host = el.closest<HTMLElement>(".asm, .reveal");
+        if (host && !calm) {
+          const start = () => setTimeout(() => play(el), 700);
+          if (host.classList.contains("is-in")) start();
+          else {
+            const mo = new MutationObserver(() => {
+              if (!host.classList.contains("is-in")) return;
+              mo.disconnect();
+              start();
+            });
+            mo.observe(host, { attributes: true, attributeFilter: ["class"] });
+          }
+        } else play(el);
+      }
+    },
+    { threshold: 0.35 },
+  );
+  players.forEach((p) => pio.observe(p));
+
+  // Pointer light.
+  document.addEventListener(
+    "pointermove",
+    (e) => {
+      const card = (e.target as Element)?.closest?.<HTMLElement>(".spot");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    },
+    { passive: true },
+  );
+</script>

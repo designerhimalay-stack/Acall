@@ -1,0 +1,187 @@
+---
+/**
+ * Daylight & night chapters for /ai-customer-service:
+ * 1. Interactive 3-Mode Resolution Console (white band)
+ * 2. 6 Capabilities + 4-Step Flow + Sunday Gym Member Example (page band)
+ * 3. Human Handoff Guardrails (night band)
+ * 4. Where It Fits + Related Guides (white band)
+ */
+import { Image } from "astro:assets";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import FeatureCard from "@/components/page/FeatureCard.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import WaveGlyph from "@/components/shared/WaveGlyph.astro";
+import gymPhoto from "@/assets/photos/industry/fitness.jpg";
+import {
+  resolutionConsole as rc,
+  serviceCapabilities as cap,
+  serviceWorkflow as wf,
+  serviceHandoff as ho,
+  serviceFits as fits,
+  serviceGuides,
+} from "@/data/ai-customer-service";
+---
+
+<!-- 1. Interactive 3-Mode Resolution Console -->
+<PageSection id="resolution-console" tone="white">
+  <SectionHead
+    id="console-title"
+    eyebrow={rc.eyebrow}
+    title={rc.titleBefore}
+    accent={rc.titleAccent}
+    lead={rc.lead}
+  />
+
+  <div data-cs-console class="reveal mt-12 rounded-[28px] bg-[#eef5ff] p-4 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.1)] tablet:p-7">
+    <div role="tablist" aria-label="Customer service resolution modes" class="flex flex-wrap gap-2">
+      {
+        rc.modes.map((m, i) => (
+          <button
+            type="button"
+            role="tab"
+            data-csc-tab={i}
+            aria-selected={i === 0 ? "true" : "false"}
+            class="cursor-pointer rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors aria-[selected=true]:bg-ink aria-[selected=true]:text-white aria-[selected=false]:bg-white aria-[selected=false]:text-slate aria-[selected=false]:hover:text-ink"
+          >
+            {m.label}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      rc.modes.map((m, i) => (
+        <div
+          data-csc-panel={i}
+          class:list={[
+            "mt-5 rounded-[22px] border border-line bg-white p-6",
+            i !== 0 && "hidden",
+          ]}
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+            <span class="font-mono text-[11.5px] font-medium text-brand uppercase">{m.channel}</span>
+            <span class="rounded-full bg-positive-soft px-3 py-1 text-[12px] font-medium text-positive">{m.badge}</span>
+          </div>
+
+          <div class="mt-5 flex flex-col gap-3">
+            <div class="max-w-[80%] self-end rounded-[16px] rounded-br-[6px] bg-brand px-4 py-3 text-[14.5px] leading-[22px] text-white">
+              {m.customerMsg}
+            </div>
+            <div class="flex max-w-[85%] items-start gap-2.5 self-start rounded-[16px] rounded-bl-[6px] bg-surface px-4 py-3 text-[14.5px] leading-[22px] text-ink">
+              <span class="mt-1 shrink-0 text-brand"><WaveGlyph /></span>
+              <span>{m.aiMsg}</span>
+            </div>
+          </div>
+
+          <p class="mt-5 border-t border-line pt-4 text-[13.5px] font-medium text-slate">{m.detail}</p>
+        </div>
+      ))
+    }
+  </div>
+</PageSection>
+
+<!-- 2. Capabilities + 4-Step Flow -->
+<PageSection id="service-capabilities">
+  <SectionHead
+    id="cs-cap-title"
+    eyebrow={cap.eyebrow}
+    title={cap.titleBefore}
+    accent={cap.titleAccent}
+    lead={cap.lead}
+  />
+
+  <div data-asm-group class="mt-14 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
+    {cap.items.map((it) => <FeatureCard icon={it.key} title={it.title} body={it.body} />)}
+  </div>
+
+  <div class="mt-20">
+    <SectionHead id="cs-how-title" eyebrow={wf.eyebrow} title={wf.titleBefore} accent={wf.titleAccent} size="md" />
+
+    <ol data-asm-group class="mt-12 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-4">
+      {
+        wf.steps.map((st) => (
+          <li class="asm rounded-[22px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_rgba(227,232,238,0.8)]">
+            <span class="inline-flex h-7 items-center rounded-full bg-brand-50 px-2.5 font-mono text-[11.5px] font-medium text-brand">
+              Step {st.num}
+            </span>
+            <h3 class="mt-4 text-[18px] font-medium text-ink">{st.title}</h3>
+            <p class="mt-2 text-[14.5px] leading-[22px] text-slate">{st.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="reveal mt-8 grid items-center gap-6 rounded-[26px] bg-white p-5 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_var(--color-line)] md:grid-cols-[260px_1fr] tablet:p-6">
+      <div class="relative aspect-[16/10] overflow-hidden rounded-[18px]">
+        <Image src={gymPhoto} alt="Personal training studio booking rescheduled" widths={[480, 800]} sizes="260px" class="size-full object-cover" />
+        <span class="absolute top-2.5 left-2.5 rounded-full bg-night/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+          {wf.illustrativeExample.label}
+        </span>
+      </div>
+      <p class="text-[17px] leading-[27px] font-medium text-ink">“{wf.illustrativeExample.body}”</p>
+    </div>
+  </div>
+</PageSection>
+
+<!-- 3. Human Handoff (Night Band) -->
+<div class="mx-2 overflow-clip rounded-[32px] bg-night tablet:mx-4 tablet:rounded-[48px]">
+  <PageSection id="human-handoff" tone="night" class="mx-0! rounded-none! py-20 tablet:py-28">
+    <SectionHead
+      id="cs-handoff-title"
+      tone="dark"
+      eyebrow={ho.eyebrow}
+      title={ho.titleBefore}
+      accent={ho.titleAccent}
+      lead={ho.lead}
+    />
+    <div data-asm-group class="mt-12 grid gap-4 desktop:grid-cols-3">
+      {ho.pillars.map((p) => <FeatureCard icon={p.key} title={p.title} body={p.body} tone="dark" />)}
+    </div>
+  </PageSection>
+</div>
+
+<!-- 4. Where It Fits + Related Guides -->
+<PageSection id="where-it-fits" tone="white">
+  <SectionHead id="cs-fits-title" eyebrow={fits.eyebrow} title={fits.titleBefore} accent={fits.titleAccent} />
+
+  <div data-asm-group class="mt-12 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
+    {
+      fits.items.map((item) => (
+        <a
+          href={item.href}
+          class="asm spot group flex flex-col justify-between rounded-[24px] bg-[#f8fafc] p-6 shadow-[inset_0_0_0_1px_var(--color-line)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_1px_var(--color-brand-200),0_16px_32px_-20px_rgba(10,37,64,0.2)]"
+        >
+          <div>
+            <h3 class="text-[19px] font-medium text-ink group-hover:text-brand">{item.title}</h3>
+            <p class="mt-2.5 text-[14.5px] leading-[22px] text-slate">{item.body}</p>
+          </div>
+          <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-brand">
+            Explore industry use
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+
+  <RelatedStrip links={serviceGuides} />
+</PageSection>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-cs-console]").forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-csc-tab]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-csc-panel]"));
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = tab.dataset.cscTab;
+        tabs.forEach((t) => {
+          t.setAttribute("aria-selected", String(t.dataset.cscTab === idx));
+        });
+        panels.forEach((p) => p.classList.toggle("hidden", p.dataset.cscPanel !== idx));
+      });
+    });
+  });
+</script>

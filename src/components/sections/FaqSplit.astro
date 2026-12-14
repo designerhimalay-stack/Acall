@@ -6,7 +6,13 @@
  * `data-faq-ready`, so without JS every answer stays readable.
  */
 import SectionHead from "@/components/ui/SectionHead.astro";
-import { faq, links } from "@/data/sections";
+import { faq as homeFaq, links } from "@/data/sections";
+
+interface Props {
+  /** FAQ copy; defaults to the home page's. Same shape as `faq` in sections.ts. */
+  data?: typeof homeFaq;
+}
+const { data: faq = homeFaq } = Astro.props;
 ---
 
 <section id="faq" aria-labelledby="faq-title" class="px-3 py-20 tablet:px-8 tablet:py-28">

@@ -1,36 +1,51 @@
 ---
 /**
  * Fixed top navigation, in two looks: glass (over the hero) and light (over the page).
- *
- * Desktop: wrapper 76px tall, nav padding 14px 24px 0,
- * header row max-w 1088 / h 62 / padding 0 7px 0 24px / radius 999 / blur(18px).
- * Phone (<810): pill 12px from the edges, 10px from the top, 58px tall, logo + 44px hamburger.
- * Tablet (810-1199): desktop layout; links collapse into the hamburger below 1000px.
- *
- * Theme is a `data-theme="glass|light"` attribute on the root, swapped on scroll by the
- * script below; colours are driven by group-data-[theme=light]/nav: classes.
- * The menu forces the light look while open.
- *
- * Opening animation (with the hero's, while html.intro-play is set): the pill drops in as
- * a small circle, opens out to full width, then the logo, links and buttons fade in one
- * after another and the logo's bars "speak".
+ * Structure and links match https://aptacall-web-production.up.railway.app/:
+ * - Features
+ * - Solutions (2-column mega-menu: "Solutions by use case", 7 items with subtitles)
+ * - Business Types (2-column mega-menu: "Solutions by business type", 12 items)
+ * - Resources (Blog, FAQ, Knowledge Base with icon badges + subtitles, plus "Blog topics" pills)
+ * - Pricing
+ * - Right actions: Login, Book demo, Start free trial
  */
 import Button from "@/components/shared/Button.astro";
 import Logo from "@/components/shared/Logo.astro";
+import { nav, mobileBusinessTypes, type NavItem } from "@/data/nav";
 
-const links = [
-  { label: "Features", href: "#features" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Security", href: "#security" },
-  { label: "Blog", href: "#blog" },
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+
+const linkCls = [
+  "relative block text-[15px] leading-[18px] font-medium tracking-[-0.075px] whitespace-pre text-brand-100 transition-colors duration-200 ease-smooth hover:text-white motion-reduce:transition-none",
+  "group-data-[theme=light]/nav:text-slate group-data-[theme=light]/nav:hover:text-ink",
 ];
+const activeCls = "text-white! group-data-[theme=light]/nav:text-ink!";
+const isActive = (item: NavItem) => item.menu?.some((l) => l.key === current) ?? false;
+
+// Icon badges for the Resources mega-menu (matching the reference site's Book, Question, Graduation Cap badges).
+const menuIcons: Record<string, { svg: string; tone: string }> = {
+  blog: {
+    svg: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    tone: "bg-brand text-white",
+  },
+  faq: {
+    svg: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/>',
+    tone: "bg-[linear-gradient(145deg,#fe5d87_0%,#0d1d72_100%)] text-white",
+  },
+  "knowledge-base": {
+    svg: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 10v6"/>',
+    tone: "bg-[linear-gradient(145deg,#0d1d72_0%,#334155_100%)] text-white",
+  },
+};
 ---
 
 <div
   data-nav
   data-theme="glass"
-  class="group/nav pointer-events-none fixed inset-x-0 top-0 z-10 tablet:h-[76px]"
+  class="group/nav pointer-events-none fixed inset-x-0 top-0 z-30 tablet:h-[76px]"
 >
   <nav
     aria-label="Main"
@@ -40,9 +55,9 @@ const links = [
     <div
       data-nav-row
       class:list={[
-        "pointer-events-auto relative flex h-[58px] w-full max-w-[1088px] shrink-0 items-center justify-between rounded-[999px] pr-[6px] pl-5 backdrop-blur-[18px] tablet:h-[62px] tablet:pr-[7px] tablet:pl-6",
+        "pointer-events-auto relative flex h-[58px] w-full max-w-[1200px] shrink-0 items-center justify-between rounded-[999px] pr-[6px] pl-5 backdrop-blur-[18px] tablet:h-[62px] tablet:pr-[7px] tablet:pl-6",
         "bg-[rgba(255,255,255,0.1)] shadow-[0_1px_2px_0_rgba(10,37,64,0.04),inset_0_0_0_1px_rgba(255,255,255,0.2)]",
-        "group-data-[theme=light]/nav:bg-[rgba(255,255,255,0.88)] group-data-[theme=light]/nav:shadow-[0_1px_2px_0_rgba(10,37,64,0.04),inset_0_0_0_1px_rgba(255,255,255,0)]",
+        "group-data-[theme=light]/nav:bg-[rgba(255,255,255,0.96)] group-data-[theme=light]/nav:shadow-[0_1px_2px_0_rgba(10,37,64,0.06),0_12px_32px_-16px_rgba(10,37,64,0.16),inset_0_0_0_1px_rgba(227,232,238,0.85)]",
         "transition-[background-color,box-shadow] duration-300 ease-smooth motion-reduce:transition-none",
       ]}
     >
@@ -54,36 +69,177 @@ const links = [
         ]}
       />
 
-      <!-- Links -->
-      <ul class="hidden items-center gap-[28px] min-[1000px]:flex">
+      <!-- Links (desktop) -->
+      <ul class="hidden items-center gap-[26px] desktop:flex">
         {
-          links.map((l) => (
-            <li>
-              <a
-                href={l.href}
-                class:list={[
-                  "block text-[15px] leading-[18px] font-medium tracking-[-0.075px] whitespace-pre text-brand-100 transition-colors duration-200 ease-smooth hover:text-white motion-reduce:transition-none",
-                  "group-data-[theme=light]/nav:text-slate group-data-[theme=light]/nav:hover:text-ink",
-                ]}
-              >
-                {l.label}
-              </a>
-            </li>
-          ))
+          nav.items.map((item) =>
+            item.menu ? (
+              <li class="relative" data-nav-dd>
+                <button
+                  type="button"
+                  data-dd-toggle
+                  aria-expanded="false"
+                  aria-controls={`nav-menu-${item.key}`}
+                  class:list={[linkCls, "nav-link flex cursor-pointer items-center gap-1", isActive(item) && activeCls]}
+                >
+                  {item.label}
+                  <svg
+                    data-dd-chevron
+                    aria-hidden="true"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="mt-px transition-transform duration-300 ease-out-soft motion-reduce:transition-none"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+
+                <div id={`nav-menu-${item.key}`} data-dd-panel class="absolute top-full left-1/2 pt-[22px]">
+                  <div
+                    class:list={[
+                      "rounded-[22px] border border-line bg-white p-3 shadow-[0_1px_2px_rgba(10,37,64,0.05),0_24px_48px_-20px_rgba(10,37,64,0.3)] backdrop-blur-[18px]",
+                      item.key === "solutions"
+                        ? "w-[580px]"
+                        : item.wide
+                          ? "w-[520px]"
+                          : "w-[360px]",
+                    ]}
+                  >
+                    {item.heading && (
+                      <p class="px-3 pt-1 pb-2 text-[11.5px] font-semibold tracking-[0.06em] text-muted uppercase">
+                        {item.heading}
+                      </p>
+                    )}
+
+                    <ul class:list={[item.wide ? "grid grid-cols-2 gap-1" : "flex flex-col gap-0.5"]}>
+                      {item.menu.map((l, i) => (
+                        <li data-dd-item style={`--i:${item.wide ? Math.floor(i / 2) : i}`}>
+                          <a
+                            href={l.href}
+                            aria-current={l.key === current ? "page" : undefined}
+                            class:list={[
+                              "group/item flex items-start gap-3 rounded-[14px] px-3 transition-colors duration-200 hover:bg-surface aria-[current=page]:bg-brand-50/75",
+                              l.subtitle ? "py-2.5" : "items-center py-[10px]",
+                            ]}
+                          >
+                            {menuIcons[l.key] ? (
+                              <span
+                                class:list={[
+                                  "mt-0.5 grid size-9 shrink-0 place-items-center rounded-[10px] transition-transform duration-300 ease-out-soft group-hover/item:scale-105 motion-reduce:transition-none",
+                                  menuIcons[l.key].tone,
+                                ]}
+                              >
+                                <svg
+                                  aria-hidden="true"
+                                  width="17"
+                                  height="17"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  set:html={menuIcons[l.key].svg}
+                                />
+                              </span>
+                            ) : !l.subtitle ? (
+                              <span
+                                aria-hidden="true"
+                                class="size-1.5 shrink-0 rounded-full bg-brand-200 transition-[background-color,transform] duration-300 group-hover/item:scale-150 group-hover/item:bg-brand"
+                              />
+                            ) : null}
+
+                            <span class="min-w-0 flex-1">
+                              <span class="block text-[14.5px] leading-[19px] font-medium text-ink group-hover/item:text-brand group-aria-[current=page]/item:text-brand">
+                                {l.label}
+                              </span>
+                              {l.subtitle && (
+                                <span class="mt-0.5 block text-[12.5px] leading-[17px] text-muted">
+                                  {l.subtitle}
+                                </span>
+                              )}
+                            </span>
+
+                            <svg
+                              aria-hidden="true"
+                              width="14"
+                              height="14"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              class:list={[
+                                "-translate-x-1 shrink-0 text-brand opacity-0 transition duration-300 ease-out-soft group-hover/item:translate-x-0 group-hover/item:opacity-100",
+                                l.subtitle && "mt-1",
+                              ]}
+                            >
+                              <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {item.topics && item.topics.length > 0 && (
+                      <div class="mt-2 border-t border-line px-3 pt-3 pb-1">
+                        {item.topicsHeading && (
+                          <p class="mb-2 text-[11px] font-semibold tracking-[0.06em] text-muted uppercase">
+                            {item.topicsHeading}
+                          </p>
+                        )}
+                        <div class="flex flex-wrap gap-1.5">
+                          {item.topics.map((t) => (
+                            <a
+                              href={t.href}
+                              class="rounded-full border border-line bg-surface/60 px-2.5 py-1 text-[12px] leading-none font-medium text-slate transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand"
+                            >
+                              {t.label}
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={item.key === current ? "page" : undefined}
+                  class:list={[linkCls, "nav-link", item.key === current && activeCls]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ),
+          )
         }
       </ul>
 
-      <!-- Right cluster: actions (tablet+) + hamburger (< 1000px) -->
-      <div class="flex shrink-0 items-center gap-3">
-        <div class="hidden items-center gap-5 tablet:flex">
+      <!-- Right cluster: actions (tablet+) + Book demo & menu button (phone) -->
+      <div class="flex shrink-0 items-center gap-2.5">
+        <div class="hidden items-center gap-2.5 tablet:flex">
+          <a href={nav.login.href} class:list={[linkCls, "nav-link mr-2.5"]}>{nav.login.label}</a>
           <a
-            href="#start"
+            href={nav.demo.href}
+            target={nav.demo.external ? "_blank" : undefined}
+            rel={nav.demo.external ? "noopener noreferrer" : undefined}
             class:list={[
-              "block text-[15px] leading-[18px] font-medium tracking-[-0.075px] whitespace-pre text-brand-100 transition-colors duration-200 ease-smooth hover:text-white motion-reduce:transition-none",
-              "group-data-[theme=light]/nav:text-slate group-data-[theme=light]/nav:hover:text-ink",
-            ]}>Log in</a
+              "inline-flex h-12 items-center rounded-full px-5 text-[15px] leading-[18px] font-medium tracking-[-0.075px] whitespace-pre transition-[background-color,color,box-shadow,transform] duration-300 ease-out-soft hover:-translate-y-px motion-reduce:transition-none",
+              "bg-white/10 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.22)] hover:bg-white/15",
+              "group-data-[theme=light]/nav:bg-white group-data-[theme=light]/nav:text-ink group-data-[theme=light]/nav:shadow-[inset_0_0_0_1px_var(--color-line)] group-data-[theme=light]/nav:hover:shadow-[inset_0_0_0_1px_var(--color-brand-200)]",
+            ]}>{nav.demo.label}</a
           >
-          <!-- Two CTA variants stacked, cross-faded with the theme -->
+          <!-- Two primary variants stacked, cross-faded with the theme -->
           <div class="relative h-12">
             <span
               data-cta="white"
@@ -92,7 +248,7 @@ const links = [
                 "group-data-[theme=light]/nav:pointer-events-none group-data-[theme=light]/nav:opacity-0",
               ]}
             >
-              <Button href="#start" variant="white">Start free</Button>
+              <Button href={nav.trial.href} variant="white">{nav.trial.label}</Button>
             </span>
             <span
               data-cta="dark"
@@ -102,7 +258,7 @@ const links = [
                 "group-data-[theme=light]/nav:pointer-events-auto group-data-[theme=light]/nav:opacity-100",
               ]}
             >
-              <Button href="#start" variant="dark" class="w-full">Start free</Button>
+              <Button href={nav.trial.href} variant="dark" class="w-full">{nav.trial.label}</Button>
             </span>
           </div>
         </div>
@@ -113,7 +269,7 @@ const links = [
           aria-expanded="false"
           aria-label="Open menu"
           class:list={[
-            "relative grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-white/15 text-white transition-colors duration-300 ease-smooth min-[1000px]:hidden motion-reduce:transition-none",
+            "relative grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-white/15 text-white transition-colors duration-300 ease-smooth desktop:hidden motion-reduce:transition-none",
             "group-data-[theme=light]/nav:bg-surface group-data-[theme=light]/nav:text-ink",
           ]}
         >
@@ -131,40 +287,187 @@ const links = [
       </div>
     </div>
 
-    <!-- Menu panel (phone + narrow tablet) -->
+    <!-- Menu panel (phone + tablet): matches reference mobile drawer structure -->
     <div
       data-nav-menu
       inert
-      class="pointer-events-none grid w-full max-w-[1088px] grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-smooth min-[1000px]:hidden motion-reduce:transition-none"
+      class="pointer-events-none grid w-full max-w-[1200px] grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-smooth desktop:hidden motion-reduce:transition-none"
     >
       <div class="overflow-hidden">
         <div
           id="nav-menu-panel"
-          class="mt-2 mb-4 rounded-[24px] border border-line bg-[rgba(255,255,255,0.94)] px-[19px] pt-[5px] pb-[18px] shadow-[0_1px_2px_0_rgba(10,37,64,0.04),0_16px_32px_-16px_rgba(10,37,64,0.25)] backdrop-blur-[18px]"
+          class="mt-2 mb-4 max-h-[calc(100svh-96px)] overflow-y-auto rounded-[24px] border border-line bg-[rgba(255,255,255,0.96)] px-[19px] pt-[5px] pb-[18px] shadow-[0_1px_2px_0_rgba(10,37,64,0.04),0_16px_32px_-16px_rgba(10,37,64,0.25)] backdrop-blur-[18px]"
         >
           <ul>
             {
-              links.map((l) => (
-                <li class="border-b border-line">
-                  <a
-                    href={l.href}
-                    data-nav-close
-                    class="block pt-[17px] pb-[14px] text-[16px] leading-[20px] font-medium tracking-[-0.16px] text-slate transition-colors duration-200 ease-smooth hover:text-ink motion-reduce:transition-none"
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))
+              nav.items.map((item) => {
+                if (item.menu && item.flattenMobile) {
+                  // Resources is flattened on mobile: Blog, FAQ, Knowledge Base as top-level rows
+                  return item.menu.map((l) => (
+                    <li class="border-b border-line">
+                      <a
+                        href={l.href}
+                        data-nav-close
+                        class="flex items-center justify-between pt-[16px] pb-[13px] text-[16px] leading-[20px] font-medium tracking-[-0.16px] text-slate transition-colors hover:text-ink"
+                      >
+                        {l.label}
+                      </a>
+                    </li>
+                  ));
+                }
+                if (item.menu) {
+                  const mobileList = item.key === "business-types" ? mobileBusinessTypes : item.menu;
+                  return (
+                    <li class="border-b border-line">
+                      <details class="group/acc">
+                        <summary class="flex cursor-pointer list-none items-center justify-between pt-[16px] pb-[13px] text-[16px] leading-[20px] font-medium tracking-[-0.16px] text-slate transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
+                          {item.label}
+                          <svg
+                            aria-hidden="true"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="transition-transform duration-300 ease-out-soft group-open/acc:rotate-180 motion-reduce:transition-none"
+                          >
+                            <path d="m6 9 6 6 6-6" />
+                          </svg>
+                        </summary>
+                        <ul class:list={["pb-3", item.wide && "grid grid-cols-1 gap-x-3 sm:grid-cols-2"]}>
+                          {mobileList.map((l) => (
+                            <li>
+                              <a
+                                href={l.href}
+                                data-nav-close
+                                aria-current={l.key === current ? "page" : undefined}
+                                class:list={[
+                                  "block py-2 text-[15px] leading-[19px] transition-colors hover:text-ink",
+                                  l.key === current ? "font-medium text-brand" : "text-muted",
+                                ]}
+                              >
+                                {l.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    </li>
+                  );
+                }
+                return (
+                  <li class="border-b border-line">
+                    <a
+                      href={item.href}
+                      data-nav-close
+                      aria-current={item.key === current ? "page" : undefined}
+                      class:list={[
+                        "flex items-center justify-between pt-[16px] pb-[13px] text-[16px] leading-[20px] font-medium tracking-[-0.16px] transition-colors duration-200 ease-smooth hover:text-ink motion-reduce:transition-none",
+                        item.key === current ? "text-ink" : "text-slate",
+                      ]}
+                    >
+                      {item.label}
+                      {item.key === current && <span aria-hidden="true" class="size-1.5 rounded-full bg-brand" />}
+                    </a>
+                  </li>
+                );
+              })
             }
           </ul>
-          <div class="mt-1" data-nav-close-wrap>
-            <Button href="#start" variant="dark" class="w-full">Start free</Button>
+
+          <!-- Mobile drawer CTAs: Login -> Start free trial -> Book demo -->
+          <div class="mt-4 flex flex-col gap-2" data-nav-close-wrap>
+            <a
+              href={nav.login.href}
+              class="inline-flex h-11 items-center justify-center rounded-full bg-white px-5 text-[15px] leading-[18px] font-medium text-ink shadow-[inset_0_0_0_1px_var(--color-line)]"
+              >{nav.login.label}</a
+            >
+            <Button href={nav.trial.href} variant="dark" class="w-full">{nav.trial.label}</Button>
+            <a
+              href={nav.demo.href}
+              target={nav.demo.external ? "_blank" : undefined}
+              rel={nav.demo.external ? "noopener noreferrer" : undefined}
+              class="inline-flex h-11 items-center justify-center rounded-full bg-white px-5 text-[15px] leading-[18px] font-medium text-ink shadow-[inset_0_0_0_1px_var(--color-line)]"
+              >{nav.demo.label}</a
+            >
           </div>
         </div>
       </div>
     </div>
   </nav>
 </div>
+
+<style>
+  /* Active page: a small dot under the link. */
+  .nav-link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+  /* Mega-menus: open on hover, keyboard focus or click. */
+  [data-dd-panel] {
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.98);
+    transform-origin: 50% 0;
+    transition:
+      opacity 0.2s ease,
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.3s;
+  }
+  [data-dd-item] {
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) {
+    [data-nav-dd]:hover [data-dd-panel] {
+      visibility: visible;
+      opacity: 1;
+      transform: translate(-50%, 0);
+      transition-delay: 0s;
+    }
+    [data-nav-dd]:hover [data-dd-item] {
+      opacity: 1;
+      transform: none;
+      transition-delay: calc(35ms + var(--i) * 35ms);
+    }
+    [data-nav-dd]:hover [data-dd-chevron] {
+      transform: rotate(180deg);
+    }
+  }
+  [data-nav-dd][data-open="true"] [data-dd-panel] {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition-delay: 0s;
+  }
+  [data-nav-dd][data-open="true"] [data-dd-item] {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(35ms + var(--i) * 35ms);
+  }
+  [data-nav-dd][data-open="true"] [data-dd-chevron] {
+    transform: rotate(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-dd-panel],
+    [data-dd-item] {
+      transition: none;
+    }
+  }
+</style>
 
 <style is:global>
   html.intro [data-nav-row],
@@ -237,7 +540,7 @@ const links = [
 </style>
 
 <script>
-  const LINKS_BP = 1000;
+  const LINKS_BP = 1200;
   const FALLBACK = 1080;
 
   document.querySelectorAll<HTMLElement>("[data-nav]").forEach((nav) => {
@@ -251,14 +554,11 @@ const links = [
     let open = false;
     let ticking = false;
 
-    // Switch to the light theme as the hero's sky fade reaches the nav, at every width
-    // (just before the fade starts, while the colour under the nav is still blue).
     const computeThreshold = () => {
       const sky = document.querySelector("[data-hero-sky]");
-      // --fade is the hero's below-the-fold fade zone (set in Hero.astro).
       const fade = sky ? parseFloat(getComputedStyle(sky).getPropertyValue("--fade")) || 300 : 0;
       threshold = sky
-        ? sky.getBoundingClientRect().bottom + window.scrollY - fade - 40
+        ? sky.getBoundingClientRect().bottom + window.scrollY - fade - 80
         : FALLBACK;
     };
 
@@ -315,6 +615,39 @@ const links = [
     });
 
     toggle?.setAttribute("aria-controls", "nav-menu-panel");
+
+    const allDds = Array.from(nav.querySelectorAll<HTMLElement>("[data-nav-dd]"));
+    allDds.forEach((dd) => {
+      const btn = dd.querySelector<HTMLButtonElement>("[data-dd-toggle]");
+      const setDd = (value: boolean) => {
+        if (value) {
+          allDds.forEach((other) => {
+            if (other !== dd) {
+              other.dataset.open = "false";
+              other.querySelector<HTMLButtonElement>("[data-dd-toggle]")?.setAttribute("aria-expanded", "false");
+            }
+          });
+        }
+        dd.dataset.open = String(value);
+        btn?.setAttribute("aria-expanded", String(value));
+      };
+      btn?.addEventListener("click", () => setDd(dd.dataset.open !== "true"));
+      dd.addEventListener("mouseenter", () => btn?.setAttribute("aria-expanded", "true"));
+      dd.addEventListener("mouseleave", () => setDd(false));
+      dd.addEventListener("focusout", (e) => {
+        if (!dd.contains(e.relatedTarget as Node)) setDd(false);
+      });
+      dd.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDd(false)));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && dd.dataset.open === "true") {
+          setDd(false);
+          btn?.focus();
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if (!dd.contains(e.target as Node)) setDd(false);
+      });
+    });
     computeThreshold();
     update();
   });

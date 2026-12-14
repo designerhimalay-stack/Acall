@@ -1,0 +1,18 @@
+---
+/**
+ * Chapter "Plans": the landing page's "More than inbound" section (BeyondPlans: three
+ * plan-style cards, outbound highlighted) on a night band, carrying this page's header and
+ * its overage / WhatsApp copy. The outbound card keeps the landing copy; the next chapter
+ * covers outbound in detail.
+ */
+import BeyondPlans from "@/components/sections/BeyondPlans.astro";
+import { plans } from "@/data/features";
+
+const [overage, whatsapp] = plans.items;
+const linkText = "pricing page";
+const [before, after] = plans.lead.split(linkText);
+---
+
+<div id="plans" class="mx-2 scroll-mt-24 overflow-clip rounded-[32px] bg-night tablet:mx-4 tablet:rounded-[48px]">
+  <BeyondPlans head={{ eyebrow: plans.eyebrow, title: plans.title, lead: { before, link: linkText, after } }} overrides={{ overage, whatsapp }} />
+</div>

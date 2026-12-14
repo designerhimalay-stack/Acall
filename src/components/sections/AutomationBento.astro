@@ -10,7 +10,23 @@ import { automation, closing, links } from "@/data/sections";
 import gmailMark from "@/assets/brands/gmail.svg?raw";
 import waGlyph from "@/assets/brands/whatsapp-glyph.svg?raw";
 
-const [reminders, post, unfinished, reengage] = automation.items;
+type CardKey = "reminders" | "post" | "unfinished" | "reengage";
+interface Props {
+  /** Which cards to show (default: all four, as on the landing page). */
+  show?: CardKey[];
+  /** Title/body overrides per card (inner pages pass their own copy). */
+  copy?: Partial<Record<CardKey, { title: string; body: string }>>;
+  /** Inside another section: no section header or section padding. */
+  embedded?: boolean;
+}
+const { show = ["reminders", "post", "unfinished", "reengage"], copy = {}, embedded = false } = Astro.props;
+const [reminders, post, unfinished, reengage] = automation.items.map((it, i) => ({
+  ...it,
+  ...copy[(["reminders", "post", "unfinished", "reengage"] as const)[i]],
+}));
+const has = (k: CardKey) => show.includes(k);
+// Embedded with only the unfinished + re-engagement cards: one row, the wide card at 2/3.
+const pair = embedded && !has("reminders") && !has("post");
 
 // Short labels lifted word-for-word from the re-engagement body.
 const nudges = ["A friendly nudge", "A special offer", "A seasonal reminder", "A simple check-in"];
@@ -35,18 +51,20 @@ const windowCls = `relative mx-auto h-[230px] w-full max-w-[340px] overflow-hidd
 const chipCls = "flex h-[30px] items-center gap-1.5 rounded-full border border-line bg-white px-3 text-[11.5px] font-medium text-ink";
 ---
 
-<section id="automation" aria-labelledby="automation-title" class="px-3 py-24 tablet:px-8 tablet:py-32">
-  <div class="mx-auto max-w-[1200px]">
-    <SectionHead
-      id="automation-title"
-      eyebrow={automation.eyebrow}
-      title={automation.title}
-      lead={automation.lead}
-    />
+<section id={embedded ? undefined : "automation"} aria-labelledby={embedded ? undefined : "automation-title"} class:list={[!embedded && "px-3 py-24 tablet:px-8 tablet:py-32"]}>
+  <div class:list={["mx-auto max-w-[1200px]", pair && "grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"]}>
+    {!embedded && (
+      <SectionHead
+        id="automation-title"
+        eyebrow={automation.eyebrow}
+        title={automation.title}
+        lead={automation.lead}
+      />
+    )}
 
-    <div class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div class:list={["grid gap-4", pair ? "" : "md:grid-cols-2 lg:grid-cols-3", !embedded && "mt-14"]}>
       <!-- 1. Appointment reminders: the preview message arrives -->
-      <article class:list={[cardCls, "bg-[#eef5ff]"]}>
+      {has("reminders") && (<article class:list={[cardCls, "bg-[#eef5ff]"]}>
         <h3 class={titleCls}>{reminders.title}</h3>
         <p class={bodyCls}>{reminders.body}</p>
         <div class="mt-auto pt-9">
@@ -76,8 +94,9 @@ const chipCls = "flex h-[30px] items-center gap-1.5 rounded-full border border-l
         </div>
       </article>
 
+      )}
       <!-- 2. Post-appointment follow-ups: the customer picks "Next booking" -->
-      <article class:list={[cardCls, "bg-[#f3f7fd]"]} style="--reveal-delay:100ms">
+      {has("post") && (<article class:list={[cardCls, "bg-[#f3f7fd]"]} style="--reveal-delay:100ms">
         <h3 class={titleCls}>{post.title}</h3>
         <p class={bodyCls}>{post.body}</p>
         <div class="mt-auto pt-9">
@@ -104,8 +123,9 @@ const chipCls = "flex h-[30px] items-center gap-1.5 rounded-full border border-l
         </div>
       </article>
 
+      )}
       <!-- 3. Unfinished chat follow-ups: the follow-up message arrives -->
-      <article class:list={[cardCls, "bg-[#eef5ff] md:col-span-2 lg:col-span-1"]} style="--reveal-delay:200ms">
+      {has("unfinished") && (<article class:list={[cardCls, "bg-[#eef5ff]", !pair && "md:col-span-2 lg:col-span-1"]} style="--reveal-delay:200ms">
         <h3 class={titleCls}>{unfinished.title}</h3>
         <p class={bodyCls}>{unfinished.body}</p>
         <div class="mt-auto pt-9">
@@ -132,12 +152,12 @@ const chipCls = "flex h-[30px] items-center gap-1.5 rounded-full border border-l
             </div>
           </div>
         </div>
-      </article>
+      </article>)}
     </div>
 
     <!-- 4. Re-engagement campaigns (wide): statuses move from Sent to Booked -->
-    <article
-      class="reveal mt-4 grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[24px] bg-[#f3f7fd] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:pt-10 lg:pl-12"
+    {has("reengage") && (<article
+      class:list={["reveal grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[24px] bg-[#f3f7fd] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:pt-10 lg:pl-12", !pair && "mt-4", pair && "lg:grid-cols-[minmax(0,1fr)]! lg:gap-0 lg:pr-12"]}
     >
       <div class="px-6 pt-8 pb-10 tablet:px-10 tablet:pt-10 lg:px-0 lg:pt-4 lg:pb-12">
         <h3 class="text-[28px] leading-[34px] font-medium tracking-[-0.56px] text-ink tablet:text-[32px] tablet:leading-[38px] tablet:tracking-[-0.64px]">
@@ -204,7 +224,7 @@ const chipCls = "flex h-[30px] items-center gap-1.5 rounded-full border border-l
           </ul>
         </div>
       </div>
-    </article>
+    </article>)}
   </div>
 </section>
 

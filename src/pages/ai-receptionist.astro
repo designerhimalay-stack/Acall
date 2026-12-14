@@ -1,0 +1,66 @@
+---
+/**
+ * AI Receptionist page (/ai-receptionist).
+ * Three acts matching the AptaCall inner-page system:
+ * night hero, daylight chapters (alternating page/white bands + night plans band),
+ * and night close (FAQ, call to action, footer).
+ */
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import ReceptionistHero from "@/components/ai-receptionist/ReceptionistHero.astro";
+import FrontDeskContrast from "@/components/ai-receptionist/FrontDeskContrast.astro";
+import HowReceptionWorks from "@/components/ai-receptionist/HowReceptionWorks.astro";
+import ReceptionCoverage from "@/components/ai-receptionist/ReceptionCoverage.astro";
+import ReceptionAction from "@/components/ai-receptionist/ReceptionAction.astro";
+import BeyondPlans from "@/components/sections/BeyondPlans.astro";
+import ReceptionIntegrations from "@/components/ai-receptionist/ReceptionIntegrations.astro";
+import ReceptionScenarios from "@/components/ai-receptionist/ReceptionScenarios.astro";
+import FaqSplit from "@/components/sections/FaqSplit.astro";
+import ClosingCta from "@/components/sections/ClosingCta.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import {
+  receptionistMeta,
+  receptionistPlans,
+  receptionistFaq,
+  receptionistClosing,
+  receptionistLinks,
+} from "@/data/ai-receptionist";
+---
+
+<Layout title={receptionistMeta.title} description={receptionistMeta.description} intro={false}>
+  <Nav current="ai-receptionist" />
+  <main class="relative">
+    <ReceptionistHero />
+    <div class="relative">
+      <FrontDeskContrast />
+      <HowReceptionWorks />
+      <ReceptionCoverage />
+      <ReceptionAction />
+      <div id="plans" class="mx-2 scroll-mt-24 overflow-clip rounded-[32px] bg-night tablet:mx-4 tablet:rounded-[48px]">
+        <BeyondPlans
+          head={{
+            eyebrow: receptionistPlans.eyebrow,
+            title: receptionistPlans.title,
+            lead: receptionistPlans.lead,
+          }}
+          overrides={receptionistPlans.overrides}
+          pricingHref={receptionistLinks.pricing}
+        />
+      </div>
+      <ReceptionIntegrations />
+      <ReceptionScenarios />
+      <!-- Night close -->
+      <div class="mt-10 overflow-clip rounded-t-[32px] bg-night tablet:mt-16 tablet:rounded-t-[48px]">
+        <FaqSplit data={receptionistFaq} />
+        <ClosingCta
+          data={receptionistClosing}
+          accent="on your front line."
+          trialHref={receptionistLinks.trial}
+        />
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+  <ChatLauncher />
+</Layout>

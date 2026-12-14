@@ -1,0 +1,19 @@
+---
+/**
+ * Chapter "Chat": the landing page's website card (split card + ChatMock: launcher, widget,
+ * visitor asks, slots offered, booked) with the four chat abilities under the title.
+ * The lead is left out: it repeats the Booking chapter's lead word for word.
+ */
+import PageSection from "@/components/page/PageSection.astro";
+import SplitCard from "@/components/page/SplitCard.astro";
+import AbilityList from "@/components/page/AbilityList.astro";
+import ChatMock from "@/components/channels/ChatMock.astro";
+import { chatAgent } from "@/data/features";
+---
+
+<PageSection id="chat">
+  <SplitCard id="chat-title" chip={{ key: "website", label: "Website" }} title={chatAgent.titleBefore} accent={chatAgent.titleAccent} after={chatAgent.titleAfter}>
+    <AbilityList items={chatAgent.items} />
+    <ChatMock slot="mock" />
+  </SplitCard>
+</PageSection>

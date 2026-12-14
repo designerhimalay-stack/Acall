@@ -5,14 +5,36 @@
  * two buttons and the demo note.
  */
 import DotField from "@/components/shared/DotField.astro";
-import { closing, links } from "@/data/sections";
+import { closing as homeClosing, links } from "@/data/sections";
 
-// Split the title so "to voicemail" can carry the serif accent while the text stays verbatim.
-const ACCENT = "to voicemail";
-const at = closing.title.indexOf(ACCENT);
+interface Props {
+  data?: typeof homeClosing;
+  accent?: string;
+  trialHref?: string;
+}
+const { data: closing = homeClosing, accent = "to voicemail", trialHref = links.trial } = Astro.props;
+
+// Split the title so the accent phrase can carry the serif italic accent while the text stays verbatim.
+const at = accent ? closing.title.indexOf(accent) : -1;
 const titleBefore = at >= 0 ? closing.title.slice(0, at) : closing.title;
-const titleAccent = at >= 0 ? closing.title.slice(at, at + ACCENT.length) : "";
-const titleAfter = at >= 0 ? closing.title.slice(at + ACCENT.length) : "";
+const titleAccent = at >= 0 ? closing.title.slice(at, at + accent.length) : "";
+const titleAfter = at >= 0 ? closing.title.slice(at + accent.length) : "";
+
+const titleParts = [
+  ...titleBefore.trim().split(/\s+/).filter(Boolean).map((w) => ({ w, accent: false })),
+  ...titleAccent.trim().split(/\s+/).filter(Boolean).map((w) => ({ w, accent: true })),
+  ...titleAfter.trim().split(/\s+/).filter(Boolean).map((w) => ({ w, accent: false })),
+];
+// Attach trailing punctuation (e.g. ".") to the preceding word so no stray space appears.
+for (let i = titleParts.length - 1; i > 0; i--) {
+  if (/^[.,!?]+$/.test(titleParts[i].w)) {
+    titleParts[i - 1].w += titleParts[i].w;
+    titleParts.splice(i, 1);
+  }
+}
+const titleMid = (titleParts.length - 1) / 2;
+const wordStyle = (i: number) =>
+  `--wx:${Math.round((i - titleMid) * 30)}px;--wd:${(0.05 + Math.abs(i - titleMid) * 0.055).toFixed(2)}s`;
 
 const iconBoxes = [
   {
@@ -116,11 +138,22 @@ const iconBoxes = [
       <!-- Title -->
       <h2
         id="start-title"
-        class="reveal mt-6 text-[44px] leading-[50px] font-medium tracking-[-0.88px] text-balance text-white desktop:text-[60px] desktop:leading-[64px] desktop:tracking-[-1.2px]"
+        class="reveal asm-text mt-6 text-[44px] leading-[50px] font-medium tracking-[-0.88px] text-balance text-white desktop:text-[60px] desktop:leading-[64px] desktop:tracking-[-1.2px]"
         style="--reveal-delay:140ms"
       >
-        {titleBefore}<span class="font-serif font-normal tracking-[-0.02em] text-cyan italic">{titleAccent}</span
-        >{titleAfter}
+        {
+          titleParts.map((p, i) => (
+            <Fragment>
+              <span
+                class:list={["asm-w", p.accent && "font-serif font-normal tracking-[-0.02em] text-cyan italic"]}
+                style={wordStyle(i)}
+              >
+                {p.w}
+              </span>
+              {i < titleParts.length - 1 && " "}
+            </Fragment>
+          ))
+        }
       </h2>
 
       <!-- Lead -->
@@ -137,7 +170,7 @@ const iconBoxes = [
         style="--reveal-delay:260ms"
       >
         <a
-          href={links.trial}
+          href={trialHref}
           class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-cyan px-6 text-[15px] font-medium text-night transition-colors hover:bg-white"
         >
           {closing.button}

@@ -1,0 +1,202 @@
+---
+/**
+ * Daylight & night chapters for /ai-dispatch:
+ * 1. Interactive Routine vs. Urgent Triage Board (white band)
+ * 2. 6-Card Dispatch Bento + 4-Step Flow + 7:00 AM Leak Example (page band)
+ * 3. Team Fit & Clear Limits (night band — explicitly states no GPS/vehicle tracking)
+ * 4. Where It Fits + Related Guides (white band)
+ */
+import { Image } from "astro:assets";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import FeatureCard from "@/components/page/FeatureCard.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import ownerPhoto from "@/assets/photos/work/owner-laptop.jpg";
+import {
+  dispatchTriage as tr,
+  dispatchCapabilities as cap,
+  dispatchWorkflow as wf,
+  dispatchScope as sc,
+  dispatchFits as fits,
+  dispatchGuides,
+} from "@/data/ai-dispatch";
+---
+
+<!-- 1. Interactive Triage Board -->
+<PageSection id="triage-board" tone="white">
+  <SectionHead
+    id="triage-title"
+    eyebrow={tr.eyebrow}
+    title={tr.titleBefore}
+    accent={tr.titleAccent}
+    lead={tr.lead}
+  />
+
+  <div data-dp-triage class="reveal mt-12 rounded-[28px] bg-[#eef5ff] p-4 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.1)] tablet:p-7">
+    <div role="tablist" aria-label="Dispatch triage examples" class="flex flex-wrap gap-2">
+      {
+        tr.modes.map((m, i) => (
+          <button
+            type="button"
+            role="tab"
+            data-dp-tab={i}
+            aria-selected={i === 0 ? "true" : "false"}
+            class="cursor-pointer rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors aria-[selected=true]:bg-ink aria-[selected=true]:text-white aria-[selected=false]:bg-white aria-[selected=false]:text-slate aria-[selected=false]:hover:text-ink"
+          >
+            {m.label}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      tr.modes.map((m, i) => (
+        <div
+          data-dp-panel={i}
+          class:list={[
+            "mt-5 grid gap-5 rounded-[22px] border border-line bg-white p-6 md:grid-cols-[1fr_1.1fr]",
+            i !== 0 && "hidden",
+          ]}
+        >
+          <div class="flex flex-col justify-between gap-4">
+            <div>
+              <span
+                class:list={[
+                  "inline-flex h-7 items-center rounded-full px-3 text-[12px] font-medium",
+                  m.tone === "alert" ? "bg-[#fef2f2] text-[#b42318]" : "bg-brand-50 text-brand",
+                ]}
+              >
+                {m.badge}
+              </span>
+              <p class="mt-4 rounded-[16px] bg-surface p-4 text-[16px] leading-[24px] font-medium text-ink">
+                “{m.callerQuote}”
+              </p>
+            </div>
+            <div
+              class:list={[
+                "rounded-[14px] px-4 py-3 text-[13.5px] font-medium",
+                m.tone === "alert" ? "bg-[#fff5f5] text-[#b42318]" : "bg-positive-soft/75 text-positive",
+              ]}
+            >
+              {m.action}
+            </div>
+          </div>
+
+          <dl class="grid gap-2.5 rounded-[18px] bg-[#f8fafc] p-5 shadow-[inset_0_0_0_1px_var(--color-line)] sm:grid-cols-2">
+            {m.collected.map((row) => (
+              <div class="rounded-[12px] bg-white p-3 shadow-[inset_0_0_0_1px_var(--color-line)]">
+                <dt class="font-mono text-[10.5px] text-muted uppercase">{row.k}</dt>
+                <dd class="mt-1 text-[14px] font-medium text-ink">{row.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))
+    }
+  </div>
+</PageSection>
+
+<!-- 2. Capabilities + 4-Step Flow -->
+<PageSection id="dispatch-capabilities">
+  <SectionHead
+    id="dp-cap-title"
+    eyebrow={cap.eyebrow}
+    title={cap.titleBefore}
+    accent={cap.titleAccent}
+    lead={cap.lead}
+  />
+
+  <div data-asm-group class="mt-14 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
+    {cap.items.map((it) => <FeatureCard icon={it.key} title={it.title} body={it.body} />)}
+  </div>
+
+  <div class="mt-20">
+    <SectionHead id="dp-how-title" eyebrow={wf.eyebrow} title={wf.titleBefore} accent={wf.titleAccent} size="md" />
+
+    <ol data-asm-group class="mt-12 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-4">
+      {
+        wf.steps.map((st) => (
+          <li class="asm rounded-[22px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_rgba(227,232,238,0.8)]">
+            <span class="inline-flex h-7 items-center rounded-full bg-brand-50 px-2.5 font-mono text-[11.5px] font-medium text-brand">
+              Step {st.num}
+            </span>
+            <h3 class="mt-4 text-[18px] font-medium text-ink">{st.title}</h3>
+            <p class="mt-2 text-[14.5px] leading-[22px] text-slate">{st.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="reveal mt-8 grid items-center gap-6 rounded-[26px] bg-white p-5 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_var(--color-line)] md:grid-cols-[260px_1fr] tablet:p-6">
+      <div class="relative aspect-[16/10] overflow-hidden rounded-[18px]">
+        <Image src={ownerPhoto} alt="Office manager reviewing dispatched jobs" widths={[480, 800]} sizes="260px" class="size-full object-cover" />
+        <span class="absolute top-2.5 left-2.5 rounded-full bg-night/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+          {wf.illustrativeExample.label}
+        </span>
+      </div>
+      <p class="text-[17px] leading-[27px] font-medium text-ink">“{wf.illustrativeExample.body}”</p>
+    </div>
+  </div>
+</PageSection>
+
+<!-- 3. Scope & Clear Limits (Night Band) -->
+<div class="mx-2 overflow-clip rounded-[32px] bg-night tablet:mx-4 tablet:rounded-[48px]">
+  <PageSection id="team-fit" tone="night" class="mx-0! rounded-none! py-20 tablet:py-28">
+    <SectionHead
+      id="dp-scope-title"
+      tone="dark"
+      eyebrow={sc.eyebrow}
+      title={sc.titleBefore}
+      accent={sc.titleAccent}
+      lead={sc.lead}
+    />
+    <div data-asm-group class="mt-12 grid gap-4 desktop:grid-cols-3">
+      {sc.pillars.map((p) => <FeatureCard icon={p.key} title={p.title} body={p.body} tone="dark" />)}
+    </div>
+  </PageSection>
+</div>
+
+<!-- 4. Where It Fits + Related Guides -->
+<PageSection id="where-it-fits" tone="white">
+  <SectionHead id="dp-fits-title" eyebrow={fits.eyebrow} title={fits.titleBefore} accent={fits.titleAccent} />
+
+  <div data-asm-group class="mt-12 grid gap-4 desktop:grid-cols-3">
+    {
+      fits.items.map((item) => (
+        <a
+          href={item.href}
+          class="asm spot group flex flex-col justify-between rounded-[24px] bg-[#f8fafc] p-6 shadow-[inset_0_0_0_1px_var(--color-line)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_1px_var(--color-brand-200),0_16px_32px_-20px_rgba(10,37,64,0.2)]"
+        >
+          <div>
+            <h3 class="text-[19px] font-medium text-ink group-hover:text-brand">{item.title}</h3>
+            <p class="mt-2.5 text-[14.5px] leading-[22px] text-slate">{item.body}</p>
+          </div>
+          <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-brand">
+            See industry fit
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+
+  <RelatedStrip links={dispatchGuides} />
+</PageSection>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-dp-triage]").forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-dp-tab]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-dp-panel]"));
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = tab.dataset.dpTab;
+        tabs.forEach((t) => {
+          t.setAttribute("aria-selected", String(t.dataset.dpTab === idx));
+        });
+        panels.forEach((p) => p.classList.toggle("hidden", p.dataset.dpPanel !== idx));
+      });
+    });
+  });
+</script>

@@ -1,0 +1,144 @@
+---
+/**
+ * Chapter "Locations": branches with photos and live status. A caller asks for a branch;
+ * that calendar is checked first, it's full, so the closest open option lights up and the
+ * route moves to it. A virtual location sits alongside with its meeting link, and the
+ * service catalog shows durations and prices. Right: header and the four abilities.
+ * Branch names, services, durations and prices are illustrative.
+ */
+import { Image } from "astro:assets";
+import FeatureIcon from "@/components/page/FeatureIcon.astro";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import clinic from "@/assets/photos/industry/clinic.jpg";
+import dentist from "@/assets/photos/work/industry-dentist.jpg";
+import { locations } from "@/data/features";
+
+const branches = [
+  { img: clinic, name: "Northside", meta: "Asked for", state: "Full", cls: "bg-alert-soft text-alert", key: "full", alt: "A doctor talking with a patient at a clinic desk" },
+  { img: dentist, name: "Downtown", meta: "Closest open option", state: "Open", cls: "bg-positive-soft text-positive", key: "open", alt: "A dental appointment in progress in a treatment room" },
+];
+const catalog = [
+  { s: "Consultation", d: "30 min", p: "$60" },
+  { s: "Cleaning", d: "45 min", p: "$120" },
+  { s: "Check-up", d: "20 min", p: "$40" },
+];
+---
+
+<PageSection id="locations">
+  <div class="grid items-center gap-12 desktop:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] desktop:gap-16">
+    <!-- Visual -->
+    <div data-play class="lc reveal order-2 grid gap-3 desktop:order-1">
+      <!-- Request -->
+      <div class="lc-req mx-auto flex w-fit items-center gap-2 rounded-full bg-ink px-4 py-2 text-[12.5px] text-white shadow-float">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+        "Can I come in at Northside?"
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        {
+          branches.map((b) => (
+            <div class:list={["lc-branch overflow-hidden rounded-[22px] bg-white shadow-card", `lc-${b.key}`]}>
+              <div class="relative h-[150px] tablet:h-[180px]">
+                <Image src={b.img} alt={b.alt} widths={[320, 480]} sizes="(min-width: 1200px) 300px, 45vw" class="size-full object-cover" />
+                <span class:list={["lc-state absolute top-3 right-3 rounded-full px-2.5 py-1 text-[11px] font-medium", b.cls]}>{b.state}</span>
+              </div>
+              <div class="p-4">
+                <p class="text-[15px] font-medium text-ink">{b.name}</p>
+                <p class="mt-0.5 text-[12.5px] text-muted">{b.meta}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <div class="grid gap-3 tablet:grid-cols-[0.9fr_1.1fr]">
+        <div class="lc-virtual rounded-[22px] bg-white p-4 shadow-card">
+          <div class="flex items-center gap-2.5">
+            <span class="grid size-9 place-items-center rounded-[10px] bg-brand-50 text-brand">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"></rect><path d="m15.5 10.5 6-3.5v10l-6-3.5"></path></svg>
+            </span>
+            <div class="leading-tight">
+              <p class="text-[14px] font-medium text-ink">Virtual</p>
+              <p class="text-[12px] text-muted">Google Meet or Zoom</p>
+            </div>
+          </div>
+          <p class="mt-3 truncate rounded-[10px] bg-surface px-3 py-2 font-mono text-[11px] text-slate">Join link sent automatically</p>
+        </div>
+        <div class="rounded-[22px] bg-white p-4 shadow-card">
+          <ul class="divide-y divide-line-soft text-[12.5px]">
+            {
+              catalog.map((c, i) => (
+                <li class="lc-row flex items-center gap-3 py-2 first:pt-0 last:pb-0" style={`--i:${i}`}>
+                  <span class="flex-1 text-ink">{c.s}</span>
+                  <span class="text-muted">{c.d}</span>
+                  <span class="w-10 text-right font-medium text-ink">{c.p}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copy (on phones: header, then the visual, then the list) -->
+    <div class="contents desktop:order-2 desktop:block">
+      <div class="order-1"><SectionHead id="locations-title" eyebrow={locations.eyebrow} title={locations.titleBefore} accent={locations.titleAccent} lead={locations.lead} align="left" size="md" /></div>
+      <ul data-asm-group class="order-3 flex flex-col desktop:mt-10">
+        {
+          locations.items.map((it) => (
+            <li class="asm group border-t border-line py-5 first:border-t-0 first:pt-0 last:pb-0">
+              <div class="flex gap-4">
+                <FeatureIcon name={it.key} size="sm" />
+                <div>
+                  <h3 class="text-[17px] leading-[24px] font-medium text-ink">{it.title}</h3>
+                  <p class="mt-1.5 text-[15px] leading-[23.5px] text-slate">{it.body}</p>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</PageSection>
+
+<style>
+  .lc-req {
+    animation: lc-in 0.6s cubic-bezier(0.34, 1.3, 0.64, 1) 0.2s both;
+  }
+  .lc-full {
+    animation: lc-full 1.6s ease 0.9s both;
+  }
+  .lc-open {
+    animation: lc-open 1s cubic-bezier(0.22, 1, 0.36, 1) 2.2s both;
+  }
+  .lc-state {
+    animation: lc-in 0.4s ease 1.2s both;
+  }
+  .lc-virtual {
+    animation: lc-in 0.6s ease 0.5s both;
+  }
+  .lc-row {
+    animation: lc-in 0.5s ease calc(0.7s + var(--i) * 0.12s) both;
+  }
+  @keyframes lc-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes lc-full {
+    30% {
+      box-shadow: 0 0 0 2px var(--color-brand-200), var(--shadow-card);
+    }
+    to {
+      opacity: 0.55;
+      filter: grayscale(0.6);
+    }
+  }
+  @keyframes lc-open {
+    to {
+      box-shadow: 0 0 0 2px var(--color-brand), 0 20px 40px -20px rgb(36 89 201 / 0.5);
+      transform: translateY(-4px);
+    }
+  }
+</style>

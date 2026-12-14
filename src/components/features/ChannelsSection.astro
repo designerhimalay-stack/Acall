@@ -1,0 +1,37 @@
+---
+/**
+ * Chapter "Channels": the header, then the four channels as the landing page's pill cards
+ * (IndustriesGrid: round brand-50 icon, title, one line). Each pill links to the chapter
+ * that shows that channel working (email is part of the Voice chapter's abilities).
+ */
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import { icons } from "@/components/page/icons";
+import { omni } from "@/data/features";
+
+const target: Record<string, string> = { calls: "#voice", website: "#chat", whatsapp: "#whatsapp", email: "#voice" };
+---
+
+<PageSection id="channels">
+  <SectionHead id="channels-title" eyebrow={omni.eyebrow} title={omni.titleBefore} accent={omni.titleAccent} lead={omni.lead} />
+  <ul data-asm-group class="mt-14 grid gap-[14px] md:grid-cols-2">
+    {
+      omni.items.map((item) => (
+        <li class="asm">
+          <a
+            href={target[item.key]}
+            class="flex items-center gap-[14px] rounded-[40px] bg-white p-3 pr-6 shadow-[inset_0_-2px_0_rgba(10,37,64,0.04),0_1px_2px_rgba(10,37,64,0.04)] transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_-2px_0_rgba(10,37,64,0.04),0_12px_32px_-16px_rgba(10,37,64,0.14)] md:rounded-[66px]"
+          >
+            <span class="grid size-16 shrink-0 place-items-center rounded-full bg-brand-50 text-brand">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[item.key]} />
+            </span>
+            <span class="min-w-0">
+              <span class="block text-[17px] leading-[22px] font-medium text-ink">{item.title}</span>
+              <span class="mt-0.5 block text-[13.5px] leading-[19px] text-muted">{item.body}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</PageSection>

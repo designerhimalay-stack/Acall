@@ -1,0 +1,19 @@
+---
+/**
+ * Chapter "Voice": the landing page's calls card (split card + CallMock: the phone rings,
+ * the AI picks up, the transcript runs, the appointment is booked) with the four voice
+ * abilities under the lead.
+ */
+import PageSection from "@/components/page/PageSection.astro";
+import SplitCard from "@/components/page/SplitCard.astro";
+import AbilityList from "@/components/page/AbilityList.astro";
+import CallMock from "@/components/channels/CallMock.astro";
+import { voice } from "@/data/features";
+---
+
+<PageSection id="voice">
+  <SplitCard id="voice-title" chip={{ key: "calls", label: "Calls" }} title={voice.titleBefore} accent={voice.titleAccent} lead={voice.lead} flip>
+    <AbilityList items={voice.items} />
+    <CallMock slot="mock" />
+  </SplitCard>
+</PageSection>

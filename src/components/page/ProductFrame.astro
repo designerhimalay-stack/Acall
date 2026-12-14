@@ -1,0 +1,64 @@
+---
+/**
+ * Window chrome for product visuals: a title bar with three dots, an optional title and
+ * an optional live badge. tone="dark" for the night background.
+ */
+interface Props {
+  title?: string;
+  badge?: string;
+  tone?: "light" | "dark";
+  class?: string;
+  bodyClass?: string;
+}
+const { title, badge, tone = "light", class: className = "", bodyClass = "" } = Astro.props;
+const dark = tone === "dark";
+---
+
+<div
+  class:list={[
+    "overflow-hidden rounded-[18px]",
+    dark
+      ? "bg-deep-2/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1),0_30px_60px_-30px_rgba(0,0,0,0.6)]"
+      : "bg-white shadow-[0_1px_2px_rgba(10,37,64,0.05),0_24px_48px_-24px_rgba(10,37,64,0.22),inset_0_0_0_1px_rgba(227,232,238,0.9)]",
+    className,
+  ]}
+>
+  <div
+    class:list={[
+      "flex h-10 items-center gap-3 border-b px-4",
+      dark ? "border-white/[0.07]" : "border-line",
+    ]}
+  >
+    <span aria-hidden="true" class="flex gap-1.5">
+      <span class:list={["size-2.5 rounded-full", dark ? "bg-white/15" : "bg-[#e3e8ee]"]}></span>
+      <span class:list={["size-2.5 rounded-full", dark ? "bg-white/15" : "bg-[#e3e8ee]"]}></span>
+      <span class:list={["size-2.5 rounded-full", dark ? "bg-white/15" : "bg-[#e3e8ee]"]}></span>
+    </span>
+    {title && <span class:list={["truncate text-[12.5px] font-medium", dark ? "text-white/60" : "text-muted"]}>{title}</span>}
+    {
+      badge && (
+        <span
+          class:list={[
+            "ml-auto inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium",
+            dark ? "bg-cyan/10 text-cyan" : "bg-positive-soft text-positive",
+          ]}
+        >
+          <span class="pf-live size-1.5 rounded-full bg-current" />
+          {badge}
+        </span>
+      )
+    }
+  </div>
+  <div class={bodyClass}><slot /></div>
+</div>
+
+<style>
+  .pf-live {
+    animation: pf-live 1.6s ease-in-out infinite;
+  }
+  @keyframes pf-live {
+    50% {
+      opacity: 0.35;
+    }
+  }
+</style>

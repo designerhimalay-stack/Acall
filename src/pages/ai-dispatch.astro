@@ -1,0 +1,27 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import DispatchHero from "@/components/ai-dispatch/DispatchHero.astro";
+import DispatchBody from "@/components/ai-dispatch/DispatchBody.astro";
+import FaqSplit from "@/components/sections/FaqSplit.astro";
+import ClosingCta from "@/components/sections/ClosingCta.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { dispatchMeta, dispatchFaq, dispatchClosing, dispatchLinks } from "@/data/ai-dispatch";
+---
+
+<Layout title={dispatchMeta.title} description={dispatchMeta.description} intro={false}>
+  <Nav current="ai-dispatch" />
+  <main class="relative">
+    <DispatchHero />
+    <div class="relative">
+      <DispatchBody />
+      <div class="mt-10 overflow-clip rounded-t-[32px] bg-night tablet:mt-16 tablet:rounded-t-[48px]">
+        <FaqSplit data={dispatchFaq} />
+        <ClosingCta data={dispatchClosing} accent="to every job." trialHref={dispatchLinks.trial} />
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+  <ChatLauncher />
+</Layout>

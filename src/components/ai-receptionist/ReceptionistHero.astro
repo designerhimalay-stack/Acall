@@ -1,0 +1,252 @@
+---
+/**
+ * AI Receptionist hero: night sky via PageHero, live Call Me widget, and a tall
+ * front-desk photo overlaid with the "0 missed front-desk moments" glass pill and an
+ * animated 3-step after-hours booking card.
+ */
+import { Image } from "astro:assets";
+import PageHero from "@/components/page/PageHero.astro";
+import Button from "@/components/shared/Button.astro";
+import WaveGlyph from "@/components/shared/WaveGlyph.astro";
+import photo from "@/assets/photos/work/caller-bright-office.jpg";
+import gcalMark from "@/assets/brands/gcal.svg?raw";
+import { receptionistHero as h, receptionistLinks as links } from "@/data/ai-receptionist";
+import { brand } from "@/data/brand";
+
+const phonePath =
+  "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z";
+---
+
+<PageHero
+  eyebrow={h.eyebrow}
+  titleBefore={h.titleBefore}
+  titleAccent={h.titleAccent}
+  lead={h.lead}
+  id="receptionist-title"
+>
+  <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
+    <Button href={links.trial} variant="white">{h.actions.trial}</Button>
+    <Button href={links.demo} variant="glass">{h.actions.demo}</Button>
+    <button
+      type="button"
+      data-focus-callme
+      class="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-white/16 bg-white/[0.04] px-5 text-[15px] font-medium text-brand-100 transition-colors hover:bg-white/10 hover:text-white"
+    >
+      <span class="size-2 rounded-full bg-cyan" aria-hidden="true"></span>
+      {h.actions.tryLive}
+    </button>
+  </div>
+
+  <!-- Call Me: try the live AI -->
+  <form
+    id="call-me"
+    data-callme-form
+    class="mx-auto mt-8 w-full max-w-[460px] scroll-mt-28 rounded-[22px] bg-white/[0.07] p-2 pl-5 text-left shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)] backdrop-blur-md transition-shadow duration-300 focus-within:shadow-[inset_0_0_0_1.5px_rgba(90,209,255,0.75)] desktop:mx-0"
+  >
+    <label for="hero-callme" class="block pt-1.5 text-[13px] font-medium text-white">{h.callMe.title}</label>
+    <div class="mt-1 flex items-center gap-2">
+      <span class="sr-only">{h.callMe.label}</span>
+      <input
+        id="hero-callme"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        placeholder={h.callMe.placeholder}
+        class="min-w-0 flex-1 bg-transparent py-2 text-[15px] text-white placeholder:text-brand-100/50 focus:outline-none"
+      />
+      <button
+        type="submit"
+        class="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-brand px-4 text-[14px] font-medium text-white shadow-brand transition-[transform,background-color] duration-300 hover:-translate-y-px hover:bg-brand-400"
+      >
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d={phonePath}></path>
+        </svg>
+        {h.callMe.button}
+      </button>
+    </div>
+    <p
+      data-callme-status
+      data-ok={h.callMe.feedback}
+      data-err={h.callMe.invalid}
+      aria-live="polite"
+      class="hidden px-0.5 pt-1 pb-1.5 text-[12.5px] font-medium text-cyan"
+    ></p>
+  </form>
+
+  <p class="mt-4 max-w-[500px] text-[13.5px] leading-[21px] text-brand-100/70">
+    {h.marketLine} {h.proofLine}
+  </p>
+
+  <!-- Visual -->
+  <div slot="visual" class="rh mx-auto w-full max-w-[490px]">
+    <div
+      class="relative aspect-[3/4.35] overflow-hidden rounded-[28px] shadow-[0_50px_100px_-40px_rgba(3,10,31,0.85),0_0_0_1px_rgba(255,255,255,0.12)] tablet:aspect-[4/4.9] tablet:rounded-[32px]"
+    >
+      <Image
+        src={photo}
+        alt="Receptionist smiling while taking a client phone call at her desk"
+        widths={[720, 1080, 1600]}
+        sizes="(min-width: 1200px) 860px, 140vw"
+        class="rh-photo absolute inset-0 size-full object-cover object-[64%_18%]"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-night/85 via-night/15 to-night/25"></div>
+
+      <!-- Top-left metric badge -->
+      <div
+        class="rh-metric absolute top-4 left-4 right-4 flex items-center gap-3 rounded-[18px] bg-night/55 px-3.5 py-2.5 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)] backdrop-blur-md sm:right-auto sm:max-w-[300px]"
+      >
+        <span class="relative grid size-8 shrink-0 place-items-center rounded-full bg-cyan/15 text-cyan" aria-hidden="true">
+          <span class="rh-pulse absolute inset-0 rounded-full bg-cyan/35"></span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+          </svg>
+        </span>
+        <span class="min-w-0">
+          <span class="block text-[13px] leading-[17px] font-medium text-white">{h.floatCards.metricTitle}</span>
+          <span class="block text-[11.5px] leading-[15px] text-brand-100/75">{h.floatCards.metricSub}</span>
+        </span>
+      </div>
+
+      <!-- Bottom-docked live receptionist card -->
+      <div
+        class="rh-card absolute inset-x-3 bottom-3 rounded-[24px] bg-white/95 p-3.5 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl tablet:inset-x-4 tablet:bottom-4 tablet:p-4"
+      >
+        <div class="flex items-center justify-between gap-2 border-b border-line pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="grid size-7 place-items-center rounded-full bg-brand text-white">
+              <WaveGlyph />
+            </span>
+            <div>
+              <p class="text-[13px] leading-[16px] font-medium text-ink">{h.floatCards.inquiryTitle}</p>
+              <p class="text-[11.5px] leading-[15px] text-muted">{brand.name} Front Desk</p>
+            </div>
+          </div>
+          <span class="rounded-full bg-positive-soft px-2.5 py-1 text-[11px] font-medium text-positive">
+            {h.floatCards.inquiryStatus}
+          </span>
+        </div>
+
+        <ol class="mt-3 flex flex-col gap-2">
+          {
+            h.floatCards.timeline.map((step, i) => (
+              <li
+                class="rh-step flex items-center justify-between gap-3 rounded-[12px] bg-surface/80 px-3 py-2"
+                style={`--t:${(0.85 + i * 0.45).toFixed(2)}s`}
+              >
+                <span class="flex items-center gap-2 text-[12.5px] font-medium text-ink">
+                  <span class="size-1.5 rounded-full bg-brand" aria-hidden="true"></span>
+                  {step.label}
+                </span>
+                <span class="truncate font-mono text-[11px] text-muted">{step.detail}</span>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="rh-step mt-2.5 flex items-center gap-2.5 rounded-[12px] bg-positive-soft/75 px-3 py-2 shadow-[inset_0_0_0_1px_rgba(22,163,74,0.18)]" style="--t:2.2s">
+          <span class="grid size-6 place-items-center rounded-[7px] bg-white [&>svg]:size-3.5" set:html={gcalMark} />
+          <span class="text-[12px] font-medium text-ink">Synced to calendar</span>
+          <span class="ml-auto font-mono text-[11px] font-medium text-positive">0s hold</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proof row -->
+  <ul slot="below" class="grid grid-cols-2 gap-x-5 gap-y-4 border-t border-ink/10 pt-6 tablet:gap-x-8 desktop:grid-cols-4">
+    {
+      h.checks.map((c) => (
+        <li class="flex items-start gap-2 text-[13px] leading-[18px] font-medium text-slate tablet:gap-2.5 tablet:text-[14px] tablet:leading-[20px]">
+          <svg
+            aria-hidden="true"
+            class="mt-px shrink-0 text-brand tablet:mt-0.5"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+          </svg>
+          {c}
+        </li>
+      ))
+    }
+  </ul>
+</PageHero>
+
+<style>
+  .rh-photo {
+    animation: rh-zoom 16s ease-out both;
+  }
+  .rh-metric {
+    animation: rh-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
+  }
+  .rh-card {
+    animation: rh-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
+  }
+  .rh-step {
+    animation: rh-step 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--t, 0.8s) both;
+  }
+  .rh-pulse {
+    animation: pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes rh-zoom {
+    from {
+      transform: scale(1.07);
+    }
+  }
+  @keyframes rh-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @keyframes rh-step {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rh *,
+    .rh-photo {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-focus-callme]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const input = document.getElementById("hero-callme") as HTMLInputElement | null;
+      if (!input) return;
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => input.focus(), 250);
+    });
+  });
+
+  document.querySelectorAll<HTMLFormElement>("[data-callme-form]").forEach((form) => {
+    const input = form.querySelector<HTMLInputElement>("input[type='tel']");
+    const status = form.querySelector<HTMLElement>("[data-callme-status]");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!input || !status) return;
+      const digits = input.value.replace(/\D/g, "");
+      status.classList.remove("hidden", "text-cyan", "text-[#fda4af]");
+      if (digits.length < 7) {
+        status.textContent = status.dataset.err ?? "Enter a valid phone number first.";
+        status.classList.add("text-[#fda4af]");
+        input.focus();
+        return;
+      }
+      status.textContent = status.dataset.ok ?? "Demo call queued.";
+      status.classList.add("text-cyan");
+    });
+  });
+</script>
