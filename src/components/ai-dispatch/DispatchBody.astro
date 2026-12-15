@@ -6,13 +6,14 @@
  * 3. Team Fit & Clear Limits (night band — explicitly states no GPS/vehicle tracking)
  * 4. Where It Fits + Related Guides (white band)
  */
-import { Image } from "astro:assets";
 import PageSection from "@/components/page/PageSection.astro";
 import SectionHead from "@/components/ui/SectionHead.astro";
 import FeatureCard from "@/components/page/FeatureCard.astro";
 import ProductScreenShowcase from "@/components/page/ProductScreenShowcase.astro";
+import ExampleStage from "@/components/page/ExampleStage.astro";
+import WhereItFitsPills from "@/components/page/WhereItFitsPills.astro";
 import RelatedStrip from "@/components/page/RelatedStrip.astro";
-import ownerPhoto from "@/assets/photos/work/owner-laptop.jpg";
+import ownerPhoto from "@/assets/photos/work/industry-car-service.jpg";
 import {
   dispatchHero as dh,
   dispatchTriage as tr,
@@ -129,15 +130,15 @@ import {
       }
     </ol>
 
-    <div class="reveal mt-8 grid items-center gap-6 rounded-[26px] bg-white p-5 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_var(--color-line)] md:grid-cols-[260px_1fr] tablet:p-6">
-      <div class="relative aspect-[16/10] overflow-hidden rounded-[18px]">
-        <Image src={ownerPhoto} alt="Office manager reviewing dispatched jobs" widths={[480, 800]} sizes="260px" class="size-full object-cover" />
-        <span class="absolute top-2.5 left-2.5 rounded-full bg-night/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
-          {wf.illustrativeExample.label}
-        </span>
-      </div>
-      <p class="text-[17px] leading-[27px] font-medium text-ink">“{wf.illustrativeExample.body}”</p>
-    </div>
+    <ExampleStage
+      class="mt-10"
+      image={ownerPhoto}
+      alt="Service coordinator managing mobile field dispatch jobs"
+      label={wf.illustrativeExample.label}
+      quote={wf.illustrativeExample.body}
+      eyebrow="Emergency triage"
+      badge="SMS & call routed"
+    />
   </div>
 </PageSection>
 
@@ -173,27 +174,7 @@ import {
 <PageSection id="where-it-fits" tone="white">
   <SectionHead id="dp-fits-title" eyebrow={fits.eyebrow} title={fits.titleBefore} accent={fits.titleAccent} />
 
-  <div data-asm-group class="mt-12 grid gap-4 desktop:grid-cols-3">
-    {
-      fits.items.map((item) => (
-        <a
-          href={item.href}
-          class="asm spot group flex flex-col justify-between rounded-[24px] bg-[#f8fafc] p-6 shadow-[inset_0_0_0_1px_var(--color-line)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_1px_var(--color-brand-200),0_16px_32px_-20px_rgba(10,37,64,0.2)]"
-        >
-          <div>
-            <h3 class="text-[19px] font-medium text-ink group-hover:text-brand">{item.title}</h3>
-            <p class="mt-2.5 text-[14.5px] leading-[22px] text-slate">{item.body}</p>
-          </div>
-          <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-brand">
-            See industry fit
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </span>
-        </a>
-      ))
-    }
-  </div>
+  <WhereItFitsPills items={fits.items} defaultIcon="calls" />
 
   <RelatedStrip links={dispatchGuides} />
 </PageSection>

@@ -1,0 +1,69 @@
+---
+/**
+ * Tactile pill card grid modeled directly after Features ChannelsSection.astro:
+ * soft rounded-[32px] md:rounded-[52px] pills with circular brand-50 icon tile,
+ * clean hierarchy, and gliding directional arrow on hover.
+ */
+import { icons } from "@/components/page/icons";
+
+interface FitItem {
+  title: string;
+  body: string;
+  href: string;
+  icon?: string;
+}
+
+interface Props {
+  items: FitItem[];
+  defaultIcon?: string;
+  colsClass?: string;
+  class?: string;
+}
+
+const {
+  items,
+  defaultIcon = "calls",
+  colsClass = "md:grid-cols-2 desktop:grid-cols-3",
+  class: className = "",
+} = Astro.props;
+---
+
+<ul data-asm-group class:list={["mt-12 grid gap-4", colsClass, className]}>
+  {
+    items.map((item) => (
+      <li class="asm">
+        <a
+          href={item.href}
+          class="group flex h-full items-center gap-3 rounded-[24px] bg-[#f8fafc] p-3 pr-3.5 shadow-[inset_0_0_0_1px_var(--color-line),0_1px_2px_rgba(10,37,64,0.03)] transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-[inset_0_0_0_1px_var(--color-brand-200),0_14px_34px_-18px_rgba(36,89,201,0.22)] sm:gap-4 sm:p-3.5 sm:pr-5 md:rounded-[56px]"
+        >
+          <span class="grid size-10 shrink-0 place-items-center rounded-full bg-white text-brand shadow-[0_2px_6px_rgba(36,89,201,0.12),inset_0_0_0_1px_rgba(216,244,255,0.9)] transition-colors duration-300 group-hover:bg-brand group-hover:text-white sm:size-13">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              set:html={icons[item.icon ?? defaultIcon] ?? icons.spark}
+            />
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[15px] leading-[20px] font-medium text-ink group-hover:text-brand sm:text-[16px] sm:leading-[21px]">{item.title}</span>
+            <span class="mt-0.5 block text-[13px] leading-[18px] text-slate sm:text-[13.5px] sm:leading-[19px]">{item.body}</span>
+          </span>
+          <span
+            aria-hidden="true"
+            class="grid size-7 shrink-0 place-items-center rounded-full bg-white text-muted shadow-[inset_0_0_0_1px_var(--color-line)] transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-brand-50 group-hover:text-brand sm:size-8"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -55,16 +55,16 @@ const menuIcons: Record<string, { svg: string; tone: string }> = {
     <div
       data-nav-row
       class:list={[
-        "pointer-events-auto relative flex h-[58px] w-full max-w-[1200px] shrink-0 items-center justify-between rounded-[999px] pr-[6px] pl-5 backdrop-blur-[18px] tablet:h-[62px] tablet:pr-[7px] tablet:pl-6",
-        "bg-[rgba(255,255,255,0.1)] shadow-[0_1px_2px_0_rgba(10,37,64,0.04),inset_0_0_0_1px_rgba(255,255,255,0.2)]",
-        "group-data-[theme=light]/nav:bg-[rgba(255,255,255,0.96)] group-data-[theme=light]/nav:shadow-[0_1px_2px_0_rgba(10,37,64,0.06),0_12px_32px_-16px_rgba(10,37,64,0.16),inset_0_0_0_1px_rgba(227,232,238,0.85)]",
-        "transition-[background-color,box-shadow] duration-300 ease-smooth motion-reduce:transition-none",
+        "pointer-events-auto relative flex h-[58px] w-full max-w-[1200px] shrink-0 items-center justify-between rounded-[999px] pr-[6px] pl-4 backdrop-blur-[18px] tablet:h-[62px] tablet:pr-[7px] tablet:pl-6",
+        "bg-[#061233]/78 shadow-[0_2px_10px_rgba(3,10,31,0.26),inset_0_0_0_1px_rgba(255,255,255,0.22)]",
+        "group-data-[theme=light]/nav:bg-[rgba(255,255,255,0.97)] group-data-[theme=light]/nav:shadow-[0_1px_2px_0_rgba(10,37,64,0.06),0_12px_32px_-16px_rgba(10,37,64,0.16),inset_0_0_0_1px_rgba(227,232,238,0.85)]",
+        "transition-[background-color,box-shadow] duration-150 ease-smooth motion-reduce:transition-none",
       ]}
     >
       <!-- Logo -->
       <Logo
         class:list={[
-          "text-white transition-colors duration-300 ease-smooth motion-reduce:transition-none",
+          "text-white transition-colors duration-200 ease-smooth motion-reduce:transition-none",
           "group-data-[theme=light]/nav:text-ink",
         ]}
       />
@@ -556,10 +556,13 @@ const menuIcons: Record<string, { svg: string; tone: string }> = {
 
     const computeThreshold = () => {
       const sky = document.querySelector("[data-hero-sky]");
-      const fade = sky ? parseFloat(getComputedStyle(sky).getPropertyValue("--fade")) || 300 : 0;
-      threshold = sky
-        ? sky.getBoundingClientRect().bottom + window.scrollY - fade - 80
-        : FALLBACK;
+      if (!sky) {
+        threshold = 0;
+        return;
+      }
+      const fade = parseFloat(getComputedStyle(sky).getPropertyValue("--fade")) || 180;
+      const heroBottom = sky.getBoundingClientRect().bottom + window.scrollY;
+      threshold = Math.max(32, heroBottom - fade - 150);
     };
 
     const render = () => {

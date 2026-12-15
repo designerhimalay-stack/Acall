@@ -1,0 +1,28 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import FitnessTrainersView from "@/components/for/FitnessTrainersView.astro";
+import FaqSplit from "@/components/sections/FaqSplit.astro";
+import ClosingCta from "@/components/sections/ClosingCta.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import {
+  fitnessMeta,
+  fitnessFaq,
+  fitnessClosing,
+  fitnessLinks,
+} from "@/data/for-fitness-trainers";
+---
+
+<Layout title={fitnessMeta.title} description={fitnessMeta.description} intro={false}>
+  <Nav current="fitness-trainers" />
+  <main class="relative">
+    <FitnessTrainersView />
+    <div class="mt-10 overflow-clip rounded-t-[32px] bg-night tablet:mt-16 tablet:rounded-t-[48px]">
+      <FaqSplit data={fitnessFaq} />
+      <ClosingCta data={fitnessClosing} accent="answered first." trialHref={fitnessLinks.trial} />
+    </div>
+  </main>
+  <SiteFooter market="us-ca" />
+  <ChatLauncher />
+</Layout>

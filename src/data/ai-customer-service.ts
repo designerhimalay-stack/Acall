@@ -26,6 +26,7 @@ export const serviceHero = {
     "Helps with account and order questions through your connected systems",
     "Reschedules and cancels appointments in the same conversation",
     "Hands off to your staff with the full context",
+    "Free 15-day trial, no credit card",
   ],
   actions: {
     trial: "Start free trial",

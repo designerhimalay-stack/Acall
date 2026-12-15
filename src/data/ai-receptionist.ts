@@ -202,7 +202,7 @@ export const inAction = {
   titleAccent: "and books like one.",
   sampleCall: {
     title: "Sample call",
-    subtitle: "Generic demo clip · 3:37",
+    subtitle: "Voice call preview · 0:34",
     body: `Hear a sample of how ${name} sounds on a live line. Interactive preview of a standard intake and booking flow.`,
     transcript: [
       { at: "0:04", speaker: "AI", text: "Good evening, Oakridge Practice. How can I help you today?" },

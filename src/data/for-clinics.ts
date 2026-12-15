@@ -120,7 +120,7 @@ export const clinicsWorkflow = {
     titleBefore: "Answering that books the visit,",
     titleAccent: "without playing doctor.",
     sampleCall: {
-      title: "Sample call · Generic demo clip",
+      title: "Sample call",
       body: "Hear how AptaCall greets patients calmly, stays strictly inside your approved knowledge base, and books open visits.",
       lines: [
         { at: "0:04", speaker: "AI", text: "Maple Street Family Clinic, how can I help today?" },

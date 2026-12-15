@@ -23,7 +23,7 @@ export const outboundHero = {
   titleAccent: "even when your team is busy.",
   lead: `Your team stops chasing the same list by hand. Upload contacts who agreed to hear from you, and your ${name} agent follows up in up to three steps, by text message or AI call, on the days and hours you set.`,
   marketLine: "Serving service businesses across the United States and Canada.",
-  addonNote: "Paid add-on on plans with voice. Not included in the free trial. Add-on price: See pricing / month.",
+  addonNote: "Paid add-on on plans with voice. Not included in the free trial. Add-on price: from $1/mo on Solo, $10/mo on Silver & Starter.",
   checks: [
     "Up to 3 steps: a message (text) or an AI call",
     "Waits, working days, hours and time zone you choose",

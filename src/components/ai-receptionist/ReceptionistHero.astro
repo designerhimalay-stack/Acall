@@ -6,6 +6,7 @@
  */
 import { Image } from "astro:assets";
 import PageHero from "@/components/page/PageHero.astro";
+import HeroMediaCard from "@/components/page/HeroMediaCard.astro";
 import Button from "@/components/shared/Button.astro";
 import WaveGlyph from "@/components/shared/WaveGlyph.astro";
 import photo from "@/assets/photos/work/caller-bright-office.jpg";
@@ -27,14 +28,6 @@ const phonePath =
   <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
     <Button href={links.trial} variant="white">{h.actions.trial}</Button>
     <Button href={links.demo} variant="glass">{h.actions.demo}</Button>
-    <button
-      type="button"
-      data-focus-callme
-      class="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-white/16 bg-white/[0.04] px-5 text-[15px] font-medium text-brand-100 transition-colors hover:bg-white/10 hover:text-white"
-    >
-      <span class="size-2 rounded-full bg-cyan" aria-hidden="true"></span>
-      {h.actions.tryLive}
-    </button>
   </div>
 
   <!-- Call Me: try the live AI -->
@@ -78,9 +71,14 @@ const phonePath =
   </p>
 
   <!-- Visual -->
-  <div slot="visual" class="rh mx-auto w-full max-w-[490px]">
-    <div
-      class="relative aspect-[3/4.35] overflow-hidden rounded-[28px] shadow-[0_50px_100px_-40px_rgba(3,10,31,0.85),0_0_0_1px_rgba(255,255,255,0.12)] tablet:aspect-[4/4.9] tablet:rounded-[32px]"
+  <div slot="visual">
+    <HeroMediaCard
+      aspectClass="aspect-[4/3.6] tablet:aspect-[4/3.5]"
+      maxWidthClass="max-w-[490px]"
+      topBadge="20+ languages · 24/7"
+      topIcon="calls"
+      statusBadge="Instant answer"
+      class="rh"
     >
       <Image
         src={photo}
@@ -91,26 +89,10 @@ const phonePath =
         loading="eager"
         fetchpriority="high"
       />
-      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-night/85 via-night/15 to-night/25"></div>
-
-      <!-- Top-left metric badge -->
-      <div
-        class="rh-metric absolute top-4 left-4 right-4 flex items-center gap-3 rounded-[18px] bg-night/85 px-3.5 py-2.5 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)] backdrop-blur-md sm:right-auto sm:max-w-[300px]"
-      >
-        <span class="relative grid size-8 shrink-0 place-items-center rounded-full bg-[#0a1f4d] text-cyan shadow-[inset_0_0_0_1px_rgba(90,209,255,0.35)]" aria-hidden="true">
-          <span class="rh-pulse absolute inset-0 rounded-full bg-cyan/35"></span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
-          </svg>
-        </span>
-        <span class="min-w-0">
-          <span class="block text-[13px] leading-[17px] font-medium text-white">{h.floatCards.metricTitle}</span>
-          <span class="block text-[11.5px] leading-[15px] text-brand-100/75">{h.floatCards.metricSub}</span>
-        </span>
-      </div>
 
       <!-- Bottom-docked live receptionist card -->
       <div
+        slot="overlay"
         class="rh-card absolute inset-x-3 bottom-3 rounded-[24px] bg-white/95 p-3.5 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl tablet:inset-x-4 tablet:bottom-4 tablet:p-4"
       >
         <div class="flex items-center justify-between gap-2 border-b border-line pb-3">
@@ -151,11 +133,11 @@ const phonePath =
           <span class="ml-auto font-mono text-[11px] font-medium text-positive">0s hold</span>
         </div>
       </div>
-    </div>
+    </HeroMediaCard>
   </div>
 
   <!-- Proof row -->
-  <ul slot="below" class="grid grid-cols-2 gap-x-5 gap-y-4 border-t border-ink/10 pt-6 tablet:gap-x-8 desktop:grid-cols-4">
+  <ul slot="below" class="grid grid-cols-1 gap-x-5 gap-y-3.5 border-t border-ink/10 pt-6 min-[375px]:grid-cols-2 tablet:gap-x-8 tablet:gap-y-4 desktop:grid-cols-4">
     {
       h.checks.map((c) => (
         <li class="flex items-start gap-2 text-[13px] leading-[18px] font-medium text-slate tablet:gap-2.5 tablet:text-[14px] tablet:leading-[20px]">

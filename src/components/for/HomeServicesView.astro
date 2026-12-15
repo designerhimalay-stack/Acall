@@ -1,0 +1,328 @@
+---
+/**
+ * /for/home-services bespoke view:
+ * - Night Hero with looping /video/home-services-1280.* + Call Me + Hear it answer a call + 4 checks
+ * - 3-Step Truck-to-Calendar Dispatch Pipeline (with Start free trial + See features CTAs)
+ * - Dual Illustrative Example Story Cards (HVAC Roof Call + Emergency Plumbing Leak)
+ * - Interactive 6-Trade Intake & No-Guess-Price Guardrail Configurator
+ * - See It In Action: SampleCallCard + Job-Site Photo Card + Water-Heater Chat Agent Card
+ * - IntegrationsBand (9 tools incl. Jobber & Zapier) + Scenarios + RelatedStrip + Outbound Note
+ */
+import { Image } from "astro:assets";
+import PageHero from "@/components/page/PageHero.astro";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import CallMeWidget from "@/components/page/CallMeWidget.astro";
+import SampleCallCard from "@/components/page/SampleCallCard.astro";
+import FeatureCard from "@/components/page/FeatureCard.astro";
+import IntegrationsBand from "@/components/page/IntegrationsBand.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import Button from "@/components/shared/Button.astro";
+import hvacRoofPhoto from "@/assets/photos/unique/hs-hvac.jpg";
+import plumbingJobPhoto from "@/assets/photos/unique/hs-plumbing.jpg";
+import technicianPhoto from "@/assets/photos/unique/hs-electrician.jpg";
+import {
+  homeServicesHero as h,
+  homeServicesWorkflow as wf,
+  homeServicesTrades as tr,
+  homeServicesAction as act,
+  homeServicesIntegrations as integ,
+  homeServicesScenarios as sc,
+  homeServicesGuides,
+  homeServicesLinks as links,
+} from "@/data/for-home-services";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<PageHero eyebrow={h.eyebrow} titleBefore={h.titleBefore} titleAccent={h.titleAccent} lead={h.lead} id="home-services-title">
+  <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
+    <Button href={links.trial} variant="white">{h.actions.trial}</Button>
+    <Button href={links.demo} variant="glass">{h.actions.demo}</Button>
+  </div>
+
+  <CallMeWidget title={h.callMeTitle} inputId="hs-callme-input" />
+  <p class="mt-4 max-w-[520px] text-[13.5px] leading-[21px] text-brand-100/75">
+    {h.marketLine} {h.proofLine}
+  </p>
+
+  <!-- Real looping video from public/video/home-services-1280.* -->
+  <div slot="visual" class="mx-auto w-full max-w-[540px]">
+    <div class="overflow-hidden rounded-[28px] border border-white/15 bg-night shadow-[0_50px_100px_-40px_rgba(3,10,31,0.88)]">
+      <div class="relative aspect-video overflow-hidden">
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster={`${base}/video/home-services-poster.jpg`}
+          aria-label={h.videoLabel}
+          class="size-full object-cover"
+        >
+          <source src={`${base}/video/home-services-1280.webm`} type="video/webm" />
+          <source src={`${base}/video/home-services-1280.mp4`} type="video/mp4" />
+        </video>
+        <div class="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-night/65 px-2.5 py-1 text-[10.5px] font-medium text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.2)] backdrop-blur-md sm:text-[11.5px]">
+            <span class="size-1.5 rounded-full bg-cyan" aria-hidden="true"></span>
+            On-site & after-hours
+          </span>
+          <span class="hidden rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-ink shadow-sm min-[420px]:inline-flex">No price guesses</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#07163f] px-4 py-3 text-[12.5px]">
+        <span class="flex items-center gap-2 font-medium text-white">
+          <span class="size-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+          {h.videoBadge}
+        </span>
+        <span class="rounded-full bg-[#0a1f4d] px-2.5 py-0.5 font-mono text-[11px] text-cyan shadow-[inset_0_0_0_1px_rgba(90,209,255,0.35)]">
+          24/7 Dispatch Ready
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <ul slot="below" class="grid grid-cols-1 gap-x-5 gap-y-3.5 border-t border-ink/10 pt-6 min-[375px]:grid-cols-2 tablet:gap-x-8 tablet:gap-y-4 desktop:grid-cols-4">
+    {
+      h.checks.map((c) => (
+        <li class="flex items-start gap-2 text-[13px] leading-[18px] font-medium text-slate tablet:text-[13.5px]">
+          <svg aria-hidden="true" class="mt-px shrink-0 text-brand" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+          </svg>
+          {c}
+        </li>
+      ))
+    }
+  </ul>
+</PageHero>
+
+<!-- Chapter 1: How it works + 2 Illustrative Examples -->
+<PageSection id="how" tone="white">
+  <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+    <SectionHead eyebrow={wf.eyebrow} title={wf.titleBefore} accent={wf.titleAccent} lead={wf.lead} size="lg" />
+    <div class="flex flex-wrap gap-3 shrink-0">
+      <Button href={links.trial} variant="dark">{h.actions.trial}</Button>
+      <a href={links.features} class="inline-flex h-12 items-center justify-center rounded-full border border-ink/15 bg-white px-6 text-[15px] font-medium text-ink transition-colors hover:border-brand/40 hover:bg-brand-50">
+        See features
+      </a>
+    </div>
+  </div>
+
+  <ol class="mt-11 grid gap-6 lg:grid-cols-3">
+    {
+      wf.steps.map((s, idx) => (
+        <li
+          class="reveal flex flex-col justify-between rounded-[24px] border border-line bg-[#f8fafc] p-7"
+          style={`--d:${idx * 75}ms`}
+        >
+          <div>
+            <span class="inline-flex h-8 items-center rounded-lg bg-ink px-2.5 font-mono text-[12px] font-semibold text-cyan">
+              Step {s.num}
+            </span>
+            <h3 class="mt-4 font-display text-[21px] leading-[1.2] font-semibold tracking-[-0.02em] text-ink">
+              {s.title}
+            </h3>
+            <p class="mt-2.5 text-[15px] leading-[1.6] text-slate">{s.body}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <!-- Dual Illustrative Examples -->
+  <div class="mt-10 grid gap-6 lg:grid-cols-2">
+    {
+      wf.illustrativeExamples.map((ex, i) => (
+        <article class="reveal grid overflow-hidden rounded-[26px] border border-line bg-white shadow-[0_18px_46px_-30px_rgba(10,37,64,0.22)] sm:grid-cols-[0.42fr_0.58fr]">
+          <Image
+            src={i === 0 ? hvacRoofPhoto : plumbingJobPhoto}
+            alt={ex.alt}
+            widths={[480, 760]}
+            sizes="(min-width: 1024px) 240px, 100vw"
+            class="h-full min-h-[210px] w-full object-cover object-top"
+          />
+          <div class="flex flex-col justify-between p-6">
+            <div>
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
+                {ex.eyebrow}
+              </span>
+              <p class="mt-2.5 text-[15.5px] leading-[1.58] font-medium text-ink">{ex.text}</p>
+            </div>
+            <span class="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 font-mono text-[11.5px] font-medium text-brand">
+              {ex.badge}
+            </span>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</PageSection>
+
+<!-- Chapter 2: Built for the trades (Interactive Trade Intake Configurator) -->
+<PageSection id="trades" tone="page">
+  <SectionHead eyebrow={tr.eyebrow} title={tr.titleBefore} accent={tr.titleAccent} lead={tr.lead} size="lg" />
+
+  <div data-hs-trades class="mt-12 grid items-start gap-7 lg:grid-cols-[1.25fr_0.75fr]">
+    <div class="grid gap-4 sm:grid-cols-2">
+      {
+        tr.trades.map((item, i) => (
+          <button
+            type="button"
+            data-hs-trade-btn={item.key}
+            aria-selected={i === 0 ? "true" : "false"}
+            class="group cursor-pointer rounded-[22px] border p-5 text-left transition-all aria-[selected=true]:border-brand aria-[selected=true]:bg-ink aria-[selected=true]:text-white aria-[selected=true]:shadow-[0_18px_40px_-24px_rgba(10,37,64,0.45)] aria-[selected=false]:border-line aria-[selected=false]:bg-white aria-[selected=false]:text-ink aria-[selected=false]:hover:border-brand/40"
+          >
+            <h3 class="font-display text-[17.5px] font-semibold tracking-[-0.015em] group-aria-[selected=true]:text-white group-aria-[selected=false]:text-ink">
+              {item.title}
+            </h3>
+            <p class="mt-2 text-[14px] leading-[1.55] group-aria-[selected=true]:text-brand-100 group-aria-[selected=false]:text-slate">
+              {item.body}
+            </p>
+          </button>
+        ))
+      }
+    </div>
+
+    <aside class="rounded-[26px] border border-brand/20 bg-night p-6 text-white shadow-[0_30px_70px_-34px_rgba(3,10,31,0.75)]">
+      <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-cyan">Dispatcher intake checklist</p>
+      {
+        tr.trades.map((item, i) => (
+          <div data-hs-trade-panel={item.key} hidden={i !== 0} class="mt-3 space-y-5">
+            <div>
+              <h4 class="font-display text-[21px] font-semibold text-white">{item.title}</h4>
+              <p class="mt-1.5 text-[13.5px] leading-[1.55] text-brand-100/80">{item.body}</p>
+            </div>
+            <div class="space-y-2 border-t border-white/12 pt-4">
+              <p class="font-mono text-[11px] uppercase tracking-[0.09em] text-brand-100/65">Captured before booking</p>
+              <ul class="space-y-2">
+                {item.intake.map((q) => (
+                  <li class="flex items-start gap-2.5 text-[13.5px] leading-[1.45] text-white">
+                    <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-cyan" aria-hidden="true" />
+                    {q}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-emerald-400/25 bg-emerald-400/10 p-4">
+              <p class="font-mono text-[11px] uppercase tracking-[0.09em] text-emerald-300">Price & advice guardrail</p>
+              <p class="mt-1.5 text-[13.5px] leading-[1.5] text-emerald-100">{item.guardrail}</p>
+            </div>
+          </div>
+        ))
+      }
+    </aside>
+  </div>
+</PageSection>
+
+<!-- Chapter 3: See it in action -->
+<PageSection id="see-it-in-action" tone="white">
+  <SectionHead eyebrow={act.eyebrow} title={act.titleBefore} accent={act.titleAccent} size="lg" />
+
+  <div class="mt-12 grid gap-7 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <SampleCallCard
+        title={act.sampleCall.title}
+        subtitle={act.sampleCall.subtitle}
+        body={act.sampleCall.body}
+        transcript={act.sampleCall.transcript}
+      />
+    </div>
+
+    <div class="space-y-6 lg:col-span-7">
+      <div class="grid items-center gap-5 overflow-hidden rounded-[26px] border border-line bg-[#f8fafc] p-5 sm:grid-cols-[0.44fr_0.56fr]">
+        <Image
+          src={technicianPhoto}
+          alt={act.outcomeBubble.alt}
+          widths={[480, 760]}
+          sizes="(min-width: 1024px) 260px, 100vw"
+          class="aspect-[4/3] w-full rounded-2xl object-cover object-top"
+        />
+        <div>
+          <p class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-brand">Booked on calendar</p>
+          <p class="mt-2 text-[16px] leading-[1.55] font-medium text-ink">{act.outcomeBubble.caption}</p>
+        </div>
+      </div>
+
+      <FeatureCard icon="chat" title={act.chatCard.eyebrow} body={act.chatCard.body} tone="mist">
+        <div class="space-y-2.5 rounded-2xl border border-line bg-white p-4 text-[13.5px] leading-[19px]">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-brand">
+            {act.chatCard.subtitle}
+          </div>
+          {
+            act.chatCard.transcript.map((m) => (
+              <div
+                class:list={[
+                  "max-w-[88%] rounded-2xl px-3.5 py-2.5",
+                  m.from === "ai"
+                    ? "ml-auto rounded-br-sm bg-ink text-white"
+                    : "rounded-bl-sm bg-[#eef2f7] text-ink",
+                ]}
+              >
+                {m.text}
+              </div>
+            ))
+          }
+        </div>
+      </FeatureCard>
+    </div>
+  </div>
+</PageSection>
+
+<IntegrationsBand
+  eyebrow={integ.eyebrow}
+  titleBefore={integ.titleBefore}
+  titleAccent={integ.titleAccent}
+  lead={integ.lead}
+  note={integ.note}
+  moreLabel={integ.moreLabel}
+  moreHref={integ.moreHref}
+  items={integ.items}
+  tone="page"
+/>
+
+<!-- Scenarios -->
+<PageSection id="scenarios" tone="white">
+  <SectionHead eyebrow={sc.eyebrow} title={sc.titleBefore} accent={sc.titleAccent} size="lg" />
+  <div class="mt-10 grid gap-6 md:grid-cols-3">
+    {
+      sc.items.map((item, i) => (
+        <figure
+          class="reveal flex flex-col justify-between rounded-[22px] border border-line bg-[#f8fafc] p-6"
+          style={`--d:${i * 55}ms`}
+        >
+          <blockquote class="text-[15.5px] leading-[1.6] font-medium text-ink">“{item.quote}”</blockquote>
+          <figcaption class="mt-4 text-[12.5px] text-muted">{item.meta}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</PageSection>
+
+<RelatedStrip links={homeServicesGuides.links}>
+  <p slot="note" class="mx-auto mt-6 max-w-[680px] text-[13px] leading-[20px] text-slate">
+    {homeServicesGuides.outboundNoteBefore}
+    <a href={links.features} class="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
+      {homeServicesGuides.outboundNoteLink}
+    </a>
+    {homeServicesGuides.outboundNoteMiddle}
+    <a href={links.pricing} class="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
+      {homeServicesGuides.outboundNotePricing}
+    </a>
+    {homeServicesGuides.outboundNoteAfter}
+  </p>
+</RelatedStrip>
+
+<script>
+  document.querySelectorAll("[data-hs-trades]").forEach((root) => {
+    const btns = Array.from(root.querySelectorAll("[data-hs-trade-btn]"));
+    const panels = Array.from(root.querySelectorAll("[data-hs-trade-panel]"));
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-hs-trade-btn");
+        btns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+        panels.forEach((p) => p.toggleAttribute("hidden", p.getAttribute("data-hs-trade-panel") !== key));
+      });
+    });
+  });
+</script>

@@ -1,0 +1,123 @@
+---
+/**
+ * Flagship Hero visual frame inspired by FeaturesHero.astro:
+ * - Architectural night glass rim, soft 16s ambient zoom on photos, gradient scrim
+ * - Optional top-left atmospheric frosted pill + top-right live status dot pill
+ * - Bottom-docked glassmorphic UI overlay slot
+ */
+import { icons } from "@/components/page/icons";
+
+interface Props {
+  aspectClass?: string;
+  maxWidthClass?: string;
+  topBadge?: string;
+  topIcon?: string;
+  statusBadge?: string;
+  zoom?: boolean;
+  class?: string;
+}
+
+const {
+  aspectClass = "aspect-[4/3.6] tablet:aspect-[4/3.5]",
+  maxWidthClass = "max-w-[500px]",
+  topBadge,
+  topIcon = "spark",
+  statusBadge,
+  zoom = true,
+  class: className = "",
+} = Astro.props;
+---
+
+<div class:list={["hmc mx-auto w-full", maxWidthClass, zoom && "hmc-zoom", className]}>
+  <div
+    class:list={[
+      "hmc-frame relative overflow-hidden rounded-[28px] bg-night shadow-[0_50px_100px_-40px_rgba(3,10,31,0.88),0_0_0_1px_rgba(255,255,255,0.14)] tablet:rounded-[32px]",
+      aspectClass,
+    ]}
+  >
+    <div class="hmc-media relative aspect-[4/3] w-full overflow-hidden min-[480px]:static min-[480px]:aspect-auto min-[480px]:size-full">
+      <slot />
+
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/90 via-night/15 to-night/10"
+      ></div>
+
+      {
+        (topBadge || statusBadge) && (
+          <div class="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2 tablet:inset-x-4 tablet:top-4">
+            {topBadge && (
+              <span class="inline-flex max-w-full items-center gap-1.5 rounded-full bg-night/65 px-2.5 py-1 text-[11px] font-medium text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.2)] backdrop-blur-md sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[12.5px]">
+                <svg
+                  aria-hidden="true"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="shrink-0 text-cyan"
+                  set:html={icons[topIcon] ?? icons.spark}
+                />
+                <span class="truncate">{topBadge}</span>
+              </span>
+            )}
+
+            {statusBadge && (
+              <span class="hidden shrink-0 items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-[0_6px_16px_-6px_rgba(3,10,31,0.5)] backdrop-blur-md min-[360px]:inline-flex">
+                <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+                <span>{statusBadge}</span>
+              </span>
+            )}
+          </div>
+        )
+      }
+    </div>
+
+    <div class="hmc-dock">
+      <slot name="overlay" />
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  @media (max-width: 479px) {
+    .hmc-frame {
+      aspect-ratio: auto !important;
+      display: flex;
+      flex-direction: column;
+    }
+    .hmc-dock > * {
+      position: static !important;
+      inset: auto !important;
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: none !important;
+    }
+    .hmc-dock > * * {
+      white-space: normal !important;
+      min-width: 0;
+    }
+  }
+  .hmc-zoom img {
+    animation: hmc-breathe 16s ease-out both;
+  }
+  @keyframes hmc-breathe {
+    from {
+      transform: scale(1.045);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hmc-zoom img {
+      animation: none;
+    }
+  }
+</style>

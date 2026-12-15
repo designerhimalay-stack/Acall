@@ -1,0 +1,17 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import BlogIndexView from "@/components/resources/BlogIndexView.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { blogsMeta } from "@/data/blogs";
+---
+
+<Layout title={blogsMeta.title} description={blogsMeta.description} intro={false}>
+  <Nav current="blog" />
+  <main class="relative">
+    <BlogIndexView />
+  </main>
+  <SiteFooter market="us-ca" />
+  <ChatLauncher />
+</Layout>

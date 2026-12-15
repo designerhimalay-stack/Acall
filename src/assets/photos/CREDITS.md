@@ -47,6 +47,18 @@ Wide square crops (person plus their work) from Pexels photos (Pexels License: f
 | work/industry-home-services.jpg | 1676210134190-3f2c0d5cf58d |
 | work/industry-beauty.jpg | 1634449571010-02389ed0f9b0 |
 
+`unique/*` are per-page free Unsplash photos (Unsplash License, no attribution required). Additional verified intra-page credits:
+
+| File | Photographer | Unsplash photo id |
+| --- | --- | --- |
+| unique/re-celebrate.jpg | Vitaly Gariev | 1758523671285-9ff3f4e0ff38 |
+| unique/fin-planning.jpg | Vitaly Gariev | 1714974528703-e5ad41abc259 |
+| unique/salon-wash.jpg | Benyamin Bohlouli | 1633681926022-84c23e8cb2d6 |
+| unique/fit-hero.jpg | Vitaly Gariev | 1758875569399-99a7d80ace43 |
+| unique/salon-hero.jpg | Blake Wisz | 1556740758-90de374c12ad |
+| unique/law-outcome.jpg | Md Ishak Rahman | 1780733064275-d1ade9b83a3d |
+| unique/re-hero-2.jpg | Zac Gudakov | 1613545325278-f24b0cae1224 |
+
 ## Videos (public/videos/)
 
 Stock clips from Pexels (free to use under the Pexels license), re-encoded small and silent.

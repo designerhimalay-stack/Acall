@@ -21,29 +21,34 @@ const {
 } = Astro.props;
 ---
 
-<div id={id} class:list={["reveal mt-16 border-t border-line pt-12 text-center", className]}>
-  <span class="inline-flex h-7 items-center rounded-full bg-brand-50 px-3 text-[12.5px] font-medium text-brand">
-    {eyebrow}
-  </span>
-  <h3 class="mt-3 text-[26px] leading-[32px] font-medium tracking-[-0.5px] text-ink tablet:text-[32px] tablet:leading-[38px]">
-    {titleBefore}{" "}
-    <span class="font-serif font-normal tracking-[-0.02em] text-brand italic">{titleAccent}</span>
-  </h3>
-  <ul class="mt-6 flex flex-wrap justify-center gap-2.5">
-    {
-      links.map((item) => (
-        <li>
-          <a
-            href={item.href}
-            class="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-5 text-[14.5px] font-medium text-ink shadow-[0_1px_2px_rgba(10,37,64,0.04)] transition-[transform,border-color,color] duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:text-brand"
-          >
-            {item.label}
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+<div id={id} class:list={["reveal mx-auto max-w-[1160px] px-5 pt-10 pb-14 text-center tablet:px-8", className]}>
+  <div class="border-t border-line pt-12">
+    <p class="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-brand">
+      {eyebrow}
+    </p>
+    <h3 class="mt-2.5 text-[26px] leading-[32px] font-medium tracking-[-0.5px] text-ink tablet:text-[32px] tablet:leading-[38px]">
+      {titleBefore}{" "}
+      <span class="font-serif font-normal tracking-[-0.02em] text-brand italic">{titleAccent}</span>
+    </h3>
+    <ul class="mt-6 flex flex-wrap justify-center gap-2.5">
+      {
+        links.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="group inline-flex h-11 items-center gap-2.5 rounded-full border border-line bg-white pr-2.5 pl-5 text-[14.5px] font-medium text-ink shadow-[0_1px_2px_rgba(10,37,64,0.04)] transition-[transform,border-color,box-shadow,color] duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:text-brand hover:shadow-[0_12px_28px_-16px_rgba(36,89,201,0.28)]"
+            >
+              <span>{item.label}</span>
+              <span class="grid size-6 place-items-center rounded-full bg-brand-50 text-brand transition-transform duration-300 group-hover:translate-x-0.5 group-hover:bg-brand group-hover:text-white">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <slot name="note" />
+  </div>
 </div>

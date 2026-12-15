@@ -1,0 +1,355 @@
+---
+/**
+ * /for/yoga-studios bespoke view:
+ * - Night Hero with studio photo + animated Saturday booking chat chip + Call Me
+ * - Side-by-Side Comparison: "The evening inquiry" (4 ✕) vs "With AptaCall" (4 ✓)
+ * - 3-Step Workflow (with Start free trial + See features CTAs) + Illustrative Example
+ * - Built for yoga & wellness: Interactive Class Style & Studio Policy Selector (6 categories)
+ * - See It In Action: SampleCallCard + Studio Outcome + Membership Website Chat Card
+ * - IntegrationsBand (8 tools incl. Mindbody) + Scenarios (3 quotes) + RelatedStrip (6 guides)
+ */
+import { Image } from "astro:assets";
+import PageHero from "@/components/page/PageHero.astro";
+import HeroMediaCard from "@/components/page/HeroMediaCard.astro";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import CallMeWidget from "@/components/page/CallMeWidget.astro";
+import ExampleStage from "@/components/page/ExampleStage.astro";
+import SampleCallCard from "@/components/page/SampleCallCard.astro";
+import FeatureCard from "@/components/page/FeatureCard.astro";
+import IntegrationsBand from "@/components/page/IntegrationsBand.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import Button from "@/components/shared/Button.astro";
+import yogaHeroPhoto from "@/assets/photos/unique/yoga-hero.jpg";
+import eveningMissedPhoto from "@/assets/photos/unique/yoga-evening.jpg";
+import matReadyPhoto from "@/assets/photos/unique/yoga-class.jpg";
+import studentPhonePhoto from "@/assets/photos/unique/yoga-phone.jpg";
+import studioOutcomePhoto from "@/assets/photos/unique/yoga-welcome.jpg";
+import {
+  yogaHero as h,
+  yogaComparison as cmp,
+  yogaWorkflow as wf,
+  yogaClasses as cl,
+  yogaAction as act,
+  yogaIntegrations as integ,
+  yogaScenarios as sc,
+  yogaGuides,
+  yogaLinks as links,
+} from "@/data/for-yoga-studios";
+---
+
+<PageHero eyebrow={h.eyebrow} titleBefore={h.titleBefore} titleAccent={h.titleAccent} lead={h.lead} id="yoga-title">
+  <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
+    <Button href={links.trial} variant="white">{h.actions.trial}</Button>
+    <Button href={links.demo} variant="glass">{h.actions.demo}</Button>
+  </div>
+
+  <CallMeWidget title={h.callMeTitle} inputId="yoga-callme-input" />
+  <p class="mt-4 max-w-[520px] text-[13.5px] leading-[21px] text-brand-100/75">
+    {h.marketLine} {h.proofLine}
+  </p>
+
+  <div slot="visual">
+    <HeroMediaCard
+      aspectClass="aspect-[4/4.4]"
+      maxWidthClass="max-w-[520px]"
+      topBadge="While you teach · 24/7"
+      topIcon="spark"
+      statusBadge="Class booked"
+    >
+      <Image
+        src={yogaHeroPhoto}
+        alt="Smiling member checking in at the front desk of a yoga and wellness studio"
+        widths={[720, 1200]}
+        sizes="(min-width: 1200px) 520px, 92vw"
+        loading="eager"
+        class="absolute inset-0 size-full object-cover object-[50%_20%]"
+      />
+      <div slot="overlay" class="absolute right-4 bottom-4 left-4 w-fit max-w-[300px] space-y-1.5 rounded-2xl border border-white/15 bg-night/90 p-3 shadow-[0_20px_50px_rgba(3,10,31,0.5)] backdrop-blur-md sm:left-auto">
+        <div class="flex items-center justify-between gap-4 text-[10.5px] font-medium uppercase tracking-[0.08em] text-cyan">
+          <span>Studio booking</span>
+          <span>While you teach</span>
+        </div>
+        <div class="space-y-1.5 text-[12px] leading-[16px]">
+          <div class="w-fit rounded-xl rounded-bl-sm bg-white/12 px-2.5 py-1 text-white">
+            {h.chatOverlay[0].text}
+          </div>
+          <div class="ml-auto w-fit rounded-xl rounded-br-sm bg-brand px-2.5 py-1 text-white">
+            {h.chatOverlay[1].text}
+          </div>
+        </div>
+      </div>
+    </HeroMediaCard>
+  </div>
+
+  <ul slot="below" class="grid grid-cols-1 gap-x-5 gap-y-3.5 border-t border-ink/10 pt-6 min-[375px]:grid-cols-2 tablet:gap-x-8 tablet:gap-y-4 desktop:grid-cols-4">
+    {
+      h.checks.map((c) => (
+        <li class="flex items-start gap-2 text-[13px] leading-[18px] font-medium text-slate tablet:text-[13.5px]">
+          <svg aria-hidden="true" class="mt-px shrink-0 text-brand" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+          </svg>
+          {c}
+        </li>
+      ))
+    }
+  </ul>
+</PageHero>
+
+<!-- Chapter 1: Empty-mat comparison -->
+<PageSection id="empty-mat" tone="white">
+  <SectionHead eyebrow={cmp.eyebrow} title={cmp.titleBefore} accent={cmp.titleAccent} lead={cmp.lead} size="lg" />
+
+  <div class="mt-12 grid gap-7 lg:grid-cols-2">
+    <article class="reveal overflow-hidden rounded-[28px] border border-line bg-[#f8fafc] shadow-[0_14px_40px_-28px_rgba(10,37,64,0.18)]">
+      <div class="relative aspect-[16/9] overflow-hidden">
+        <Image
+          src={eveningMissedPhoto}
+          alt={cmp.before.alt}
+          widths={[640, 1000]}
+          sizes="(min-width: 1024px) 520px, 100vw"
+          class="size-full object-cover object-center"
+        />
+        <span class="absolute top-4 left-4 rounded-full bg-night/85 px-3.5 py-1 text-[11.5px] font-semibold text-white backdrop-blur-sm">
+          {cmp.before.tag}
+        </span>
+      </div>
+      <div class="p-7">
+        <h3 class="font-display text-[22px] leading-[1.25] font-semibold tracking-[-0.02em] text-ink">
+          {cmp.before.title}
+        </h3>
+        <ul class="mt-5 space-y-3">
+          {
+            cmp.before.items.map((item) => (
+              <li class="flex items-start gap-3 text-[14.5px] leading-[1.55] text-slate">
+                <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-rose-100 text-[12px] font-bold text-rose-700" aria-hidden="true">
+                  ✕
+                </span>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </article>
+
+    <article class="reveal overflow-hidden rounded-[28px] border border-brand/25 bg-[#f8fbff] shadow-[0_24px_60px_-32px_rgba(36,89,201,0.28)]" style="--d:90ms">
+      <div class="relative aspect-[16/9] overflow-hidden">
+        <Image
+          src={matReadyPhoto}
+          alt={cmp.after.alt}
+          widths={[640, 1000]}
+          sizes="(min-width: 1024px) 520px, 100vw"
+          class="size-full object-cover object-center"
+        />
+        <span class="absolute top-4 left-4 rounded-full bg-brand px-3.5 py-1 text-[11.5px] font-semibold text-white shadow-sm">
+          {cmp.after.tag}
+        </span>
+      </div>
+      <div class="p-7">
+        <h3 class="font-display text-[22px] leading-[1.25] font-semibold tracking-[-0.02em] text-ink">
+          {cmp.after.title}
+        </h3>
+        <ul class="mt-5 space-y-3">
+          {
+            cmp.after.items.map((item) => (
+              <li class="flex items-start gap-3 text-[14.5px] leading-[1.55] font-medium text-ink">
+                <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[12px] font-bold text-emerald-700" aria-hidden="true">
+                  ✓
+                </span>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </article>
+  </div>
+</PageSection>
+
+<!-- Chapter 2: How it works + Illustrative example -->
+<PageSection id="how" tone="page">
+  <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+    <SectionHead eyebrow={wf.eyebrow} title={wf.titleBefore} accent={wf.titleAccent} lead={wf.lead} size="lg" />
+    <div class="flex flex-wrap gap-3 shrink-0">
+      <Button href={links.trial} variant="dark">{h.actions.trial}</Button>
+      <a href={links.features} class="inline-flex h-12 items-center justify-center rounded-full border border-ink/15 bg-white px-6 text-[15px] font-medium text-ink transition-colors hover:border-brand/40 hover:bg-brand-50">
+        See features
+      </a>
+    </div>
+  </div>
+
+  <ol class="mt-11 grid gap-6 lg:grid-cols-3">
+    {
+      wf.steps.map((s, idx) => (
+        <li
+          class="reveal rounded-[24px] border border-line bg-white p-7 shadow-[0_12px_34px_-24px_rgba(10,37,64,0.16)]"
+          style={`--d:${idx * 75}ms`}
+        >
+          <span class="inline-flex h-8 items-center rounded-full bg-brand-50 px-3 font-mono text-[12px] font-semibold text-brand">
+            {s.num}
+          </span>
+          <h3 class="mt-4 font-display text-[21px] font-semibold tracking-[-0.02em] text-ink">{s.title}</h3>
+          <p class="mt-2.5 text-[15px] leading-[1.6] text-slate">{s.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <ExampleStage
+    class="mt-10"
+    image={studentPhonePhoto}
+    alt={wf.illustrativeExample.alt}
+    label={wf.illustrativeExample.eyebrow}
+    quote={wf.illustrativeExample.text}
+    eyebrow={wf.illustrativeExample.eyebrow}
+    badge={wf.illustrativeExample.badge}
+    flip
+    aspectClass="aspect-[4/4.4]"
+    imgClass="object-[50%_20%]"
+  />
+</PageSection>
+
+<!-- Chapter 3: Built for yoga & wellness (Interactive Class Scheduling Selector) -->
+<PageSection id="yoga-wellness" tone="white">
+  <SectionHead eyebrow={cl.eyebrow} title={cl.titleBefore} accent={cl.titleAccent} lead={cl.lead} size="lg" />
+
+  <div data-yoga-classes class="mt-12 space-y-6">
+    <div role="tablist" aria-label="Yoga and wellness class types" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        cl.categories.map((c, i) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={i === 0 ? "true" : "false"}
+            data-yoga-btn={c.key}
+            class="group cursor-pointer rounded-[22px] border p-5 text-left transition-all aria-[selected=true]:border-brand aria-[selected=true]:bg-ink aria-[selected=true]:text-white aria-[selected=true]:shadow-[0_18px_40px_-24px_rgba(10,37,64,0.45)] aria-[selected=false]:border-line aria-[selected=false]:bg-[#f8fafc] aria-[selected=false]:text-ink aria-[selected=false]:hover:border-brand/40 aria-[selected=false]:hover:bg-white"
+          >
+            <h3 class="font-display text-[17.5px] font-semibold tracking-[-0.015em] group-aria-[selected=true]:text-white group-aria-[selected=false]:text-ink">
+              {c.title}
+            </h3>
+            <p class="mt-2 text-[14px] leading-[1.55] group-aria-[selected=true]:text-brand-100 group-aria-[selected=false]:text-slate">
+              {c.body}
+            </p>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="rounded-[26px] border border-brand/20 bg-night p-6 text-white shadow-[0_26px_64px_-34px_rgba(3,10,31,0.75)] tablet:p-8">
+      {
+        cl.categories.map((c, i) => (
+          <div data-yoga-panel={c.key} hidden={i !== 0} class="grid gap-6 md:grid-cols-2">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-cyan">Scheduling & capacity rule</p>
+              <h4 class="mt-1.5 font-display text-[21px] font-semibold text-white">{c.title}</h4>
+              <p class="mt-2.5 text-[14.5px] leading-[1.6] text-brand-100">{c.rule}</p>
+            </div>
+            <div class="rounded-2xl border border-white/12 bg-white/[0.06] p-5">
+              <p class="font-mono text-[11px] uppercase tracking-[0.09em] text-emerald-300">Studio content guardrail</p>
+              <p class="mt-2 text-[14.5px] leading-[1.58] text-white">{c.note}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</PageSection>
+
+<!-- Chapter 4: See it in action (Family 1: Outcome Banner + Balanced Call & Chat Studio) -->
+<PageSection id="see-it-in-action" tone="page">
+  <SectionHead eyebrow={act.eyebrow} title={act.titleBefore} accent={act.titleAccent} size="lg" />
+
+  <div class="mt-10 grid items-center gap-6 overflow-hidden rounded-[26px] border border-line bg-white p-5 shadow-[0_18px_48px_-30px_rgba(10,37,64,0.18)] md:grid-cols-[0.38fr_0.62fr] md:p-6">
+    <Image
+      src={studioOutcomePhoto}
+      alt={act.outcomeBubble.alt}
+      widths={[480, 800]}
+      sizes="(min-width: 1024px) 360px, 100vw"
+      class="aspect-[16/10] w-full rounded-2xl object-cover object-top"
+    />
+    <div class="px-1">
+      <p class="font-mono text-[11.5px] font-medium uppercase tracking-[0.12em] text-brand">Overnight mat bookings</p>
+      <p class="mt-2 font-display text-[20px] leading-[1.4] font-medium tracking-[-0.015em] text-ink">
+        {act.outcomeBubble.caption}
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-6 grid gap-7 lg:grid-cols-2 lg:items-stretch">
+    <SampleCallCard
+      title={act.sampleCall.title}
+      subtitle={act.sampleCall.subtitle}
+      body={act.sampleCall.body}
+      transcript={act.sampleCall.transcript}
+      class="h-full"
+    />
+
+    <FeatureCard icon="chat" title={act.chatCard.eyebrow} body={act.chatCard.body} tone="white" class="h-full">
+      <div class="space-y-2.5 rounded-2xl border border-line bg-[#f8fafc] p-4 text-[13.5px] leading-[19px]">
+        <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-brand">
+          {act.chatCard.subtitle}
+        </div>
+        {
+          act.chatCard.transcript.map((m) => (
+            <div
+              class:list={[
+                "max-w-[88%] rounded-2xl px-3.5 py-2.5",
+                m.from === "ai"
+                  ? "ml-auto rounded-br-sm bg-ink text-white"
+                  : "rounded-bl-sm bg-white text-ink shadow-[inset_0_0_0_1px_var(--color-line)]",
+              ]}
+            >
+              {m.text}
+            </div>
+          ))
+        }
+      </div>
+    </FeatureCard>
+  </div>
+</PageSection>
+
+<IntegrationsBand
+  eyebrow={integ.eyebrow}
+  titleBefore={integ.titleBefore}
+  titleAccent={integ.titleAccent}
+  lead={integ.lead}
+  note={integ.note}
+  moreLabel={integ.moreLabel}
+  moreHref={integ.moreHref}
+  items={integ.items}
+  tone="white"
+/>
+
+<PageSection id="scenarios" tone="page">
+  <SectionHead eyebrow={sc.eyebrow} title={sc.titleBefore} accent={sc.titleAccent} size="lg" />
+  <div class="mt-10 grid gap-6 md:grid-cols-3">
+    {
+      sc.items.map((item, i) => (
+        <figure
+          class="reveal flex flex-col justify-between rounded-[22px] border border-line/80 bg-white/80 p-6"
+          style={`--d:${i * 55}ms`}
+        >
+          <blockquote class="text-[15.5px] leading-[1.6] font-medium text-ink">“{item.quote}”</blockquote>
+          <figcaption class="mt-4 text-[12.5px] text-muted">{item.meta}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</PageSection>
+
+<RelatedStrip links={yogaGuides} />
+
+<script>
+  document.querySelectorAll("[data-yoga-classes]").forEach((root) => {
+    const btns = Array.from(root.querySelectorAll("[data-yoga-btn]"));
+    const panels = Array.from(root.querySelectorAll("[data-yoga-panel]"));
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-yoga-btn");
+        btns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+        panels.forEach((p) => p.toggleAttribute("hidden", p.getAttribute("data-yoga-panel") !== key));
+      });
+    });
+  });
+</script>

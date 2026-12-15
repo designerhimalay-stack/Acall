@@ -24,21 +24,11 @@
     return group ? Array.from(group.querySelectorAll(":scope > .asm, :scope > * > .asm, :scope > .reveal")).indexOf(el) : 0;
   };
   const aim = (el: HTMLElement) => {
-    const r = el.getBoundingClientRect();
-    const mid = document.documentElement.clientWidth / 2;
-    const off = (r.left + r.width / 2 - mid) / mid; // -1 (far left) .. 1 (far right)
-    if (Math.abs(off) < 0.12 || r.width > mid * 1.5) {
-      el.style.setProperty("--ax", "0px");
-      el.style.setProperty("--ay", "44px");
-      el.style.setProperty("--ar", "0deg");
-    } else {
-      const dir = Math.sign(off);
-      el.style.setProperty("--ax", `${Math.round(dir * (70 + Math.abs(off) * 60))}px`);
-      el.style.setProperty("--ay", "18px");
-      el.style.setProperty("--ar", `${(dir * 2.5).toFixed(1)}deg`);
-    }
+    el.style.setProperty("--ax", "0px");
+    el.style.setProperty("--ay", "14px");
+    el.style.setProperty("--ar", "0deg");
     const i = Math.max(0, groupIndex(el));
-    if (i) el.style.setProperty("--ad", `${i * 110}ms`);
+    if (i) el.style.setProperty("--ad", `${Math.min(i, 4) * 55}ms`);
   };
   if (calm) {
     blocks.forEach((b) => b.classList.add("is-in"));
@@ -53,7 +43,7 @@
           el.classList.add("is-in");
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
+      { rootMargin: "0px 0px 10% 0px", threshold: 0.02 },
     );
     blocks.forEach((b) => io.observe(b));
   }

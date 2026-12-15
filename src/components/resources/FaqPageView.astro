@@ -1,0 +1,277 @@
+---
+/**
+ * /faq interactive resource hub:
+ * - Compact Night Hero with metadata & Knowledge Base switch link
+ * - Sticky-free Clean Search Console + 6 Category Filter Pills + Accessible Accordions across 27 FAQs
+ * - Embedded Knowledge Base Cross-Strip (all 14 guides)
+ */
+import PageHero from "@/components/page/PageHero.astro";
+import PageSection from "@/components/page/PageSection.astro";
+import { faqHero as h, faqCategories } from "@/data/faq";
+import { kbArticles } from "@/data/knowledge-base";
+---
+
+<PageHero eyebrow={h.eyebrow} titleBefore={h.titleBefore} titleAccent={h.titleAccent} lead={h.lead} id="faq-page-title">
+  <div class="space-y-3">
+    <p class="text-[13px] font-medium text-brand-100/80">{h.meta}</p>
+    <p class="text-[14px] text-brand-100/90">
+      {h.kbPrompt}{" "}
+      <a href={h.kbHref} class="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-cyan underline underline-offset-4 hover:text-white">
+        {h.kbLinkLabel} →
+      </a>
+    </p>
+  </div>
+
+  <!-- Quick Category Snapshot Card in Hero Right -->
+  <div
+    slot="visual"
+    class="relative mx-auto w-full max-w-[500px] overflow-hidden rounded-[28px] border border-white/15 bg-night/90 p-6 shadow-[0_50px_100px_-40px_rgba(3,10,31,0.88)] backdrop-blur-xl tablet:p-7"
+  >
+    <div aria-hidden="true" class="pointer-events-none absolute -top-20 -right-20 size-52 rounded-full bg-brand/35 blur-[70px]"></div>
+    <div class="relative">
+      <div class="flex items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-cyan">
+          <span class="size-1.5 rounded-full bg-cyan" aria-hidden="true"></span>
+          27 answers · 6 topics
+        </span>
+        <span class="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[10.5px] text-brand-100/80">Jump to topic</span>
+      </div>
+      <ul class="mt-4 grid gap-2.5 sm:grid-cols-2">
+        {faqCategories.map((c, idx) => (
+          <li>
+            <a
+              href={`#${c.id}`}
+              class="group flex items-center justify-between rounded-2xl border border-white/12 bg-white/[0.06] px-3.5 py-2.5 text-[13.5px] font-medium text-white transition-all hover:border-cyan/50 hover:bg-white/14"
+            >
+              <span class="flex items-center gap-2 truncate">
+                <span class="font-mono text-[10.5px] text-cyan/80">0{idx + 1}</span>
+                <span class="truncate">{c.label}</span>
+              </span>
+              <span class="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[11px] text-cyan group-hover:bg-cyan group-hover:text-night">{c.items.length}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</PageHero>
+
+<!-- Interactive Search + Category Filter + 27 FAQ Accordions -->
+<PageSection id="faq-directory" tone="page">
+  <div data-faq-search-root class="space-y-8">
+    <!-- Filter & Search Bar -->
+    <div class="rounded-[24px] border border-line bg-white p-5 shadow-[0_10px_30px_-24px_rgba(10,37,64,0.16)] tablet:p-6">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div class="relative flex-1 max-w-[460px]">
+          <svg
+            aria-hidden="true"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            data-faq-search
+            aria-label="Search FAQ"
+            placeholder="Search questions…"
+            class="h-11 w-full rounded-full border border-line bg-[#f8fafc] pr-4 pl-11 text-[14.5px] text-ink placeholder:text-muted focus:border-brand focus:bg-white focus:outline-none"
+          />
+        </div>
+        <p data-faq-count class="text-[13px] font-medium text-muted">Showing all 27 questions</p>
+      </div>
+
+      <div role="tablist" aria-label="FAQ topic categories" class="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
+        <button
+          type="button"
+          role="tab"
+          data-faq-cat-btn="all"
+          aria-selected="true"
+          class="cursor-pointer rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors aria-[selected=true]:bg-ink aria-[selected=true]:text-white aria-[selected=false]:bg-[#f8fafc] aria-[selected=false]:text-slate aria-[selected=false]:hover:text-ink"
+        >
+          All topics (27)
+        </button>
+        {faqCategories.map((c) => (
+          <button
+            type="button"
+            role="tab"
+            data-faq-cat-btn={c.id}
+            aria-selected="false"
+            class="cursor-pointer rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors aria-[selected=true]:bg-ink aria-[selected=true]:text-white aria-[selected=false]:bg-[#f8fafc] aria-[selected=false]:text-slate aria-[selected=false]:hover:text-ink"
+          >
+            {c.label} ({c.items.length})
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Category Sections -->
+    <div class="space-y-10">
+      {faqCategories.map((cat, cIdx) => (
+        <section id={cat.id} data-faq-cat-group={cat.id} class="scroll-mt-24 rounded-[26px] border border-line bg-white p-6 shadow-[0_12px_34px_-26px_rgba(10,37,64,0.16)] tablet:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex h-6 items-center rounded-full bg-brand-50 px-2.5 font-mono text-[11px] font-semibold text-brand">0{cIdx + 1}</span>
+                <h2 class="font-display text-[23px] font-semibold tracking-[-0.02em] text-ink tablet:text-[26px]">
+                  {cat.label}
+                </h2>
+              </div>
+              <p class="mt-1.5 text-[14.5px] text-slate">{cat.subtitle}</p>
+            </div>
+            <span class="rounded-full bg-surface px-3 py-1 font-mono text-[11px] text-muted">{cat.items.length} questions</span>
+          </div>
+
+          <div class="divide-y divide-line">
+            {cat.items.map((item, idx) => (
+              <div data-faq-item data-q={item.q.toLowerCase()} data-a={item.a.toLowerCase()} class="py-4">
+                <button
+                  type="button"
+                  data-faq-acc-btn
+                  aria-expanded={cat.id === "getting-started" && idx === 0 ? "true" : "false"}
+                  class="group flex w-full cursor-pointer items-start justify-between gap-4 py-1 text-left"
+                >
+                  <span class="text-[16px] leading-[24px] font-medium text-ink group-hover:text-brand">{item.q}</span>
+                  <span
+                    aria-hidden="true"
+                    class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-[#f8fafc] text-ink shadow-[inset_0_0_0_1px_var(--color-line)] transition-transform duration-200 group-aria-[expanded=true]:rotate-45 group-aria-[expanded=true]:bg-brand-50 group-aria-[expanded=true]:text-brand"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </span>
+                </button>
+                <div
+                  data-faq-acc-panel
+                  hidden={!(cat.id === "getting-started" && idx === 0)}
+                  class="pt-2 pr-8 text-[14.5px] leading-[23px] text-slate"
+                >
+                  {item.a}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div data-faq-empty hidden class="rounded-[24px] border border-line bg-white p-10 text-center">
+      <p class="font-display text-[19px] font-semibold text-ink">No matching FAQ questions found.</p>
+      <p class="mt-2 text-[14px] text-slate">Try another search term or switch back to All topics.</p>
+    </div>
+  </div>
+</PageSection>
+
+<!-- Embedded Setup Guides Strip -->
+<PageSection id="setup-guides" tone="white">
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div>
+      <p class="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-brand">Knowledge Base</p>
+      <h2 class="mt-2 font-display text-[28px] leading-[1.2] font-medium tracking-[-0.5px] text-ink tablet:text-[34px]">
+        Setup guides in the{" "}
+        <span class="font-serif font-normal text-brand italic">Knowledge Base</span>
+      </h2>
+      <p class="mt-2 text-[15px] text-slate">Step-by-step how-tos that go deeper than these short answers.</p>
+    </div>
+    <a href={h.kbHref} class="text-[14.5px] font-semibold text-brand hover:underline">
+      View all 14 guides →
+    </a>
+  </div>
+
+  <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {kbArticles.map((art, i) => (
+      <a
+        href={`${h.kbHref}?category=${art.categoryKey}`}
+        class="group flex flex-col justify-between rounded-[22px] border border-line bg-[#f8fafc] p-5 transition-[transform,border-color,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-white hover:shadow-[0_14px_30px_-20px_rgba(36,89,201,0.24)]"
+      >
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-mono text-[11px] font-medium uppercase tracking-[0.09em] text-brand">{art.category}</p>
+            <span class="rounded-full bg-white px-2 py-0.5 font-mono text-[10.5px] text-muted shadow-[inset_0_0_0_1px_var(--color-line)]">{String(i + 1).padStart(2, "0")}</span>
+          </div>
+          <h3 class="mt-2 font-display text-[16.5px] font-semibold text-ink group-hover:text-brand">{art.title}</h3>
+          <p class="mt-1.5 text-[13.5px] leading-[20px] text-slate line-clamp-2">{art.summary}</p>
+        </div>
+        <span class="mt-4 inline-flex items-center gap-1 font-mono text-[11.5px] font-medium text-brand">
+          Read guide <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+        </span>
+      </a>
+    ))}
+  </div>
+</PageSection>
+
+<script>
+  const root = document.querySelector("[data-faq-search-root]");
+  if (root) {
+    const searchInput = root.querySelector<HTMLInputElement>("[data-faq-search]");
+    const countEl = root.querySelector<HTMLElement>("[data-faq-count]");
+    const emptyEl = root.querySelector<HTMLElement>("[data-faq-empty]");
+    const catBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-faq-cat-btn]"));
+    const catGroups = Array.from(root.querySelectorAll<HTMLElement>("[data-faq-cat-group]"));
+    const accBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-faq-acc-btn]"));
+
+    let activeCat = "all";
+
+    const filterFaqs = () => {
+      const q = (searchInput?.value ?? "").trim().toLowerCase();
+      let visibleTotal = 0;
+
+      catGroups.forEach((group) => {
+        const catId = group.getAttribute("data-faq-cat-group");
+        const catMatch = activeCat === "all" || activeCat === catId;
+        const items = Array.from(group.querySelectorAll<HTMLElement>("[data-faq-item]"));
+        let visibleInGroup = 0;
+
+        items.forEach((item) => {
+          const textMatch =
+            !q ||
+            (item.dataset.q ?? "").includes(q) ||
+            (item.dataset.a ?? "").includes(q);
+          const show = catMatch && textMatch;
+          item.toggleAttribute("hidden", !show);
+          if (show) {
+            visibleInGroup++;
+            visibleTotal++;
+          }
+        });
+
+        group.toggleAttribute("hidden", visibleInGroup === 0);
+      });
+
+      if (countEl) {
+        countEl.textContent =
+          visibleTotal === 27 && activeCat === "all" && !q
+            ? "Showing all 27 questions"
+            : `Showing ${visibleTotal} matching question${visibleTotal === 1 ? "" : "s"}`;
+      }
+      if (emptyEl) emptyEl.toggleAttribute("hidden", visibleTotal > 0);
+    };
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.faqCatBtn ?? "all";
+        catBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        filterFaqs();
+      });
+    });
+
+    searchInput?.addEventListener("input", filterFaqs);
+
+    accBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        const panel = btn.nextElementSibling as HTMLElement | null;
+        btn.setAttribute("aria-expanded", String(!expanded));
+        if (panel) panel.toggleAttribute("hidden", expanded);
+      });
+    });
+  }
+</script>

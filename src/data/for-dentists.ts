@@ -133,7 +133,7 @@ export const dentistsWorkflow = {
     body: `A new patient calls on Saturday morning; ${name} books a cleaning and exam for Tuesday so the front desk starts the week with a fuller schedule.`,
   },
   sampleCall: {
-    title: "Sample call · Generic demo clip",
+    title: "Sample call",
     body: "Hear how AptaCall answers new patient calls, checks hygienist availability, and confirms cleanings without inventing clinical advice.",
     lines: [
       { at: "0:04", speaker: "AI", text: "BrightSmile Dental, how can I help you today?" },

@@ -1,0 +1,28 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import PropertyManagementView from "@/components/for/PropertyManagementView.astro";
+import FaqSplit from "@/components/sections/FaqSplit.astro";
+import ClosingCta from "@/components/sections/ClosingCta.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import {
+  propertyMeta,
+  propertyFaq,
+  propertyClosing,
+  propertyLinks,
+} from "@/data/for-property-management";
+---
+
+<Layout title={propertyMeta.title} description={propertyMeta.description} intro={false}>
+  <Nav current="property-management" />
+  <main class="relative">
+    <PropertyManagementView />
+    <div class="mt-10 overflow-clip rounded-t-[32px] bg-night tablet:mt-16 tablet:rounded-t-[48px]">
+      <FaqSplit data={propertyFaq} />
+      <ClosingCta data={propertyClosing} accent="around the clock." trialHref={propertyLinks.trial} />
+    </div>
+  </main>
+  <SiteFooter market="us-ca" />
+  <ChatLauncher />
+</Layout>

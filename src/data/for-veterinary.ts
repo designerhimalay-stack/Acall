@@ -184,7 +184,7 @@ export const vetGuides = [
 ];
 
 export const vetSampleCall = {
-  title: "Sample call · Generic demo clip",
+  title: "Sample call",
   body: "Hear how AptaCall handles a worried pet owner after hours, collects urgent symptoms, and transfers to your on-call vet without giving medical advice.",
   lines: [
     { at: "0:04", speaker: "AI", text: "Oakridge Veterinary Clinic, after-hours desk. Is this an urgent pet issue?" },

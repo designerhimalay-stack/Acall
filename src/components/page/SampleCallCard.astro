@@ -20,10 +20,10 @@ interface Props {
 
 const {
   title = "Sample call",
-  subtitle = "Generic demo clip",
+  subtitle = "Voice call preview",
   body,
   transcript,
-  durationLabel = "3:37",
+  durationLabel = "0:32",
   class: className = "",
 } = Astro.props;
 
@@ -33,7 +33,7 @@ const waveHeights = [26, 48, 74, 42, 88, 60, 95, 52, 78, 36, 66, 90, 50, 72, 40,
 <article
   data-sample-call
   class:list={[
-    "asm spot flex flex-col rounded-[28px] border border-line bg-[#f8fafc] p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04)] tablet:p-7",
+    "asm spot flex flex-col rounded-[28px] border border-brand/15 bg-[#eef5ff] p-5 shadow-[0_12px_36px_-26px_rgba(10,37,64,0.2)] tablet:p-6",
     className,
   ]}
 >
@@ -49,43 +49,47 @@ const waveHeights = [26, 48, 74, 42, 88, 60, 95, 52, 78, 36, 66, 90, 50, 72, 40,
         <p class="text-[13px] text-muted">{subtitle}</p>
       </div>
     </div>
-    <span class="rounded-full bg-white px-3 py-1 font-mono text-[11px] font-medium text-brand shadow-[inset_0_0_0_1px_var(--color-line)]">
-      Live transcript
+    <span class="hidden shrink-0 items-center gap-1.5 rounded-full bg-brand-50 px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-brand sm:inline-flex">
+      <span class="size-1.5 rounded-full bg-brand" aria-hidden="true"></span>
+      Preview
     </span>
   </div>
 
   <p class="mt-4 text-[15px] leading-[23px] text-slate">{body}</p>
 
-  <div class="mt-5 flex items-center gap-4 rounded-[18px] bg-white p-3.5 shadow-[inset_0_0_0_1px_var(--color-line)]">
+  <div class="mt-5 flex items-center gap-2.5 rounded-[18px] bg-white p-2.5 shadow-[inset_0_0_0_1px_var(--color-line)] sm:gap-4 sm:p-3.5">
     <button
       type="button"
       data-sc-toggle
       aria-label="Play sample call preview"
       aria-pressed="false"
-      class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-ink text-white transition-colors hover:bg-brand"
+      class="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-ink text-white transition-colors hover:bg-brand sm:size-11"
     >
-      <svg data-sc-play width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg data-sc-play width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M8 5.5v13l10-6.5z" />
       </svg>
-      <svg data-sc-pause class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg data-sc-pause class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <rect x="6" y="5" width="4" height="14" rx="1" />
         <rect x="14" y="5" width="4" height="14" rx="1" />
       </svg>
     </button>
 
-    <div class="flex h-10 flex-1 items-center gap-1" aria-hidden="true">
+    <div class="flex h-9 min-w-0 flex-1 items-center gap-[3px] overflow-hidden sm:h-10 sm:gap-1" aria-hidden="true">
       {
         waveHeights.map((h, i) => (
           <span
             data-sc-bar={i}
-            class="sc-bar flex-1 rounded-full bg-brand-200 transition-colors duration-200"
+            class:list={[
+              "sc-bar flex-1 rounded-full bg-brand-200 transition-colors duration-200",
+              i >= 12 && "hidden min-[380px]:block",
+            ]}
             style={`height:${h}%;--i:${i}`}
           />
         ))
       }
     </div>
 
-    <span data-sc-time data-total={durationLabel} class="shrink-0 font-mono text-[12px] text-muted tabular-nums">
+    <span data-sc-time data-total={durationLabel} class="shrink-0 font-mono text-[11px] whitespace-nowrap text-muted tabular-nums sm:text-[12px]">
       0:00 / {durationLabel}
     </span>
   </div>
@@ -139,7 +143,7 @@ const waveHeights = [26, 48, 74, 42, 88, 60, 95, 52, 78, 36, 66, 90, 50, 72, 40,
     const timeEl = root.querySelector<HTMLElement>("[data-sc-time]");
     const lines = Array.from(root.querySelectorAll<HTMLElement>("[data-sc-line]"));
     const bars = Array.from(root.querySelectorAll<HTMLElement>("[data-sc-bar]"));
-    const total = timeEl?.dataset.total ?? "3:37";
+    const total = timeEl?.dataset.total ?? "0:32";
 
     let playing = false;
     let step = 0;

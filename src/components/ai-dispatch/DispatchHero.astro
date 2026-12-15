@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import PageHero from "@/components/page/PageHero.astro";
+import HeroMediaCard from "@/components/page/HeroMediaCard.astro";
 import CallMeWidget from "@/components/page/CallMeWidget.astro";
 import Button from "@/components/shared/Button.astro";
 import WaveGlyph from "@/components/shared/WaveGlyph.astro";
@@ -18,21 +19,19 @@ import { dispatchHero as h, dispatchLinks as links } from "@/data/ai-dispatch";
   <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
     <Button href={links.trial} variant="white">{h.actions.trial}</Button>
     <Button href={links.demo} variant="glass">{h.actions.demo}</Button>
-    <button
-      type="button"
-      data-focus-callme
-      class="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-white/16 bg-white/[0.04] px-5 text-[15px] font-medium text-brand-100 transition-colors hover:bg-white/10 hover:text-white"
-    >
-      <span class="size-2 rounded-full bg-cyan" aria-hidden="true"></span>
-      {h.actions.tryLive}
-    </button>
   </div>
 
   <CallMeWidget title={h.callMeTitle} />
   <p class="mt-4 max-w-[500px] text-[13.5px] leading-[21px] text-brand-100/70">{h.marketLine}</p>
 
-  <div slot="visual" class="mx-auto w-full max-w-[490px]">
-    <div class="relative aspect-[3/4.35] overflow-hidden rounded-[28px] shadow-[0_50px_100px_-40px_rgba(3,10,31,0.85),0_0_0_1px_rgba(255,255,255,0.12)] tablet:aspect-[4/4.9] tablet:rounded-[32px]">
+  <div slot="visual">
+    <HeroMediaCard
+      aspectClass="aspect-[4/3.8] tablet:aspect-[4/3.8]"
+      maxWidthClass="max-w-[490px]"
+      topBadge="Urgent vs. routine triage"
+      topIcon="calls"
+      statusBadge="On-call routing"
+    >
       <Image
         src={photo}
         alt="Technician repairing plumbing under a sink"
@@ -42,14 +41,8 @@ import { dispatchHero as h, dispatchLinks as links } from "@/data/ai-dispatch";
         loading="eager"
         fetchpriority="high"
       />
-      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-night/92 via-night/25 to-night/30"></div>
 
-      <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 rounded-[16px] bg-night/85 px-3.5 py-2.5 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)] backdrop-blur-md">
-        <span class="text-[12.5px] font-medium">Skill + calendar check live</span>
-        <span class="rounded-full bg-[#0a1f4d] px-2.5 py-0.5 font-mono text-[11px] font-medium text-cyan shadow-[inset_0_0_0_1px_rgba(90,209,255,0.35)]">Urgent → Human</span>
-      </div>
-
-      <div class="absolute inset-x-3 bottom-3 rounded-[24px] bg-white/95 p-4 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl tablet:inset-x-4 tablet:bottom-4">
+      <div slot="overlay" class="absolute inset-x-3 bottom-3 rounded-[24px] bg-white/95 p-4 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl tablet:inset-x-4 tablet:bottom-4">
         <div class="flex items-center justify-between border-b border-line pb-2.5">
           <div class="flex items-center gap-2.5">
             <span class="grid size-7 place-items-center rounded-full bg-brand text-white"><WaveGlyph /></span>
@@ -73,10 +66,10 @@ import { dispatchHero as h, dispatchLinks as links } from "@/data/ai-dispatch";
         </div>
         <p class="mt-2.5 text-[11.5px] leading-[16px] text-muted">{h.caption}</p>
       </div>
-    </div>
+    </HeroMediaCard>
   </div>
 
-  <ul slot="below" class="grid grid-cols-2 gap-x-5 gap-y-4 border-t border-ink/10 pt-6 tablet:gap-x-8 desktop:grid-cols-5">
+  <ul slot="below" class="grid grid-cols-1 gap-x-5 gap-y-3.5 border-t border-ink/10 pt-6 min-[375px]:grid-cols-2 tablet:gap-x-8 tablet:gap-y-4 desktop:grid-cols-5">
     {
       h.checks.map((c) => (
         <li class="flex items-start gap-2 text-[13px] leading-[18px] font-medium text-slate tablet:text-[13.5px]">

@@ -17,7 +17,7 @@ import FeatureCard from "@/components/page/FeatureCard.astro";
 import IntegrationsBand from "@/components/page/IntegrationsBand.astro";
 import RelatedStrip from "@/components/page/RelatedStrip.astro";
 import Button from "@/components/shared/Button.astro";
-import clinicPhoto from "@/assets/photos/industry/clinic.jpg";
+import clinicPhoto from "@/assets/photos/industry/care.jpg";
 import {
   clinicsHero as h,
   clinicsTriage as tr,
@@ -35,14 +35,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
     <Button href={links.trial} variant="white">{h.actions.trial}</Button>
     <Button href={links.demo} variant="glass">{h.actions.demo}</Button>
-    <button
-      type="button"
-      data-focus-callme
-      class="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-white/16 bg-white/[0.04] px-5 text-[15px] font-medium text-brand-100 transition-colors hover:bg-white/10 hover:text-white"
-    >
-      <span class="size-2 rounded-full bg-cyan" aria-hidden="true"></span>
-      {h.actions.tryLive}
-    </button>
   </div>
 
   <CallMeWidget title={h.callMeTitle} />
@@ -50,7 +42,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
   <!-- Real looping story video from public/video/clinics-1280.* -->
   <div slot="visual" class="mx-auto w-full max-w-[540px]">
-    <div class="overflow-hidden rounded-[28px] border border-white/15 bg-night shadow-[0_50px_100px_-40px_rgba(3,10,31,0.85)]">
+    <div class="overflow-hidden rounded-[28px] border border-white/15 bg-night shadow-[0_50px_100px_-40px_rgba(3,10,31,0.88)]">
       <div class="relative aspect-video overflow-hidden">
         <video
           autoplay
@@ -59,15 +51,25 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           playsinline
           preload="metadata"
           poster={`${base}/video/clinics-poster.jpg`}
-          aria-label="Illustrative story: a parent on the phone in her kitchen late at night"
+          aria-label="Illustrative story: a parent calling an after-hours clinic helpline from home"
           class="size-full object-cover"
         >
           <source src={`${base}/video/clinics-1280.webm`} type="video/webm" />
           <source src={`${base}/video/clinics-1280.mp4`} type="video/mp4" />
         </video>
+        <div class="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-night/65 px-2.5 py-1 text-[10.5px] font-medium text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.2)] backdrop-blur-md sm:text-[11.5px]">
+            <span class="size-1.5 rounded-full bg-cyan" aria-hidden="true"></span>
+            Patient intake · 24/7
+          </span>
+          <span class="hidden rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-ink shadow-sm min-[420px]:inline-flex">20+ languages</span>
+        </div>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#07163f] px-4 py-3 text-[12.5px]">
-        <span class="font-medium text-white">{h.visualCard.outcome}</span>
+        <span class="flex items-center gap-2 font-medium text-white">
+          <span class="size-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+          {h.visualCard.outcome}
+        </span>
         <span class="rounded-full bg-[#0a1f4d] px-2.5 py-0.5 font-mono text-[11px] text-cyan shadow-[inset_0_0_0_1px_rgba(90,209,255,0.35)]">
           HIPAA + BAA on request
         </span>
@@ -75,7 +77,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     </div>
   </div>
 
-  <ul slot="below" class="grid grid-cols-2 gap-x-5 gap-y-4 border-t border-ink/10 pt-6 tablet:gap-x-8 desktop:grid-cols-4">
+  <ul slot="below" class="grid grid-cols-1 gap-x-5 gap-y-3.5 border-t border-ink/10 pt-6 min-[375px]:grid-cols-2 tablet:gap-x-8 tablet:gap-y-4 desktop:grid-cols-4">
     {
       h.checks.map((c) => (
         <li class="flex items-start gap-2 text-[13px] leading-[18px] font-medium text-slate tablet:text-[13.5px]">
@@ -202,18 +204,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       <div class="flex flex-col gap-6">
         <SampleCallCard
           title={wf.actionSection.sampleCall.title}
-          subtitle="Generic demo clip"
+          subtitle="After-hours triage preview"
           body={wf.actionSection.sampleCall.body}
           transcript={wf.actionSection.sampleCall.lines}
         />
 
-        <article class="asm relative min-h-[220px] flex-1 overflow-hidden rounded-[24px] bg-night text-white">
+        <article class="asm relative min-h-[260px] flex-1 overflow-hidden rounded-[24px] bg-night text-white">
           <Image
             src={clinicPhoto}
-            alt="Friendly clinic physician ready for scheduled patient visits"
+            alt="Clinic nurse speaking warmly with an older patient before a visit"
             widths={[480, 800]}
             sizes="(min-width: 1024px) 560px, 95vw"
-            class="absolute inset-0 size-full object-cover object-[42%_20%]"
+            class="absolute inset-0 size-full object-cover object-[50%_20%]"
           />
           <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-night/90 via-night/30 to-transparent"></div>
           <p class="relative flex h-full items-end p-6 text-[17px] leading-[25px] font-medium text-white">

@@ -1,0 +1,23 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import KnowledgeBaseView from "@/components/resources/KnowledgeBaseView.astro";
+import ClosingCta from "@/components/sections/ClosingCta.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { kbMeta, kbClosing } from "@/data/knowledge-base";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Layout title={kbMeta.title} description={kbMeta.description} intro={false}>
+  <Nav current="knowledge-base" />
+  <main class="relative">
+    <KnowledgeBaseView />
+    <div class="mt-10 overflow-clip rounded-t-[32px] bg-night tablet:mt-16 tablet:rounded-t-[48px]">
+      <ClosingCta data={kbClosing} accent="and growing" trialHref={`${base}/pricing`} />
+    </div>
+  </main>
+  <SiteFooter market="us-ca" />
+  <ChatLauncher />
+</Layout>

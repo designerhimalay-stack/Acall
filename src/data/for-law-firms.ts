@@ -115,7 +115,7 @@ export const lawWorkflow = {
     titleBefore: "Intake that captures the matter.",
     titleAccent: "Without pretending to be counsel.",
     sampleCall: {
-      title: "Sample call · Generic demo clip",
+      title: "Sample call",
       body: "Hear how AptaCall runs calm legal intake, captures conflict-check details, and books consultations without giving legal advice.",
       lines: [
         { at: "0:04", speaker: "AI", text: "Riverside Law Group, intake desk. How can I help you today?" },

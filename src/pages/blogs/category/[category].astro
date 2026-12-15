@@ -1,0 +1,26 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import BlogIndexView from "@/components/resources/BlogIndexView.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { blogCategories } from "@/data/blogs";
+
+export function getStaticPaths() {
+  return blogCategories.map((cat) => ({
+    params: { category: cat.slug },
+    props: { category: cat },
+  }));
+}
+
+const { category } = Astro.props;
+---
+
+<Layout title={category.pageTitle} description={category.metaDescription} intro={false}>
+  <Nav current={category.slug} />
+  <main class="relative">
+    <BlogIndexView activeCategory={category} />
+  </main>
+  <SiteFooter market="us-ca" />
+  <ChatLauncher />
+</Layout>

@@ -1,0 +1,100 @@
+---
+/**
+ * Signature #eef5ff + #dde9fb showcase stage (inspired by Features TrainSection)
+ * for illustrative workflow stories and case-study quotes across inner pages.
+ */
+import { Image } from "astro:assets";
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  label: string;
+  quote: string;
+  eyebrow?: string;
+  badge?: string;
+  tags?: string[];
+  flip?: boolean;
+  aspectClass?: string;
+  imgClass?: string;
+  class?: string;
+}
+
+const {
+  image,
+  alt,
+  label,
+  quote,
+  eyebrow = "Live workflow example",
+  badge,
+  tags = [],
+  flip = false,
+  aspectClass = "aspect-[16/10]",
+  imgClass = "object-center",
+  class: className = "",
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    "reveal grid items-center gap-5 rounded-[28px] bg-[#eef5ff] p-3.5 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.1)] tablet:p-6 md:grid-cols-[0.88fr_1.12fr] lg:gap-8",
+    className,
+  ]}
+>
+  <!-- Recessed #dde9fb visual well with crisp window bar -->
+  <div
+    class:list={[
+      "overflow-hidden rounded-[22px] bg-[#dde9fb] p-3 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.08)] tablet:p-3.5",
+      flip && "md:order-2",
+    ]}
+  >
+    <div class="overflow-hidden rounded-[16px] border border-line bg-white shadow-[0_8px_24px_-12px_rgba(10,37,64,0.18)]">
+      <div class="flex h-7 items-center justify-between border-b border-line bg-[#f7f9fb] px-3">
+        <span class="flex gap-1.5" aria-hidden="true">
+          <span class="size-2 rounded-full bg-[#d5dbe3]"></span>
+          <span class="size-2 rounded-full bg-[#d5dbe3]"></span>
+          <span class="size-2 rounded-full bg-[#d5dbe3]"></span>
+        </span>
+        <span class="font-mono text-[10.5px] font-medium text-muted">{label}</span>
+      </div>
+      <div class:list={["relative overflow-hidden", aspectClass]}>
+        <Image
+          src={image}
+          alt={alt}
+          widths={[520, 900]}
+          sizes="(min-width: 1024px) 420px, 95vw"
+          class:list={["size-full object-cover", imgClass]}
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial quote + verified outcome tags -->
+  <div class:list={["px-1.5 py-1 sm:px-3", flip && "md:order-1"]}>
+    <span class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em] text-brand shadow-[0_1px_2px_rgba(10,37,64,0.06)] sm:text-[11px]">
+      <span class="size-1.5 rounded-full bg-brand" aria-hidden="true"></span>
+      {eyebrow}
+    </span>
+
+    <blockquote class="mt-3.5 font-display text-[17px] leading-[1.48] font-medium tracking-[-0.015em] text-ink sm:mt-4 sm:text-[22px] sm:leading-[1.42]">
+      “{quote.replace(/^["“]|["”]$/g, "")}”
+    </blockquote>
+
+    {
+      (badge || tags.length > 0) && (
+        <div class="mt-5 flex flex-wrap items-center gap-2">
+          {badge && (
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[12px] font-semibold text-emerald-800 shadow-[inset_0_0_0_1px_rgba(16,185,129,0.2)]">
+              <span class="size-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
+              {badge}
+            </span>
+          )}
+          {tags.map((t) => (
+            <span class="rounded-full bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate shadow-[inset_0_0_0_1px_var(--color-line)]">
+              {t}
+            </span>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</div>
