@@ -10,9 +10,11 @@ import { Image } from "astro:assets";
 import PageSection from "@/components/page/PageSection.astro";
 import SectionHead from "@/components/ui/SectionHead.astro";
 import FeatureCard from "@/components/page/FeatureCard.astro";
+import ProductScreenShowcase from "@/components/page/ProductScreenShowcase.astro";
 import RelatedStrip from "@/components/page/RelatedStrip.astro";
 import ownerPhoto from "@/assets/photos/work/owner-laptop.jpg";
 import {
+  dispatchHero as dh,
   dispatchTriage as tr,
   dispatchCapabilities as cap,
   dispatchWorkflow as wf,
@@ -138,6 +140,17 @@ import {
     </div>
   </div>
 </PageSection>
+
+<!-- 2b. Full-width Appointments & Job Dispatch Product Screen -->
+<ProductScreenShowcase
+  id="dispatch-screen"
+  variant="appointments-dispatch"
+  tone="white"
+  eyebrow="Provider schedule"
+  titleBefore="What your office sees"
+  titleAccent="after the call."
+  caption={dh.caption}
+/>
 
 <!-- 3. Scope & Clear Limits (Night Band) -->
 <div class="mx-2 overflow-clip rounded-[32px] bg-night tablet:mx-4 tablet:rounded-[48px]">

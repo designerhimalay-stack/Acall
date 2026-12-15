@@ -10,9 +10,11 @@ import { Image } from "astro:assets";
 import PageSection from "@/components/page/PageSection.astro";
 import SectionHead from "@/components/ui/SectionHead.astro";
 import FeatureCard from "@/components/page/FeatureCard.astro";
+import ProductScreenShowcase from "@/components/page/ProductScreenShowcase.astro";
 import RelatedStrip from "@/components/page/RelatedStrip.astro";
 import lawPhoto from "@/assets/photos/work/caller-suit.jpg";
 import {
+  answeringHero as ah,
   morningDigest as md,
   answeringCapabilities as cap,
   answeringWorkflow as wf,
@@ -107,8 +109,8 @@ import {
     lead={cap.lead}
   />
 
-  <div data-asm-group class="mt-14 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
-    {cap.items.map((it) => <FeatureCard icon={it.key} title={it.title} body={it.body} />)}
+  <div data-asm-group class="mt-14 grid gap-4 rounded-[28px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_var(--color-line)] md:grid-cols-2 tablet:p-8">
+    {cap.items.map((it) => <FeatureCard icon={it.key} title={it.title} body={it.body} layout="row" tone="mist" />)}
   </div>
 
   <div class="mt-20">
@@ -139,6 +141,17 @@ import {
     </div>
   </div>
 </PageSection>
+
+<!-- 2b. Full-width Morning Overview Product Screen -->
+<ProductScreenShowcase
+  id="answering-screen"
+  variant="overview-morning"
+  tone="white"
+  eyebrow="Morning overview"
+  titleBefore="What your team sees"
+  titleAccent="each morning."
+  caption={ah.caption}
+/>
 
 <!-- 3. Related Paths (Night Band) -->
 <div class="mx-2 overflow-clip rounded-[32px] bg-night tablet:mx-4 tablet:rounded-[48px]">

@@ -13,12 +13,14 @@ import PageSection from "@/components/page/PageSection.astro";
 import SectionHead from "@/components/ui/SectionHead.astro";
 import CallMeWidget from "@/components/page/CallMeWidget.astro";
 import FeatureCard from "@/components/page/FeatureCard.astro";
+import SampleCallCard from "@/components/page/SampleCallCard.astro";
 import CheckList from "@/components/page/CheckList.astro";
 import IntegrationsBand from "@/components/page/IntegrationsBand.astro";
 import RelatedStrip from "@/components/page/RelatedStrip.astro";
 import Button from "@/components/shared/Button.astro";
 import WaveGlyph from "@/components/shared/WaveGlyph.astro";
 import heroPhoto from "@/assets/photos/work/caller-home-office.jpg";
+import deskPhoto from "@/assets/photos/work/texting-cafe.jpg";
 import {
   vetHero as h,
   vetProblem as prob,
@@ -26,6 +28,7 @@ import {
   vetPractices as pr,
   vetWorkflow as wf,
   vetIntegrations as integ,
+  vetSampleCall,
   vetGuides,
   vetLinks as links,
 } from "@/data/for-veterinary";
@@ -181,6 +184,30 @@ import {
       <span class="font-mono text-[11px] font-medium text-brand uppercase">{rt.illustrativeExample.label}</span>
       <p class="mt-1.5 text-[16px] leading-[25px] font-medium text-ink">“{rt.illustrativeExample.body}”</p>
     </div>
+
+    <!-- Sample Call + Veterinary Front Desk Card (matching reference "What it does" media) -->
+    <div data-asm-group class="mt-8 grid gap-6 lg:grid-cols-2 lg:items-stretch">
+      <SampleCallCard
+        title={vetSampleCall.title}
+        subtitle="Generic demo clip"
+        body={vetSampleCall.body}
+        transcript={vetSampleCall.lines}
+      />
+
+      <article class="asm relative min-h-[260px] overflow-hidden rounded-[24px] bg-night text-white">
+        <Image
+          src={deskPhoto}
+          alt="Veterinary front desk ready for owner calls and messages"
+          widths={[480, 800]}
+          sizes="(min-width: 1024px) 560px, 95vw"
+          class="absolute inset-0 size-full object-cover object-[50%_22%]"
+        />
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-night/90 via-night/30 to-transparent"></div>
+        <p class="relative flex h-full items-end p-6 text-[17px] leading-[25px] font-medium text-white">
+          {vetSampleCall.outcomeCaption}
+        </p>
+      </article>
+    </div>
   </div>
 </PageSection>
 
@@ -210,6 +237,17 @@ import {
       ))
     }
   </ol>
+
+  <!-- Centered CTAs under How it works (matching reference) -->
+  <div class="reveal mt-8 flex flex-wrap items-center justify-center gap-3">
+    <Button href={links.trial} variant="dark">{h.actions.trial}</Button>
+    <a
+      href={links.features}
+      class="inline-flex h-12 items-center justify-center rounded-full border border-line bg-white px-6 text-[15px] font-medium text-ink transition-colors hover:border-brand-200 hover:bg-surface"
+    >
+      See features
+    </a>
+  </div>
 </PageSection>
 
 <!-- 4. Honest Integrations + Related Guides -->

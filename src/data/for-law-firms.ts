@@ -32,9 +32,9 @@ export const lawHero = {
   actions: { trial: "Start free trial", demo: "Book a demo", tryLive: "Try live AI" },
   callMeTitle: "Hear the intake agent yourself. Enter your number for a live call:",
   visualCard: {
-    banner: "12:30 PM. Calling on his lunch break.",
+    banner: "12:30 PM. Calling on her lunch break.",
     firm: "Incoming call: Riverside Law Group",
-    quote: "David: I was in a car accident last week. I'd like to talk to a lawyer.",
+    quote: "Priya: I was in a car accident last week. I'd like to talk to a lawyer.",
     status: "Matter screened · Consult booked",
   },
 };
@@ -114,6 +114,16 @@ export const lawWorkflow = {
     eyebrow: "See it in action",
     titleBefore: "Intake that captures the matter.",
     titleAccent: "Without pretending to be counsel.",
+    sampleCall: {
+      title: "Sample call · Generic demo clip",
+      body: "Hear how AptaCall runs calm legal intake, captures conflict-check details, and books consultations without giving legal advice.",
+      lines: [
+        { at: "0:04", speaker: "AI", text: "Riverside Law Group, intake desk. How can I help you today?" },
+        { at: "0:12", speaker: "Caller", text: "I was in a car accident last week and would like to speak with an attorney." },
+        { at: "0:20", speaker: "AI", text: "I can collect your incident date and conflict-check details and book a consult for tomorrow." },
+      ],
+    },
+    outcomeCaption: "Consultation booked directly on your attorney calendar with intake notes attached.",
     chatQuote: "Hi, how does filing for custody work in Texas and when can I speak with an attorney?",
     chatReply: "I can share our firm's published overview and collect a few conflict-check details so an attorney can advise you. Would tomorrow at 10:00 AM work?",
   },
@@ -137,11 +147,12 @@ export const lawIntegrations = {
 };
 
 export const lawGuides = [
-  { label: "AI Receptionist", href: `${base}/ai-receptionist` },
-  { label: "Lead Qualification", href: `${base}/ai-lead-qualification` },
-  { label: "AI Answering Service", href: `${base}/ai-answering-service` },
-  { label: "Clinics & Medical Practices", href: `${base}/for/clinics` },
-  { label: "Pricing", href: `${base}/pricing` },
+  { label: "AI Receptionist for Law Firms", href: `${base}/ai-receptionist` },
+  { label: "Legal Answering Service vs Virtual Receptionist", href: `${base}/blogs/category/industry` },
+  { label: "AI Receptionist vs Answering Service vs IVR", href: `${base}/ai-answering-service` },
+  { label: "Financial Advisors", href: `${base}/for/financial-advisors` },
+  { label: "Insurance Agents", href: `${base}/for/insurance-agents` },
+  { label: "See plans and pricing", href: `${base}/pricing` },
 ];
 
 export const lawFaq = {

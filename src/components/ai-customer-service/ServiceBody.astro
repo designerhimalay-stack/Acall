@@ -10,10 +10,12 @@ import { Image } from "astro:assets";
 import PageSection from "@/components/page/PageSection.astro";
 import SectionHead from "@/components/ui/SectionHead.astro";
 import FeatureCard from "@/components/page/FeatureCard.astro";
+import ProductScreenShowcase from "@/components/page/ProductScreenShowcase.astro";
 import RelatedStrip from "@/components/page/RelatedStrip.astro";
 import WaveGlyph from "@/components/shared/WaveGlyph.astro";
 import gymPhoto from "@/assets/photos/industry/fitness.jpg";
 import {
+  serviceHero as sh,
   resolutionConsole as rc,
   serviceCapabilities as cap,
   serviceWorkflow as wf,
@@ -123,6 +125,17 @@ import {
     </div>
   </div>
 </PageSection>
+
+<!-- 2b. Full-width Rescheduled Calendar Product Screen -->
+<ProductScreenShowcase
+  id="reschedule-screen"
+  variant="appointments-reschedule"
+  tone="white"
+  eyebrow="Live reschedule log"
+  titleBefore="What your front desk sees"
+  titleAccent="after a reschedule."
+  caption={sh.caption}
+/>
 
 <!-- 3. Human Handoff (Night Band) -->
 <div class="mx-2 overflow-clip rounded-[32px] bg-night tablet:mx-4 tablet:rounded-[48px]">

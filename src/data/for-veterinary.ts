@@ -174,12 +174,25 @@ export const vetIntegrations = {
 };
 
 export const vetGuides = [
+  { label: "Veterinary Answering Service Guide", href: `${base}/blogs/category/industry` },
+  { label: "AI Receptionist vs Answering Service vs IVR", href: `${base}/ai-receptionist` },
+  { label: "After-Hours Answering", href: `${base}/after-hours-answering-service` },
+  { label: "Inbound Call Handling", href: `${base}/inbound-call-handling` },
   { label: "Clinics & Medical Practices", href: `${base}/for/clinics` },
   { label: "Dentists", href: `${base}/for/dentists` },
-  { label: "AI Dispatch", href: `${base}/ai-dispatch` },
-  { label: "AI Answering Service", href: `${base}/ai-answering-service` },
-  { label: "Pricing", href: `${base}/pricing` },
+  { label: "Home Services", href: `${base}/for/home-services` },
 ];
+
+export const vetSampleCall = {
+  title: "Sample call · Generic demo clip",
+  body: "Hear how AptaCall handles a worried pet owner after hours, collects urgent symptoms, and transfers to your on-call vet without giving medical advice.",
+  lines: [
+    { at: "0:04", speaker: "AI", text: "Oakridge Veterinary Clinic, after-hours desk. Is this an urgent pet issue?" },
+    { at: "0:12", speaker: "Owner", text: "Yes, my dog has been vomiting tonight and looks lethargic." },
+    { at: "0:20", speaker: "AI", text: "I'm transferring you to our on-call vet right now and sharing your dog's details." },
+  ],
+  outcomeCaption: "Urgent cases reach your on-call vet immediately; routine refills and boarding wait cleanly for morning.",
+};
 
 export const vetFaq = {
   eyebrow: "FAQs",

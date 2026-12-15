@@ -15,6 +15,7 @@ export const clinicsLinks = {
   demo: nav.demo.href,
   features: `${base}/features`,
   integrations: `${base}/#integrations`,
+  pricing: `${base}/pricing`,
 };
 
 export const clinicsHero = {
@@ -122,11 +123,12 @@ export const clinicsWorkflow = {
       title: "Sample call · Generic demo clip",
       body: "Hear how AptaCall greets patients calmly, stays strictly inside your approved knowledge base, and books open visits.",
       lines: [
-        "AI: Maple Street Family Clinic, how can I help today?",
-        "Parent: My son has an earache—can he be seen this afternoon?",
-        "AI: We have a 2:30 PM sick visit with Dr. Chen. Let's get your contact details.",
+        { at: "0:04", speaker: "AI", text: "Maple Street Family Clinic, how can I help today?" },
+        { at: "0:12", speaker: "Parent", text: "My son has an earache—can he be seen this afternoon?" },
+        { at: "0:20", speaker: "AI", text: "We have a 2:30 PM visit with Dr. Chen. Let's confirm your contact details." },
       ],
     },
+    outcomeCaption: "Clinic visits booked directly onto your calendar while staff stay with in-person patients.",
     chatDemo: {
       title: "Clinic website chat",
       body: "A visitor on your services page asks about new-patient visits; chat answers from your content, collects contact details, and books an appointment on the spot.",
@@ -174,10 +176,12 @@ export const clinicsScenarios = {
 };
 
 export const clinicsGuides = [
-  { label: "Dentists", href: `${base}/for/dentists` },
+  { label: "HIPAA Compliant Medical Answering Service (2026)", href: `${base}/blogs/category/industry` },
+  { label: "Medical Answering Service Cost (2026)", href: `${base}/pricing` },
+  { label: "AI Voice Agents for Healthcare Appointment Booking", href: `${base}/ai-appointment-booking` },
   { label: "Veterinary Clinics", href: `${base}/for/veterinary` },
-  { label: "AI Receptionist", href: `${base}/ai-receptionist` },
-  { label: "AI Appointment Booking", href: `${base}/ai-appointment-booking` },
+  { label: "Dentists", href: `${base}/for/dentists` },
+  { label: "Fitness Trainers", href: `${base}/for/fitness-trainers` },
   { label: "See plans and pricing", href: `${base}/pricing` },
 ];
 

@@ -1,21 +1,21 @@
 ---
 /**
  * /for/law-firms sections:
- * - Night Hero: caller-suit.jpg + "12:30 PM. Calling on her lunch break." Riverside Law Group card
- * - Interactive Practice-Area Intake & Non-Advice Guardrail Inspector (white band)
- * - 3-Step < 10 min Setup + 8 PM Accident Call + Custody Chat Action Dual Card (page band)
- * - IntegrationsBand (with Zapier) + Related Guides
+ * - Night Hero: looping law-firms-1280.mp4/.webm story video ("12:30 PM. Calling on her lunch break.")
+ * - Interactive 6-Area Law Intake & Conflict-Check Matrix (white band)
+ * - 3-Step < 10 min Setup + 8 PM Accident Spotlight + SampleCallCard & Custody Chat Action Dual (page band)
+ * - IntegrationsBand (8 tools incl. Zapier & HubSpot/Zoho note) + 6 Related Guides
  */
 import { Image } from "astro:assets";
 import PageHero from "@/components/page/PageHero.astro";
 import PageSection from "@/components/page/PageSection.astro";
 import SectionHead from "@/components/ui/SectionHead.astro";
 import CallMeWidget from "@/components/page/CallMeWidget.astro";
+import SampleCallCard from "@/components/page/SampleCallCard.astro";
 import IntegrationsBand from "@/components/page/IntegrationsBand.astro";
 import RelatedStrip from "@/components/page/RelatedStrip.astro";
 import Button from "@/components/shared/Button.astro";
-import WaveGlyph from "@/components/shared/WaveGlyph.astro";
-import heroPhoto from "@/assets/photos/work/caller-suit.jpg";
+import consultPhoto from "@/assets/photos/work/caller-suit.jpg";
 import {
   lawHero as h,
   lawIntake as intake,
@@ -24,6 +24,8 @@ import {
   lawGuides,
   lawLinks as links,
 } from "@/data/for-law-firms";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <PageHero eyebrow={h.eyebrow} titleBefore={h.titleBefore} titleAccent={h.titleAccent} lead={h.lead} id="law-title">
@@ -43,37 +45,29 @@ import {
   <CallMeWidget title={h.callMeTitle} />
   <p class="mt-4 max-w-[500px] text-[13.5px] leading-[21px] text-brand-100/70">{h.marketLine}</p>
 
-  <div slot="visual" class="mx-auto w-full max-w-[490px]">
-    <div class="relative aspect-[3/4.35] overflow-hidden rounded-[28px] shadow-[0_50px_100px_-40px_rgba(3,10,31,0.85),0_0_0_1px_rgba(255,255,255,0.12)] tablet:aspect-[4/4.9] tablet:rounded-[32px]">
-      <Image
-        src={heroPhoto}
-        alt="Attorney on a client intake phone call"
-        widths={[720, 1080, 1600]}
-        sizes="(min-width: 1200px) 860px, 140vw"
-        class="absolute inset-0 size-full object-cover object-[42%_18%]"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-night/90 via-night/20 to-night/30"></div>
-
-      <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 rounded-[16px] bg-night/85 px-3.5 py-2.5 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)] backdrop-blur-md">
-        <span class="text-[12.5px] font-medium">{h.visualCard.banner}</span>
-        <span class="rounded-full bg-[#0a1f4d] px-2.5 py-0.5 font-mono text-[11px] font-medium text-cyan shadow-[inset_0_0_0_1px_rgba(90,209,255,0.35)]">20+ languages</span>
+  <!-- Real looping story video from public/video/law-firms-1280.* -->
+  <div slot="visual" class="mx-auto w-full max-w-[540px]">
+    <div class="overflow-hidden rounded-[28px] border border-white/15 bg-night shadow-[0_50px_100px_-40px_rgba(3,10,31,0.85)]">
+      <div class="relative aspect-video overflow-hidden">
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster={`${base}/video/law-firms-poster.jpg`}
+          aria-label="Illustrative story: an attorney at her desk taking a client call"
+          class="size-full object-cover"
+        >
+          <source src={`${base}/video/law-firms-1280.webm`} type="video/webm" />
+          <source src={`${base}/video/law-firms-1280.mp4`} type="video/mp4" />
+        </video>
       </div>
-
-      <div class="absolute inset-x-3 bottom-3 rounded-[24px] bg-white/95 p-4 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl tablet:inset-x-4 tablet:bottom-4">
-        <div class="flex items-center justify-between gap-2 border-b border-line pb-2.5">
-          <div class="flex items-center gap-2.5">
-            <span class="grid size-7 place-items-center rounded-full bg-brand text-white"><WaveGlyph /></span>
-            <p class="text-[12.5px] font-medium text-ink">{h.visualCard.firm}</p>
-          </div>
-          <span class="rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-medium text-positive">Intake Live</span>
-        </div>
-        <p class="mt-3 rounded-[12px] bg-surface px-3 py-2 text-[13px] text-ink">“{h.visualCard.quote}”</p>
-        <p class="mt-2.5 flex items-center justify-between text-[12px] font-medium text-positive">
-          <span>{h.visualCard.status}</span>
-          <span class="font-mono text-[11px] text-muted">No legal advice</span>
-        </p>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#07163f] px-4 py-3 text-[12.5px]">
+        <span class="font-medium text-white">{h.visualCard.status}</span>
+        <span class="rounded-full bg-[#0a1f4d] px-2.5 py-0.5 font-mono text-[11px] text-cyan shadow-[inset_0_0_0_1px_rgba(90,209,255,0.35)]">
+          20+ languages · No legal advice
+        </span>
       </div>
     </div>
   </div>
@@ -165,7 +159,7 @@ import {
     <p class="mt-3 text-[17px] leading-[27px] font-medium text-ink">“{wf.illustrativeExample.body}”</p>
   </div>
 
-  <!-- Action preview -->
+  <!-- See it in action: Interactive SampleCallCard + Consultation Photo + Family Law Chat -->
   <div class="mt-20">
     <SectionHead
       id="lw-act-title"
@@ -174,16 +168,52 @@ import {
       accent={wf.actionSection.titleAccent}
       size="md"
     />
-    <div class="reveal mt-10 rounded-[26px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_var(--color-line)]">
-      <p class="font-mono text-[11px] font-medium text-brand uppercase">Firm website · Family law chat</p>
-      <div class="mt-4 flex flex-col gap-2.5 text-[14.5px]">
-        <p class="max-w-[80%] self-end rounded-[16px] rounded-br-[4px] bg-brand px-4 py-2.5 text-white">
-          {wf.actionSection.chatQuote}
-        </p>
-        <p class="max-w-[85%] self-start rounded-[16px] rounded-bl-[4px] bg-surface px-4 py-2.5 text-ink">
-          {wf.actionSection.chatReply}
-        </p>
+
+    <div data-asm-group class="mt-12 grid gap-6 lg:grid-cols-2 lg:items-stretch">
+      <div class="flex flex-col gap-6">
+        <SampleCallCard
+          title={wf.actionSection.sampleCall.title}
+          subtitle="Generic demo clip"
+          body={wf.actionSection.sampleCall.body}
+          transcript={wf.actionSection.sampleCall.lines}
+        />
+
+        <article class="asm relative min-h-[220px] flex-1 overflow-hidden rounded-[24px] bg-night text-white">
+          <Image
+            src={consultPhoto}
+            alt="Attorney taking a booked client consultation call"
+            widths={[480, 800]}
+            sizes="(min-width: 1024px) 560px, 95vw"
+            class="absolute inset-0 size-full object-cover object-[42%_20%]"
+          />
+          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-night/90 via-night/30 to-transparent"></div>
+          <p class="relative flex h-full items-end p-6 text-[17px] leading-[25px] font-medium text-white">
+            {wf.actionSection.outcomeCaption}
+          </p>
+        </article>
       </div>
+
+      <article class="asm flex flex-col justify-between rounded-[28px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_var(--color-line)] tablet:p-7">
+        <div>
+          <span class="font-mono text-[11px] font-medium text-brand uppercase">Firm website · Family law</span>
+          <h3 class="mt-1 text-[20px] font-medium text-ink">Chat Agent</h3>
+          <p class="mt-2 text-[15px] leading-[23px] text-slate">
+            A Sunday visitor on your family-law page asks about custody filing; chat shares general overview info from your site, runs intake, and books the consultation.
+          </p>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-3 rounded-[20px] bg-[#f8fafc] p-5 shadow-[inset_0_0_0_1px_var(--color-line)] text-[14px]">
+          <p class="max-w-[85%] self-end rounded-[16px] rounded-br-[4px] bg-brand px-4 py-2.5 text-white">
+            {wf.actionSection.chatQuote}
+          </p>
+          <p class="max-w-[88%] self-start rounded-[16px] rounded-bl-[4px] bg-white px-4 py-2.5 text-ink shadow-[inset_0_0_0_1px_var(--color-line)]">
+            {wf.actionSection.chatReply}
+          </p>
+          <span class="mt-1 inline-flex w-fit rounded-full bg-positive-soft px-3 py-1 text-[12px] font-medium text-positive">
+            ✓ Consult booked · Zero legal advice
+          </span>
+        </div>
+      </article>
     </div>
   </div>
 </PageSection>
@@ -195,6 +225,7 @@ import {
   titleBefore={integ.titleBefore}
   titleAccent={integ.titleAccent}
   lead={integ.lead}
+  note="One-way sync into HubSpot or Zoho on supported plans, plus Zapier, webhooks, and HTTP tools."
   moreLabel="See all integrations"
   moreHref={links.integrations}
   items={integ.items}
@@ -211,9 +242,7 @@ import {
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         const idx = tab.dataset.lwTab;
-        tabs.forEach((t) => {
-          t.setAttribute("aria-selected", String(t.dataset.lwTab === idx));
-        });
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.lwTab === idx)));
         panels.forEach((p) => p.classList.toggle("hidden", p.dataset.lwPanel !== idx));
       });
     });

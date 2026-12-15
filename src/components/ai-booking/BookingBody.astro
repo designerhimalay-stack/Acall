@@ -10,10 +10,12 @@ import { Image } from "astro:assets";
 import PageSection from "@/components/page/PageSection.astro";
 import SectionHead from "@/components/ui/SectionHead.astro";
 import FeatureCard from "@/components/page/FeatureCard.astro";
+import ProductScreenShowcase from "@/components/page/ProductScreenShowcase.astro";
 import IntegrationsBand from "@/components/page/IntegrationsBand.astro";
 import RelatedStrip from "@/components/page/RelatedStrip.astro";
 import salonPhoto from "@/assets/photos/work/industry-beauty.jpg";
 import {
+  bookingHero as bh,
   slotMatcher as sm,
   bookingCapabilities as cap,
   bookingWorkflow as wf,
@@ -130,8 +132,8 @@ import {
     lead={cap.lead}
   />
 
-  <div data-asm-group class="mt-14 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
-    {cap.items.map((it) => <FeatureCard icon={it.key} title={it.title} body={it.body} />)}
+  <div data-asm-group class="mt-14 grid gap-x-8 gap-y-6 rounded-[28px] bg-white p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04),inset_0_0_0_1px_var(--color-line)] md:grid-cols-2 tablet:p-9">
+    {cap.items.map((it) => <FeatureCard icon={it.key} title={it.title} body={it.body} layout="row" tone="mist" />)}
   </div>
 
   <div class="mt-20">
@@ -175,6 +177,17 @@ import {
     </div>
   </div>
 </PageSection>
+
+<!-- 2b. Full-width Health Care Clinic Calendar Week View (matches reference hero-features.png) -->
+<ProductScreenShowcase
+  id="calendar-week-screen"
+  variant="calendar-week"
+  tone="white"
+  eyebrow="Week calendar view"
+  titleBefore="What your front desk sees"
+  titleAccent="the next morning."
+  caption={bh.caption}
+/>
 
 <!-- 3. Destinations Night Pillars + Integrations -->
 <div class="mx-2 overflow-clip rounded-[32px] bg-night tablet:mx-4 tablet:rounded-[48px]">

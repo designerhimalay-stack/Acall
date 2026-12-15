@@ -15,6 +15,7 @@ export const dentistsLinks = {
   demo: nav.demo.href,
   features: `${base}/features`,
   integrations: `${base}/#integrations`,
+  answering: `${base}/ai-answering-service`,
 };
 
 export const dentistsHero = {
@@ -82,6 +83,8 @@ export const dentistsCoverage = {
       title: "Emergency Triage",
       body: "Answer after-hours pain calls and book next-available urgent visits per your rules.",
       rule: "Gathers details, shares approved emergency instructions, books urgent slot or escalates.",
+      href: `${base}/ai-answering-service`,
+      linkLabel: "Explore dental answering service",
     },
     {
       key: "clinic",
@@ -129,6 +132,16 @@ export const dentistsWorkflow = {
     label: "Illustrative example · Saturday morning",
     body: `A new patient calls on Saturday morning; ${name} books a cleaning and exam for Tuesday so the front desk starts the week with a fuller schedule.`,
   },
+  sampleCall: {
+    title: "Sample call · Generic demo clip",
+    body: "Hear how AptaCall answers new patient calls, checks hygienist availability, and confirms cleanings without inventing clinical advice.",
+    lines: [
+      { at: "0:04", speaker: "AI", text: "BrightSmile Dental, how can I help you today?" },
+      { at: "0:12", speaker: "Patient", text: "Hi, I'm new to the area and looking to book a cleaning and exam." },
+      { at: "0:20", speaker: "AI", text: "We have Tuesday at 9:30 AM open with our hygienist. Shall I lock that in?" },
+    ],
+  },
+  outcomeCaption: "Cleanings, consults, and urgent slots land straight on your office calendar.",
   chatHighlight: {
     visitor: "Hi, I'm a new patient—do you take Delta Dental and have any morning cleanings?",
     agent: "We share accepted insurance notes from our website and have Tuesday at 9:30 AM open for a new-patient cleaning & exam. Shall I book that for you?",
@@ -172,10 +185,11 @@ export const dentistsScenarios = {
 };
 
 export const dentistsGuides = [
+  { label: "AI Voice Agents for Healthcare Booking", href: `${base}/ai-appointment-booking` },
+  { label: "Appointment Reminders Cut No-Shows", href: `${base}/ai-receptionist` },
+  { label: "HIPAA Compliant Medical Answering Service", href: `${base}/for/clinics` },
   { label: "Clinics & Medical Practices", href: `${base}/for/clinics` },
-  { label: "Veterinary Clinics", href: `${base}/for/veterinary` },
-  { label: "AI Appointment Booking", href: `${base}/ai-appointment-booking` },
-  { label: "AI Answering Service", href: `${base}/ai-answering-service` },
+  { label: "Salons & Spas", href: `${base}/for/salons-spas` },
   { label: "See plans and pricing", href: `${base}/pricing` },
 ];
 

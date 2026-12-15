@@ -10,9 +10,11 @@ import { Image } from "astro:assets";
 import PageSection from "@/components/page/PageSection.astro";
 import SectionHead from "@/components/ui/SectionHead.astro";
 import FeatureCard from "@/components/page/FeatureCard.astro";
+import ProductScreenShowcase from "@/components/page/ProductScreenShowcase.astro";
 import RelatedStrip from "@/components/page/RelatedStrip.astro";
 import clinicPhoto from "@/assets/photos/industry/clinic.jpg";
 import {
+  outboundHero as oh,
   sequenceBuilder as sb,
   outboundCapabilities as cap,
   outboundWorkflow as wf,
@@ -189,6 +191,16 @@ const [dncCard, ...restCaps] = cap.items;
     </div>
   </div>
 </PageSection>
+
+<!-- 2b. Full-width Outbound Sequence Product Screen -->
+<ProductScreenShowcase
+  id="outbound-screen"
+  variant="outbound-editor"
+  tone="white"
+  titleBefore="Your three steps on"
+  titleAccent="one screen."
+  caption={oh.caption}
+/>
 
 <!-- 3. Plans & Consent (Night Band) -->
 <div id="plans" class="mx-2 scroll-mt-24 overflow-clip rounded-[32px] bg-night tablet:mx-4 tablet:rounded-[48px]">

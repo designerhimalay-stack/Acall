@@ -10,9 +10,11 @@ import { Image } from "astro:assets";
 import PageSection from "@/components/page/PageSection.astro";
 import SectionHead from "@/components/ui/SectionHead.astro";
 import FeatureCard from "@/components/page/FeatureCard.astro";
+import ProductScreenShowcase from "@/components/page/ProductScreenShowcase.astro";
 import RelatedStrip from "@/components/page/RelatedStrip.astro";
 import agentPhoto from "@/assets/photos/work/caller-bright-office.jpg";
 import {
+  qualifyHero as qh,
   intakePlaybook as ip,
   qualifyCapabilities as cap,
   qualifyWorkflow as wf,
@@ -98,7 +100,15 @@ import {
   />
 
   <div data-asm-group class="mt-14 grid gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
-    {cap.items.map((it) => <FeatureCard icon={it.key} title={it.title} body={it.body} />)}
+    {cap.items.map((it, idx) => (
+      <FeatureCard
+        icon={it.key}
+        title={it.title}
+        body={it.body}
+        tone={idx === 3 ? "dark" : "white"}
+        class={idx === 3 ? "bg-night!" : ""}
+      />
+    ))}
   </div>
 
   <div class="mt-20">
@@ -129,6 +139,17 @@ import {
     </div>
   </div>
 </PageSection>
+
+<!-- 2b. Full-width Contacts & Qualified Leads Product Screen -->
+<ProductScreenShowcase
+  id="leads-screen"
+  variant="patients-leads"
+  tone="white"
+  eyebrow="Contacts & source"
+  titleBefore="What your team sees"
+  titleAccent="after a lead call."
+  caption={qh.caption}
+/>
 
 <!-- 3. Follow up on your own lists (Night Band) -->
 <div class="mx-2 overflow-clip rounded-[32px] bg-night tablet:mx-4 tablet:rounded-[48px]">

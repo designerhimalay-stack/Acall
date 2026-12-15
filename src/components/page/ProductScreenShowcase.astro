@@ -1,0 +1,456 @@
+---
+/**
+ * Full-width interactive AptaCall Product Workspace screen for inner solution pages,
+ * matching the authentic Health Care Clinic dashboard chrome (sidebar, workspace bar,
+ * Switch Role, New Appointment) with 6 view-specific interactive product screens:
+ * - "calendar-week": Week calendar grid (Sun 6 - Sat 12, Dec 6 - 12, 2026)
+ * - "outbound-editor": 3-step Outbound sequence builder + delivery summary
+ * - "appointments-dispatch": Assigned tech/provider schedule + webhook dispatch log
+ * - "patients-leads": Qualified leads & source table with CRM sync tags
+ * - "overview-morning": Morning KPI summary + overnight handled conversations
+ * - "appointments-reschedule": Rescheduled appointment audit view
+ */
+import PageSection from "@/components/page/PageSection.astro";
+import Icon from "@/components/dashboard/Icon.astro";
+import type { IconName } from "@/components/dashboard/icons";
+
+type Variant =
+  | "calendar-week"
+  | "outbound-editor"
+  | "appointments-dispatch"
+  | "patients-leads"
+  | "overview-morning"
+  | "appointments-reschedule";
+
+interface Props {
+  id?: string;
+  variant: Variant;
+  caption: string;
+  eyebrow?: string;
+  titleBefore?: string;
+  titleAccent?: string;
+  tone?: "page" | "white";
+}
+
+const {
+  id = "product-screen",
+  variant,
+  caption,
+  eyebrow = "Inside the workspace",
+  titleBefore,
+  titleAccent,
+  tone = "page",
+} = Astro.props;
+
+const activeByVariant: Record<Variant, string> = {
+  "calendar-week": "Calendar",
+  "outbound-editor": "Outbound",
+  "appointments-dispatch": "Appointments",
+  "patients-leads": "Patients",
+  "overview-morning": "Overview",
+  "appointments-reschedule": "Calendar",
+};
+
+const activeNav = activeByVariant[variant];
+
+const sidebarItems: { label: string; icon: IconName }[] = [
+  { label: "Overview", icon: "grid" },
+  { label: "Conversations", icon: "messages" },
+  { label: "Outbound", icon: "phone-outgoing" },
+  { label: "Calendar", icon: "calendar" },
+  { label: "Appointments", icon: "calendar-check" },
+  { label: "Patients", icon: "users" },
+  { label: "Providers", icon: "user" },
+  { label: "Services", icon: "briefcase" },
+  { label: "Service Categories", icon: "tag" },
+  { label: "Locations", icon: "pin" },
+  { label: "Specialties", icon: "activity" },
+  { label: "Staff", icon: "users" },
+  { label: "AI Agents", icon: "bot" },
+  { label: "Agent Knowledge", icon: "book" },
+];
+
+const weekDays = ["Sun 6", "Mon 7", "Tue 8", "Wed 9", "Thu 10", "Fri 11", "Sat 12"];
+const hours = ["8 AM", "9 AM", "10 AM", "11 AM", "12 PM", "1 PM", "2 PM", "3 PM"];
+---
+
+<PageSection id={id} tone={tone}>
+  {
+    titleBefore && (
+      <div class="reveal mb-10 text-center">
+        <span class="inline-flex h-8 items-center rounded-full bg-brand-50 px-3.5 text-[12.5px] font-medium text-brand">
+          {eyebrow}
+        </span>
+        <h2
+          id={`${id}-title`}
+          class="mt-3 text-[28px] leading-[34px] font-medium tracking-[-0.56px] text-ink tablet:text-[36px] tablet:leading-[42px]"
+        >
+          {titleBefore}{" "}
+          {titleAccent && (
+            <span class="font-serif font-normal tracking-[-0.02em] text-brand italic">{titleAccent}</span>
+          )}
+        </h2>
+      </div>
+    )
+  }
+
+  <figure class="reveal mx-auto max-w-[1160px]" data-pscreen={variant}>
+    <!-- Outer frosted device frame -->
+    <div class="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_1px_2px_rgba(10,37,64,0.04),0_28px_64px_-28px_rgba(10,37,64,0.22)] tablet:rounded-[28px]">
+      <!-- Top workspace bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-[#fafbfe] px-4 py-3 tablet:px-6">
+        <div class="flex items-center gap-3">
+          <span class="grid size-8 place-items-center rounded-full bg-[#0b1430] text-[#7db8ff]">
+            <Icon name="phone-call" size={15} stroke={2} />
+          </span>
+          <span class="text-[14px] font-semibold tracking-[-0.01em] text-ink">Health Care Clinic</span>
+          <span class="hidden rounded-full border border-line bg-white px-2.5 py-1 text-[11.5px] font-medium text-slate sm:inline-flex">
+            Health Care Clinic ▾
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="hidden items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-[12px] font-medium text-ink sm:inline-flex">
+            <Icon name="refresh" size={13} stroke={1.8} />
+            Switch Role
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-[12px] font-medium text-white shadow-brand">
+            <Icon name="plus" size={13} stroke={2} />
+            New Appointment
+          </span>
+        </div>
+      </div>
+
+      <!-- App shell: Sidebar + Main View -->
+      <div class="grid bg-[#f6f8fb] lg:grid-cols-[205px_minmax(0,1fr)]">
+        <!-- Sidebar (desktop) -->
+        <aside aria-hidden="true" class="hidden border-r border-line bg-white px-3 py-4 lg:block">
+          <ul class="space-y-1">
+            {
+              sidebarItems.map((item) => {
+                const on = item.label === activeNav;
+                return (
+                  <li
+                    class:list={[
+                      "flex items-center gap-2.5 rounded-[10px] px-2.5 py-1.5 text-[12.5px]",
+                      on ? "bg-brand-50 font-medium text-brand" : "text-slate",
+                    ]}
+                  >
+                    <Icon name={item.icon} size={14} stroke={1.7} class={on ? "text-brand" : "text-muted"} />
+                    <span class="truncate">{item.label}</span>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </aside>
+
+        <!-- Main Workspace Canvas -->
+        <div class="min-w-0 p-4 tablet:p-6">
+          {/* 1. CALENDAR WEEK VIEW (/ai-appointment-booking) */}
+          {variant === "calendar-week" && (
+            <div data-cal-demo>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <h3 class="text-[20px] font-semibold text-ink">Calendar</h3>
+                  <span class="rounded-full border border-line bg-white px-3 py-1 text-[12px] font-medium text-slate">
+                    &lsaquo;&nbsp;&nbsp;Dec 6 - 12, 2026&nbsp;&nbsp;&rsaquo;
+                  </span>
+                </div>
+                <div role="tablist" aria-label="Calendar view scale" class="inline-flex rounded-full border border-line bg-white p-0.5 text-[12px]">
+                  <button type="button" role="tab" data-cal-view="day" aria-selected="false" class="cursor-pointer rounded-full px-3 py-1 font-medium text-slate aria-[selected=true]:bg-positive-soft aria-[selected=true]:text-positive">
+                    Day
+                  </button>
+                  <button type="button" role="tab" data-cal-view="week" aria-selected="true" class="cursor-pointer rounded-full px-3 py-1 font-medium text-slate aria-[selected=true]:bg-positive-soft aria-[selected=true]:text-positive">
+                    Week
+                  </button>
+                  <button type="button" role="tab" data-cal-view="month" aria-selected="false" class="cursor-pointer rounded-full px-3 py-1 font-medium text-slate aria-[selected=true]:bg-positive-soft aria-[selected=true]:text-positive">
+                    Month
+                  </button>
+                </div>
+              </div>
+
+              <!-- Filter Bar -->
+              <div class="mt-3 flex flex-wrap items-center gap-2 rounded-[14px] border border-line bg-white px-3.5 py-2.5 text-[12px]">
+                <span class="font-medium text-muted">Filter by:</span>
+                <span class="rounded-[8px] border border-line bg-[#fafbfe] px-3 py-1 text-muted">Search patient...</span>
+                <select
+                  aria-label="Filter by provider"
+                  data-cal-provider
+                  class="rounded-[8px] border border-line bg-white px-2.5 py-1 font-medium text-ink focus:outline-none"
+                >
+                  <option value="all">All Providers</option>
+                  <option value="emily" selected>Emily Carter</option>
+                  <option value="michael">Michael Reyes</option>
+                </select>
+                <span class="rounded-[8px] border border-line bg-white px-2.5 py-1 text-ink">All Locations ▾</span>
+              </div>
+
+              <!-- Week Schedule Grid -->
+              <div class="mt-3 overflow-x-auto rounded-[16px] border border-line bg-white">
+                <div class="min-w-[640px]">
+                  <div class="grid grid-cols-[56px_repeat(7,minmax(0,1fr))] border-b border-line bg-[#fafbfe] text-center text-[11.5px] font-semibold text-ink">
+                    <div class="py-2.5"></div>
+                    {weekDays.map((d) => <div class="border-l border-line py-2.5">{d}</div>)}
+                  </div>
+
+                  <div class="relative grid grid-cols-[56px_repeat(7,minmax(0,1fr))]">
+                    {/* Hour labels */}
+                    <div class="divide-y divide-line/70 text-right font-mono text-[10.5px] text-muted">
+                      {hours.map((hr) => <div class="h-10 px-2 pt-1">{hr}</div>)}
+                    </div>
+
+                    {/* 7 day columns */}
+                    {
+                      weekDays.map((_, dIdx) => (
+                        <div class="relative divide-y divide-line/60 border-l border-line">
+                          {hours.map(() => <div class="h-10" />)}
+
+                          {dIdx === 4 && (
+                            <>
+                              <div data-cal-ev="emily" class="absolute inset-x-1 top-[42px] rounded-[7px] border border-[#86efac] bg-[#dcfce7] px-2 py-1 text-[10.5px] font-medium text-[#166534] shadow-xs">
+                                Olivia Bennett
+                              </div>
+                              <div data-cal-ev="michael" class="absolute inset-x-1 top-[118px] rounded-[7px] border border-line bg-[#f1f5f9] px-2 py-1 text-[10.5px] font-medium text-ink shadow-xs">
+                                Daniel Foster
+                              </div>
+                              <div data-cal-ev="emily" class="absolute inset-x-1 top-[202px] rounded-[7px] border border-line bg-[#f1f5f9] px-2 py-1 text-[10.5px] font-medium text-ink shadow-xs">
+                                Priya Nair
+                              </div>
+                            </>
+                          )}
+                          {dIdx === 5 && (
+                            <>
+                              <div data-cal-ev="emily" class="absolute inset-x-1 top-[64px] rounded-[7px] border border-line bg-[#f1f5f9] px-2 py-1 text-[10px] leading-tight text-ink shadow-xs">
+                                <span class="block font-medium">Grace Alvarez</span>
+                                <span class="text-muted">9:30–10:30 AM</span>
+                              </div>
+                              <div data-cal-ev="michael" class="absolute inset-x-1 top-[122px] rounded-[7px] border border-[#86efac] bg-[#dcfce7] px-2 py-1 text-[10.5px] font-medium text-[#166534] shadow-xs">
+                                Ethan Walker
+                              </div>
+                              <div data-cal-ev="emily" class="absolute inset-x-1 top-[212px] rounded-[7px] border border-line bg-[#f1f5f9] px-2 py-1.5 text-[10px] leading-tight text-ink shadow-xs">
+                                <span class="block font-medium">Olivia Bennett</span>
+                                <span class="text-muted">1:30–2:30 PM</span>
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      ))
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 2. OUTBOUND EDITOR (/ai-outbound-calling) */}
+          {variant === "outbound-editor" && (
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-[20px] font-semibold text-ink">Outbound · Annual Recall Sequence</h3>
+                  <p class="text-[12px] text-muted">Consented Excel upload · Mon–Fri · 9:00 AM–6:00 PM EST · DNC active</p>
+                </div>
+                <span class="rounded-full bg-positive-soft px-3 py-1 text-[11.5px] font-medium text-positive">Active Sequence</span>
+              </div>
+
+              <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                <div class="rounded-[14px] border border-line bg-white p-3.5">
+                  <span class="font-mono text-[10.5px] text-brand uppercase">Step 1 · Day 0</span>
+                  <p class="mt-1 text-[14px] font-medium text-ink">Friendly Text Message</p>
+                  <p class="mt-1 text-[12px] text-slate">Sent with booking link & STOP opt-out check.</p>
+                </div>
+                <div class="rounded-[14px] border border-brand-200 bg-brand-50/50 p-3.5">
+                  <span class="font-mono text-[10.5px] text-brand uppercase">Step 2 · Wait 3 Days</span>
+                  <p class="mt-1 text-[14px] font-medium text-ink">AI Follow-up Call</p>
+                  <p class="mt-1 text-[12px] text-slate">Calls unbooked contacts during working window.</p>
+                </div>
+                <div class="rounded-[14px] border border-line bg-white p-3.5">
+                  <span class="font-mono text-[10.5px] text-muted uppercase">Step 3 · Wait 5 Days</span>
+                  <p class="mt-1 text-[14px] font-medium text-ink">Final Check-in</p>
+                  <p class="mt-1 text-[12px] text-slate">Closes loop cleanly or books open slot.</p>
+                </div>
+              </div>
+
+              <div class="mt-3 grid grid-cols-2 gap-2.5 rounded-[14px] border border-line bg-white p-3.5 text-center sm:grid-cols-4">
+                <div><span class="block text-[18px] font-semibold text-ink">142</span><span class="text-[11px] text-muted">Consented contacts</span></div>
+                <div><span class="block text-[18px] font-semibold text-positive">38</span><span class="text-[11px] text-muted">Booked appointments</span></div>
+                <div><span class="block text-[18px] font-semibold text-ink">3</span><span class="text-[11px] text-muted">DNC auto-canceled</span></div>
+                <div><span class="block text-[18px] font-semibold text-brand">$0</span><span class="text-[11px] text-muted">Billed on failed/voicemail</span></div>
+              </div>
+            </div>
+          )}
+
+          {/* 3. APPOINTMENTS DISPATCH (/ai-dispatch) */}
+          {variant === "appointments-dispatch" && (
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-[20px] font-semibold text-ink">Appointments & Job Dispatch</h3>
+                  <p class="text-[12px] text-muted">Provider skill-matched · Webhook delivery + calendar sync</p>
+                </div>
+                <span class="rounded-full bg-brand-50 px-3 py-1 font-mono text-[11px] text-brand">No GPS tracking</span>
+              </div>
+
+              <div class="mt-4 space-y-2.5">
+                {[
+                  { time: "Today · 9:30 AM", job: "Leaking Water Heater · 418 Oak Ridge Dr", tech: "Marcus R.", state: "Booked & Webhook Sent", tone: "bg-positive-soft text-positive" },
+                  { time: "Today · 11:15 AM", job: "HVAC Compressor Inspection · 712 Maple Ln", tech: "Elena T.", state: "Booked & Calendar Synced", tone: "bg-positive-soft text-positive" },
+                  { time: "11:20 PM · Urgent", job: "Burst Kitchen Pipe · 902 Pinecrest Ave", tech: "On-Call Human", state: "Transferred Live", tone: "bg-[#fef2f2] text-[#b42318]" },
+                ].map((row) => (
+                  <div class="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-line bg-white px-4 py-3">
+                    <div>
+                      <span class="font-mono text-[11px] text-brand">{row.time}</span>
+                      <p class="text-[14px] font-medium text-ink">{row.job}</p>
+                      <p class="text-[12px] text-muted">Assigned: {row.tech}</p>
+                    </div>
+                    <span class:list={["rounded-full px-3 py-1 text-[11.5px] font-medium", row.tone]}>{row.state}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 4. PATIENTS / QUALIFIED LEADS (/ai-lead-qualification) */}
+          {variant === "patients-leads" && (
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-[20px] font-semibold text-ink">Contacts & Qualified Leads</h3>
+                  <p class="text-[12px] text-muted">Captured intake answers + source · 1-way push to HubSpot / Zoho CRM</p>
+                </div>
+                <span class="rounded-full bg-brand-50 px-3 py-1 text-[11.5px] font-medium text-brand">1-Way CRM Sync</span>
+              </div>
+
+              <div class="mt-4 overflow-x-auto rounded-[14px] border border-line bg-white">
+                <table class="w-full min-w-[520px] text-left text-[12.5px]">
+                  <thead class="border-b border-line bg-[#fafbfe] text-[11px] font-semibold text-muted uppercase">
+                    <tr>
+                      <th class="px-4 py-2.5">Lead</th>
+                      <th class="px-4 py-2.5">Source</th>
+                      <th class="px-4 py-2.5">Intake Answers</th>
+                      <th class="px-4 py-2.5">Destination</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-line">
+                    <tr>
+                      <td class="px-4 py-3 font-medium text-ink">Maya Lin</td>
+                      <td class="px-4 py-3 text-slate">Website Chat</td>
+                      <td class="px-4 py-3 text-slate">Oakridge 3BR · Ready Sat</td>
+                      <td class="px-4 py-3"><span class="rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-medium text-positive">HubSpot + Booked</span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-medium text-ink">David Park</td>
+                      <td class="px-4 py-3 text-slate">Inbound Call</td>
+                      <td class="px-4 py-3 text-slate">Personal Injury · Conflict Clean</td>
+                      <td class="px-4 py-3"><span class="rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-medium text-positive">Zoho CRM + Consult</span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-medium text-ink">Hannah Brooks</td>
+                      <td class="px-4 py-3 text-slate">WhatsApp</td>
+                      <td class="px-4 py-3 text-slate">HVAC Ductwork · Thu AM</td>
+                      <td class="px-4 py-3"><span class="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-medium text-brand">Jobber + Booked</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {/* 5. OVERVIEW MORNING DIGEST (/ai-answering-service) */}
+          {variant === "overview-morning" && (
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-[20px] font-semibold text-ink">Overview · Morning Summary</h3>
+                  <p class="text-[12px] text-muted">Handled overnight across phone, chat, and WhatsApp</p>
+                </div>
+                <span class="rounded-full bg-positive-soft px-3 py-1 text-[11.5px] font-medium text-positive">0 Voicemails</span>
+              </div>
+
+              <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {[
+                  { label: "Conversations", val: "14" },
+                  { label: "Booked Today", val: "8" },
+                  { label: "Callbacks Set", val: "3" },
+                  { label: "Languages", val: "20+" },
+                ].map((s) => (
+                  <div class="rounded-[14px] border border-line bg-white p-3.5">
+                    <span class="text-[11.5px] text-muted">{s.label}</span>
+                    <span class="mt-1 block text-[22px] font-semibold text-ink">{s.val}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div class="mt-3 space-y-2">
+                <div class="flex items-center justify-between rounded-[12px] border border-line bg-white px-4 py-2.5 text-[13px]">
+                  <span class="font-medium text-ink">7:42 PM · Intake Call Summary & Transcript Ready</span>
+                  <span class="rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-medium text-positive">Booked 9:30 AM</span>
+                </div>
+                <div class="flex items-center justify-between rounded-[12px] border border-line bg-white px-4 py-2.5 text-[13px]">
+                  <span class="font-medium text-ink">9:18 PM · New Patient Cleaning</span>
+                  <span class="rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-medium text-positive">Booked Thu 10:30 AM</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 6. RESCHEDULED CALENDAR (/ai-customer-service) */}
+          {variant === "appointments-reschedule" && (
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-[20px] font-semibold text-ink">Calendar · Updated by AI Customer Service</h3>
+                  <p class="text-[12px] text-muted">Same-conversation reschedules & cancellations synced automatically</p>
+                </div>
+                <span class="rounded-full bg-positive-soft px-3 py-1 text-[11.5px] font-medium text-positive">Live Synced</span>
+              </div>
+
+              <div class="mt-4 grid gap-3 md:grid-cols-2">
+                <div class="rounded-[14px] border border-[#f5d5d5] bg-[#fffafa] p-4">
+                  <span class="font-mono text-[10.5px] text-[#b42318] uppercase">Previous slot · Freed automatically</span>
+                  <p class="mt-1.5 text-[15px] font-medium text-slate line-through">Mon 9:00 AM · Personal Training</p>
+                  <p class="mt-1 text-[12px] text-muted">Slot reopened for other members</p>
+                </div>
+                <div class="rounded-[14px] border border-[#86efac] bg-[#f0fdf4] p-4">
+                  <span class="font-mono text-[10.5px] text-[#15803d] uppercase">New slot · Confirmed Sunday</span>
+                  <p class="mt-1.5 text-[15px] font-medium text-ink">Tue 3:00 PM · Personal Training</p>
+                  <p class="mt-1 text-[12px] text-[#15803d]">Calendar updated + confirmation email sent</p>
+                </div>
+              </div>
+
+              <div class="mt-3 rounded-[12px] border border-line bg-white px-4 py-3 text-[12.5px] text-slate">
+                <strong class="font-medium text-ink">Handoff log:</strong> 1 exception request forwarded to studio manager with full transcript attached.
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <figcaption class="mt-4 text-center text-[14.5px] leading-[22px] text-slate">
+      {caption}
+    </figcaption>
+  </figure>
+</PageSection>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-cal-demo]").forEach((root) => {
+    const select = root.querySelector<HTMLSelectElement>("[data-cal-provider]");
+    const events = Array.from(root.querySelectorAll<HTMLElement>("[data-cal-ev]"));
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-cal-view]"));
+
+    select?.addEventListener("change", () => {
+      const val = select.value;
+      events.forEach((ev) => {
+        const show = val === "all" || ev.dataset.calEv === val;
+        ev.classList.toggle("opacity-25", !show);
+      });
+    });
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+      });
+    });
+  });
+</script>

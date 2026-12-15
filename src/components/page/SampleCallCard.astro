@@ -1,0 +1,193 @@
+---
+/**
+ * Reusable interactive Sample Call card with Play/Pause toggle, animated equalizer bars,
+ * and synchronized transcript highlights—tailored per page/industry.
+ */
+interface TranscriptLine {
+  at: string;
+  speaker: string;
+  text: string;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  body: string;
+  transcript: TranscriptLine[];
+  durationLabel?: string;
+  class?: string;
+}
+
+const {
+  title = "Sample call",
+  subtitle = "Generic demo clip",
+  body,
+  transcript,
+  durationLabel = "3:37",
+  class: className = "",
+} = Astro.props;
+
+const waveHeights = [26, 48, 74, 42, 88, 60, 95, 52, 78, 36, 66, 90, 50, 72, 40, 82, 56, 30, 62, 44];
+---
+
+<article
+  data-sample-call
+  class:list={[
+    "asm spot flex flex-col rounded-[28px] border border-line bg-[#f8fafc] p-6 shadow-[0_1px_2px_rgba(10,37,64,0.04)] tablet:p-7",
+    className,
+  ]}
+>
+  <div class="flex items-start justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <span class="grid size-11 shrink-0 place-items-center rounded-[14px] bg-brand text-white shadow-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path>
+        </svg>
+      </span>
+      <div>
+        <h3 class="text-[19px] leading-[24px] font-medium text-ink">{title}</h3>
+        <p class="text-[13px] text-muted">{subtitle}</p>
+      </div>
+    </div>
+    <span class="rounded-full bg-white px-3 py-1 font-mono text-[11px] font-medium text-brand shadow-[inset_0_0_0_1px_var(--color-line)]">
+      Live transcript
+    </span>
+  </div>
+
+  <p class="mt-4 text-[15px] leading-[23px] text-slate">{body}</p>
+
+  <div class="mt-5 flex items-center gap-4 rounded-[18px] bg-white p-3.5 shadow-[inset_0_0_0_1px_var(--color-line)]">
+    <button
+      type="button"
+      data-sc-toggle
+      aria-label="Play sample call preview"
+      aria-pressed="false"
+      class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-ink text-white transition-colors hover:bg-brand"
+    >
+      <svg data-sc-play width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.5v13l10-6.5z" />
+      </svg>
+      <svg data-sc-pause class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="6" y="5" width="4" height="14" rx="1" />
+        <rect x="14" y="5" width="4" height="14" rx="1" />
+      </svg>
+    </button>
+
+    <div class="flex h-10 flex-1 items-center gap-1" aria-hidden="true">
+      {
+        waveHeights.map((h, i) => (
+          <span
+            data-sc-bar={i}
+            class="sc-bar flex-1 rounded-full bg-brand-200 transition-colors duration-200"
+            style={`height:${h}%;--i:${i}`}
+          />
+        ))
+      }
+    </div>
+
+    <span data-sc-time data-total={durationLabel} class="shrink-0 font-mono text-[12px] text-muted tabular-nums">
+      0:00 / {durationLabel}
+    </span>
+  </div>
+
+  <ol class="mt-4 flex flex-col gap-2">
+    {
+      transcript.map((line, i) => (
+        <li
+          data-sc-line={i}
+          data-at={line.at}
+          class:list={[
+            "flex items-start gap-2.5 rounded-[12px] px-3 py-2 text-[13.5px] leading-[19px] transition-colors",
+            i === 0 ? "bg-white text-ink shadow-[inset_0_0_0_1px_var(--color-brand-100)]" : "text-slate",
+          ]}
+        >
+          <span class="mt-0.5 shrink-0 font-mono text-[11px] font-medium text-brand">{line.at}</span>
+          <span>
+            <strong class="font-medium text-ink">{line.speaker}:</strong> {line.text}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+</article>
+
+<style>
+  [data-sample-call].is-playing .sc-bar {
+    animation: sc-eq 0.9s ease-in-out calc(var(--i, 0) * 0.06s) infinite alternate;
+    background-color: var(--color-brand);
+  }
+  @keyframes sc-eq {
+    from {
+      transform: scaleY(0.45);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-sample-call].is-playing .sc-bar {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-sample-call]").forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>("[data-sc-toggle]");
+    const playIcon = root.querySelector<HTMLElement>("[data-sc-play]");
+    const pauseIcon = root.querySelector<HTMLElement>("[data-sc-pause]");
+    const timeEl = root.querySelector<HTMLElement>("[data-sc-time]");
+    const lines = Array.from(root.querySelectorAll<HTMLElement>("[data-sc-line]"));
+    const bars = Array.from(root.querySelectorAll<HTMLElement>("[data-sc-bar]"));
+    const total = timeEl?.dataset.total ?? "3:37";
+
+    let playing = false;
+    let step = 0;
+    let timer = 0;
+
+    const renderStep = () => {
+      lines.forEach((l, i) => {
+        const active = i === step;
+        l.classList.toggle("bg-white", active);
+        l.classList.toggle("text-ink", active);
+        l.classList.toggle("shadow-[inset_0_0_0_1px_var(--color-brand-100)]", active);
+        l.classList.toggle("text-slate", !active);
+      });
+      const pct = (step + 1) / Math.max(lines.length, 1);
+      const lit = Math.round(pct * bars.length);
+      bars.forEach((b, i) => {
+        b.classList.toggle("bg-brand", i < lit);
+        b.classList.toggle("bg-brand-200", i >= lit);
+      });
+      if (timeEl) timeEl.textContent = `${lines[step]?.dataset.at ?? "0:00"} / ${total}`;
+    };
+
+    const stop = () => {
+      playing = false;
+      clearInterval(timer);
+      root.classList.remove("is-playing");
+      btn?.setAttribute("aria-pressed", "false");
+      btn?.setAttribute("aria-label", "Play sample call preview");
+      playIcon?.classList.remove("hidden");
+      pauseIcon?.classList.add("hidden");
+    };
+
+    btn?.addEventListener("click", () => {
+      if (playing) {
+        stop();
+        return;
+      }
+      playing = true;
+      root.classList.add("is-playing");
+      btn.setAttribute("aria-pressed", "true");
+      btn.setAttribute("aria-label", "Pause sample call preview");
+      playIcon?.classList.add("hidden");
+      pauseIcon?.classList.remove("hidden");
+      renderStep();
+      timer = window.setInterval(() => {
+        step = (step + 1) % Math.max(lines.length, 1);
+        renderStep();
+      }, 2200);
+    });
+  });
+</script>
