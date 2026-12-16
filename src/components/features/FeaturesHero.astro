@@ -17,7 +17,7 @@ import PageHero from "@/components/page/PageHero.astro";
 import FeatureIcon from "@/components/page/FeatureIcon.astro";
 import Button from "@/components/shared/Button.astro";
 import WaveGlyph from "@/components/shared/WaveGlyph.astro";
-import photo from "@/assets/photos/work/caller-glasses.jpg";
+import photo from "@/assets/photos/unique/features-hero.jpg";
 import gcalMark from "@/assets/brands/gcal.svg?raw";
 import { featuresHero as h, featureLinks as links, omni } from "@/data/features";
 import { brand } from "@/data/brand";
@@ -67,9 +67,10 @@ const languages = h.languages.match(/20\+ languages/)?.[0] ?? "";
       <Image
         src={photo}
         alt="A front desk worker smiling on a phone call at her laptop"
-        widths={[480, 720, 900]}
+        widths={[960, 1440, 2000]}
         sizes="(min-width: 1200px) 480px, 90vw"
-        class="fh-photo absolute inset-0 size-full object-cover object-[54%_18%] tablet:object-[54%_30%]"
+        quality={90}
+        class="fh-photo absolute inset-0 size-full object-cover object-[50%_15%]"
         loading="eager"
         fetchpriority="high"
       />
@@ -163,7 +164,7 @@ const languages = h.languages.match(/20\+ languages/)?.[0] ?? "";
   }
   @keyframes fh-zoom {
     from {
-      transform: scale(1.08);
+      transform: scale(1.03);
     }
   }
   @keyframes fh-rise {

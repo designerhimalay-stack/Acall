@@ -64,6 +64,7 @@ Wide square crops (person plus their work) from Pexels photos (Pexels License: f
 | unique/whatsapp-hero.jpg | Swello | 1789724920077-eac097759d54 |
 | unique/compare-hero.jpg | Christina @ wocintechchat.com M | 1573164574001-518958d9baa2 |
 | unique/about-team.jpg | Vitaly Gariev | 1758691737124-05c5bffe46f0 |
+| unique/features-hero.jpg | Joyce Busola | 1615890932417-89da415105d2 |
 
 ## Videos (public/videos/)
 
