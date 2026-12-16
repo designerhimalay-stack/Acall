@@ -62,28 +62,30 @@ const languages = h.languages.match(/20\+ languages/)?.[0] ?? "";
   <!-- Visual -->
   <div slot="visual" class="fh mx-auto w-full max-w-[480px]" data-fh>
     <div
-      class="relative aspect-[3/4.3] overflow-hidden rounded-[28px] tablet:aspect-[4/5] tablet:rounded-[32px] shadow-[0_50px_100px_-40px_rgba(3,10,31,0.85),0_0_0_1px_rgba(255,255,255,0.12)]"
+      class="relative flex flex-col overflow-hidden rounded-[28px] bg-[#0b193c] min-[480px]:block min-[480px]:aspect-[4/5] tablet:rounded-[32px] shadow-[0_50px_100px_-40px_rgba(3,10,31,0.85),0_0_0_1px_rgba(255,255,255,0.12)]"
     >
-      <Image
-        src={photo}
-        alt="A front desk worker smiling on a phone call at her laptop"
-        widths={[960, 1440, 2000]}
-        sizes="(min-width: 1200px) 480px, 90vw"
-        quality={90}
-        class="fh-photo absolute inset-0 size-full object-cover object-[50%_15%]"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-night/75 via-night/10 to-transparent"></div>
+      <div class="relative aspect-[4/4.4] overflow-hidden min-[480px]:static min-[480px]:aspect-auto min-[480px]:size-full">
+        <Image
+          src={photo}
+          alt="A front desk worker smiling on a phone call at her laptop"
+          widths={[960, 1440, 2000]}
+          sizes="(min-width: 1200px) 480px, 90vw"
+          quality={90}
+          class="fh-photo absolute inset-0 size-full object-cover object-[50%_15%]"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-night/75 via-night/10 to-transparent"></div>
 
-      <!-- Languages chip -->
-      <span class="fh-chip absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-night/45 px-3 py-1.5 text-[12.5px] font-medium text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)] backdrop-blur-md">
-        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
-        {languages}
-      </span>
+        <!-- Languages chip -->
+        <span class="fh-chip absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-night/45 px-3 py-1.5 text-[12.5px] font-medium text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)] backdrop-blur-md">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
+          {languages}
+        </span>
+      </div>
 
-      <!-- Docked conversation panel -->
-      <div class="fh-panel absolute inset-x-3 bottom-3 rounded-[24px] bg-white/95 p-3 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.6)] backdrop-blur-xl tablet:inset-x-4 tablet:bottom-4 tablet:p-4">
+      <!-- Docked conversation panel (stacked cleanly below <480px so portrait stays unoccluded) -->
+      <div class="fh-panel relative z-[1] mx-2.5 mt-[-14px] mb-2.5 rounded-[22px] bg-white/95 p-3 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.6)] backdrop-blur-xl min-[480px]:m-0 min-[480px]:mt-0 min-[480px]:mb-0 min-[480px]:absolute min-[480px]:inset-x-3 min-[480px]:bottom-3 min-[480px]:rounded-[24px] tablet:inset-x-4 tablet:bottom-4 tablet:p-4">
         <!-- Channel switch -->
         <div role="list" aria-label="Channels" class="relative grid grid-cols-4 rounded-full bg-surface p-1">
           <span data-fh-pill aria-hidden="true" class="fh-pill absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/4)] rounded-full bg-white shadow-[0_1px_2px_rgba(10,37,64,0.08),0_4px_10px_-4px_rgba(10,37,64,0.2)]"></span>
