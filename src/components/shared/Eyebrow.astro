@@ -28,13 +28,13 @@ const glyphClass = tone === "glass" ? "text-cyan-100" : "";
 
 <div
   class:list={[
-    "inline-flex items-center gap-2 rounded-full py-1.5 pr-3 pl-2.5",
+    "inline-flex max-w-full items-center gap-2 rounded-full py-1.5 pr-3 pl-2.5",
     toneClass,
     className,
   ]}
 >
   <WaveGlyph size="sm" class={glyphClass} />
-  <p class="text-[13px] leading-[18.2px] font-semibold whitespace-pre">
+  <p class="min-w-0 text-[13px] leading-[18.2px] font-semibold whitespace-normal sm:whitespace-pre">
     <slot />
   </p>
 </div>

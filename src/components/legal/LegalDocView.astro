@@ -1,0 +1,144 @@
+---
+import PageHero from "@/components/page/PageHero.astro";
+import PageSection from "@/components/page/PageSection.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import ClosingCta from "@/components/sections/ClosingCta.astro";
+import { brand } from "@/data/brand";
+import type { LegalDocument } from "@/data/company";
+
+interface Props {
+  doc: LegalDocument;
+}
+
+const { doc } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const closingData = {
+  pill: "Enterprise & BAA Ready",
+  title: `Questions about ${brand.name} compliance?`,
+  lead: "Contact support@aptacall.ai for DPA, subprocessor details, or BAA discussions before deploying on regulated channels.",
+  button: "Start free trial",
+  note: {
+    before: "Or browse ",
+    link: "About",
+    after: " and platform security controls.",
+  },
+};
+---
+
+<PageHero
+  eyebrow={doc.eyebrow}
+  titleBefore={doc.titleBefore}
+  titleAccent={doc.titleAccent}
+  lead={doc.introNote}
+  id={`${doc.slug}-title`}
+>
+  <p class="font-mono text-[12.5px] text-cyan">
+    {doc.lastUpdated} · OTS Solutions Inc ·{" "}
+    <a href="mailto:support@aptacall.ai" class="underline underline-offset-4 hover:text-white">support@aptacall.ai</a>
+  </p>
+
+  <div slot="visual" class="mx-auto w-full max-w-[460px] desktop:mx-0">
+    <div class="rounded-[24px] border border-white/14 bg-white/[0.06] p-5 text-white backdrop-blur-xl sm:p-6">
+      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-cyan">Document Summary</p>
+      <p class="mt-2.5 text-[15px] leading-[22px] text-white/90">
+        {doc.crossLink.text}
+      </p>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        <a
+          href={doc.crossLink.href}
+          class="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-[13.5px] font-medium text-ink transition hover:bg-brand-50"
+        >
+          {doc.crossLink.label} →
+        </a>
+        <a
+          href={`${base}/about`}
+          class="inline-flex h-10 items-center rounded-full border border-white/20 px-4 text-[13.5px] font-medium text-white transition hover:bg-white/10"
+        >
+          About {brand.name}
+        </a>
+      </div>
+    </div>
+  </div>
+</PageHero>
+
+<PageSection id={`${doc.slug}-content`} tone="page">
+  <div class="grid items-start gap-8 desktop:grid-cols-[280px_minmax(0,1fr)] desktop:gap-12">
+    <!-- Sticky TOC sidebar (desktop) + horizontal jump strip (mobile) -->
+    <aside class="desktop:sticky desktop:top-[108px]">
+      <div class="rounded-[22px] border border-line bg-white p-5 shadow-xs">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">Contents</p>
+        <nav aria-label="Document sections" class="mt-3 max-h-[60vh] overflow-y-auto pr-1">
+          <ol class="space-y-1.5 text-[13px] leading-[18px]">
+            {
+              doc.sections.map((sec) => (
+                <li>
+                  <a
+                    href={`#${sec.id}`}
+                    class="block rounded-lg px-2.5 py-1.5 text-slate transition hover:bg-[#eef5ff] hover:text-brand"
+                  >
+                    {sec.heading}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Full Legal Prose -->
+    <article class="rounded-[28px] border border-line bg-white p-6 shadow-[0_18px_40px_-28px_rgba(10,37,64,0.12)] sm:p-10">
+      <div class="divide-y divide-line/80">
+        {
+          doc.sections.map((sec, idx) => (
+            <section id={sec.id} class:list={["scroll-mt-28", idx === 0 ? "pb-8" : "py-8", idx === doc.sections.length - 1 && "pb-0"]}>
+              <h2 class="text-[20px] leading-[28px] font-semibold tracking-[-0.01em] text-ink sm:text-[22px]">
+                {sec.heading}
+              </h2>
+
+              {sec.paragraphs?.map((p) => (
+                <p class="mt-3.5 text-[15.5px] leading-[25px] text-slate">{p}</p>
+              ))}
+
+              {sec.bullets && (
+                <ul class="mt-4 space-y-2.5 pl-1">
+                  {sec.bullets.map((b) => (
+                    <li class="flex items-start gap-2.5 text-[15px] leading-[24px] text-ink">
+                      <span class="mt-2 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {sec.subsections?.map((sub) => (
+                <div class="mt-5 rounded-[18px] bg-[#f6f9ff] p-4 sm:p-5">
+                  <h3 class="text-[16px] font-semibold text-ink">{sub.subheading}</h3>
+                  {sub.paragraphs.map((sp) => (
+                    <p class="mt-2 text-[14.5px] leading-[23px] text-slate">{sp}</p>
+                  ))}
+                </div>
+              ))}
+            </section>
+          ))
+        }
+      </div>
+    </article>
+  </div>
+</PageSection>
+
+<RelatedStrip
+  eyebrow="Legal & company"
+  titleBefore="Related"
+  titleAccent="documents"
+  links={[
+    { label: `About ${brand.name}`, href: `${base}/about` },
+    { label: "Privacy Policy", href: `${base}/privacy` },
+    { label: "Terms of Service", href: `${base}/terms` },
+    { label: "Pricing & Plans", href: `${base}/pricing` },
+  ]}
+/>
+
+<div class="mt-4 overflow-clip rounded-t-[32px] bg-night tablet:rounded-t-[48px]">
+  <ClosingCta data={closingData} accent="compliance?" trialHref={`${base}/pricing`} />
+</div>

@@ -1,0 +1,17 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import LegalDocView from "@/components/legal/LegalDocView.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { termsDocument } from "@/data/company";
+---
+
+<Layout title={termsDocument.meta.title} description={termsDocument.meta.description} intro={false}>
+  <Nav current="terms" />
+  <main class="relative">
+    <LegalDocView doc={termsDocument} />
+  </main>
+  <SiteFooter market="us-ca" />
+  <ChatLauncher />
+</Layout>

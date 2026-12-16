@@ -1,0 +1,308 @@
+---
+import { Image } from "astro:assets";
+import PageHero from "@/components/page/PageHero.astro";
+import HeroMediaCard from "@/components/page/HeroMediaCard.astro";
+import CallMeWidget from "@/components/page/CallMeWidget.astro";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import FeatureIcon from "@/components/page/FeatureIcon.astro";
+import SampleCallCard from "@/components/page/SampleCallCard.astro";
+import IntegrationsBand from "@/components/page/IntegrationsBand.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import FaqSplit from "@/components/sections/FaqSplit.astro";
+import ClosingCta from "@/components/sections/ClosingCta.astro";
+import Button from "@/components/shared/Button.astro";
+import heroPhoto from "@/assets/photos/unique/after-hours-hero.jpg";
+import { brand } from "@/data/brand";
+import {
+  afterHoursHero as h,
+  afterHoursLeak,
+  afterHoursSteps,
+  afterHoursCards,
+  afterHoursAction,
+  afterHoursIntegrations,
+  afterHoursScenarios,
+  afterHoursFaq,
+  afterHoursClosing,
+  afterHoursRelated,
+} from "@/data/after-hours";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const iconMap: Record<string, string> = {
+  clock: "hours",
+  calendar: "availability",
+  checklist: "qualify",
+  alert: "urgent",
+  chat: "natural",
+  sparkles: "spark",
+};
+
+const integrationItems = [
+  { key: "google-calendar", title: "Google Calendar" },
+  { key: "outlook", title: "Outlook / Exchange" },
+  { key: "google-meet", title: "Google Meet" },
+  { key: "gmail", title: "Gmail" },
+  { key: "microsoft-teams", title: "Microsoft Teams" },
+  { key: "hubspot", title: "HubSpot" },
+  { key: "zoho-crm", title: "Zoho CRM" },
+];
+
+const sampleTranscript = [
+  { at: "0:02", speaker: `${brand.name} AI`, text: "Thanks for calling after hours—how can I help tonight?" },
+  { at: "0:09", speaker: "Caller", text: "Hi, our clinic intake form wouldn't submit and we need a morning visit tomorrow." },
+  { at: "0:18", speaker: `${brand.name} AI`, text: "I have 9:00 AM and 10:30 AM open tomorrow morning. Which works best for you?" },
+  { at: "0:26", speaker: "Caller", text: "9:00 AM is great." },
+];
+---
+
+<PageHero
+  eyebrow={h.eyebrow}
+  titleBefore={h.titleBefore}
+  titleAccent={h.titleAccent}
+  lead={h.lead}
+  id="after-hours-title"
+>
+  <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
+    <Button href={h.trialHref} variant="white">{h.actions.trial}</Button>
+    <Button href={h.demoHref} variant="glass">{h.actions.demo}</Button>
+  </div>
+
+  <CallMeWidget title={h.callMeTitle} inputId="hero-call-me" />
+  <p class="mt-4 max-w-[500px] text-[13.5px] leading-[21px] text-brand-100/70">{h.marketLine}</p>
+
+  <div slot="visual">
+    <HeroMediaCard
+      aspectClass="aspect-[4/3.6] tablet:aspect-[4/3.5]"
+      maxWidthClass="max-w-[500px]"
+      topBadge="After-hours coverage · 24/7"
+      topIcon="calls"
+      statusBadge="Nights & weekends"
+    >
+      <Image
+        src={heroPhoto}
+        alt={`Business owner capturing evening bookings with ${brand.name}`}
+        widths={[720, 1080, 1600]}
+        sizes="(min-width: 1200px) 860px, 140vw"
+        class="absolute inset-0 size-full object-cover object-center"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div slot="overlay" class="absolute inset-x-3 bottom-3 rounded-[22px] bg-white/95 p-4 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl tablet:inset-x-4 tablet:bottom-4">
+        <div class="flex items-center justify-between border-b border-line pb-2.5">
+          <p class="text-[13px] font-semibold text-ink">Monday 8:00 AM Calendar</p>
+          <span class="rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-medium text-positive">Overnight bookings</span>
+        </div>
+        <ul class="mt-2.5 space-y-1.5 text-[12px]">
+          <li class="flex items-center justify-between rounded-lg bg-surface px-3 py-1.5">
+            <span class="font-medium text-ink">Sat 9:14 PM · Emergency HVAC</span>
+            <span class="font-medium text-positive">Booked Mon 8:30 AM</span>
+          </li>
+          <li class="flex items-center justify-between rounded-lg bg-surface px-3 py-1.5">
+            <span class="font-medium text-ink">Sun 6:42 PM · Dental consult</span>
+            <span class="font-medium text-brand">Booked Mon 10:00 AM</span>
+          </li>
+        </ul>
+        <p class="mt-2 text-[11.5px] leading-[16px] text-muted">{h.caption}</p>
+      </div>
+    </HeroMediaCard>
+  </div>
+
+  <ul slot="below" class="grid grid-cols-1 gap-x-5 gap-y-3.5 border-t border-ink/10 pt-6 sm:grid-cols-2 desktop:grid-cols-4">
+    {
+      h.checks.map((c) => (
+        <li class="flex items-start gap-2 text-[13px] leading-[18px] font-medium text-slate tablet:text-[13.5px]">
+          <svg aria-hidden="true" class="mt-px shrink-0 text-brand" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+          </svg>
+          {c}
+        </li>
+      ))
+    }
+  </ul>
+</PageHero>
+
+<!-- The after-hours leak -->
+<PageSection id="after-hours-leak" tone="page">
+  <SectionHead
+    id="after-hours-leak-title"
+    eyebrow={afterHoursLeak.eyebrow}
+    title={afterHoursLeak.titleBefore}
+    accent={afterHoursLeak.titleAccent}
+    lead={afterHoursLeak.lead}
+  />
+
+  <div class="mt-10 grid gap-6 tablet:grid-cols-2">
+    <div class="rounded-[26px] border border-rose-200/70 bg-white p-6 shadow-xs sm:p-8">
+      <span class="inline-block rounded-full bg-rose-50 px-3 py-1 text-[12px] font-medium text-rose-700">{afterHoursLeak.without.badge}</span>
+      <h3 class="mt-4 text-[20px] font-semibold text-ink">{afterHoursLeak.without.title}</h3>
+      <ul class="mt-4 space-y-3 text-[15px] leading-[22px] text-slate">
+        {
+          afterHoursLeak.without.items.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 font-semibold text-rose-600">✕</span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="rounded-[26px] border border-brand-200/80 bg-[#eef5ff] p-6 shadow-xs sm:p-8">
+      <span class="inline-block rounded-full bg-brand px-3 py-1 text-[12px] font-medium text-white">{afterHoursLeak.withProduct.badge}</span>
+      <h3 class="mt-4 text-[20px] font-semibold text-ink">{afterHoursLeak.withProduct.title}</h3>
+      <ul class="mt-4 space-y-3 text-[15px] leading-[22px] text-ink">
+        {
+          afterHoursLeak.withProduct.items.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 font-semibold text-brand">✓</span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</PageSection>
+
+<!-- How it works -->
+<PageSection id="how-it-works" tone="white">
+  <SectionHead
+    id="how-it-works-title"
+    eyebrow={afterHoursSteps.eyebrow}
+    title={afterHoursSteps.titleBefore}
+    accent={afterHoursSteps.titleAccent}
+    lead={afterHoursSteps.lead}
+  />
+
+  <ol class="mt-10 grid gap-6 desktop:grid-cols-3">
+    {
+      afterHoursSteps.steps.map((s) => (
+        <li class="rounded-[24px] border border-line bg-[#f6f9ff] p-6 sm:p-7">
+          <span class="grid size-9 place-items-center rounded-full bg-brand text-[13px] font-semibold text-white">{s.num}</span>
+          <h3 class="mt-4 text-[19px] font-semibold text-ink">{s.title}</h3>
+          <p class="mt-2 text-[15px] leading-[23px] text-slate">{s.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <a href={afterHoursSteps.ctas.trialHref} class="inline-flex h-11 items-center rounded-full bg-brand px-6 text-[14.5px] font-medium text-white shadow-brand transition hover:bg-brand-400">
+      {afterHoursSteps.ctas.trialLabel}
+    </a>
+    <a href={afterHoursSteps.ctas.featuresHref} class="inline-flex h-11 items-center rounded-full border border-line bg-white px-6 text-[14.5px] font-medium text-ink transition hover:border-brand hover:text-brand">
+      {afterHoursSteps.ctas.featuresLabel}
+    </a>
+  </div>
+</PageSection>
+
+<!-- Built for closed-door demand -->
+<PageSection id="closed-door-demand" tone="page">
+  <SectionHead
+    id="closed-door-demand-title"
+    eyebrow={afterHoursCards.eyebrow}
+    title={afterHoursCards.titleBefore}
+    accent={afterHoursCards.titleAccent}
+    lead={afterHoursCards.lead}
+  />
+
+  <div class="mt-10 grid gap-5 sm:grid-cols-2 desktop:grid-cols-3">
+    {
+      afterHoursCards.items.map((card) => (
+        <article class="reveal rounded-[22px] border border-line bg-white p-6 shadow-xs">
+          <FeatureIcon name={iconMap[card.icon] ?? "spark"} />
+          <h3 class="mt-4 text-[18px] font-semibold text-ink">{card.title}</h3>
+          <p class="mt-2 text-[14.5px] leading-[22px] text-slate">{card.body}</p>
+        </article>
+      ))
+    }
+  </div>
+</PageSection>
+
+<!-- See it in action -->
+<PageSection id="after-hours-action" tone="white">
+  <SectionHead
+    id="after-hours-action-title"
+    eyebrow={afterHoursAction.eyebrow}
+    title={afterHoursAction.titleBefore}
+    accent={afterHoursAction.titleAccent}
+  />
+
+  <div class="mt-10 grid items-stretch gap-6 desktop:grid-cols-2">
+    <div class="flex flex-col justify-between rounded-[26px] bg-[#eef5ff] p-6 sm:p-7">
+      <SampleCallCard
+        title="Sample call"
+        subtitle="Generic demo clip"
+        body={`${afterHoursAction.sampleCall.caption} ${afterHoursAction.sampleCall.outcome}`}
+        transcript={sampleTranscript}
+      />
+    </div>
+
+    <div class="flex flex-col justify-between rounded-[26px] border border-line bg-[#f6f9ff] p-6 sm:p-7">
+      <div>
+        <span class="inline-block rounded-full bg-white px-3 py-1 text-[12px] font-medium text-brand shadow-xs">
+          {afterHoursAction.chatPreview.badge}
+        </span>
+        <h3 class="mt-4 text-[20px] font-semibold text-ink">{afterHoursAction.chatPreview.title}</h3>
+        <p class="mt-2 text-[14.5px] leading-[22px] text-slate">{afterHoursAction.chatPreview.body}</p>
+      </div>
+
+      <div class="mt-6 space-y-2.5 rounded-[20px] bg-white p-4 shadow-xs">
+        {
+          afterHoursAction.chatPreview.messages.map((m) => (
+            <div class:list={["rounded-xl px-3.5 py-2.5 text-[13.5px] leading-[20px]", m.who === "Agent" ? "bg-[#eef5ff] text-ink" : "bg-surface text-slate"]}>
+              <div class="flex items-center justify-between text-[11px] font-medium text-muted">
+                <span>{m.who}</span>
+                <span>{m.time}</span>
+              </div>
+              <p class="mt-1">{m.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</PageSection>
+
+<!-- Integrations band + callout -->
+<IntegrationsBand
+  id="after-hours-integrations"
+  eyebrow={afterHoursIntegrations.eyebrow}
+  titleBefore={afterHoursIntegrations.titleBefore}
+  titleAccent={afterHoursIntegrations.titleAccent}
+  lead={afterHoursIntegrations.lead}
+  note={afterHoursIntegrations.note}
+  moreLabel={afterHoursIntegrations.linkLabel}
+  moreHref={afterHoursIntegrations.linkHref}
+  items={integrationItems}
+  tone="page"
+>
+  <span slot="after" class="hidden" />
+</IntegrationsBand>
+
+<!-- Illustrative night scenarios -->
+<PageSection id="night-scenarios" tone="white">
+  <SectionHead
+    id="night-scenarios-title"
+    eyebrow={afterHoursScenarios.eyebrow}
+    title={afterHoursScenarios.title}
+  />
+
+  <div class="mt-10 grid gap-5 desktop:grid-cols-3">
+    {
+      afterHoursScenarios.items.map((item) => (
+        <blockquote class="flex flex-col justify-between rounded-[24px] border border-line bg-[#f6f9ff] p-6">
+          <p class="text-[16px] leading-[25px] text-ink">“{item.quote}”</p>
+          <footer class="mt-4 border-t border-line/70 pt-3 font-mono text-[12px] text-brand">{item.by}</footer>
+        </blockquote>
+      ))
+    }
+  </div>
+</PageSection>
+
+<RelatedStrip links={afterHoursRelated} />
+
+<div class="mt-4 overflow-clip rounded-t-[32px] bg-night tablet:rounded-t-[48px]">
+  <FaqSplit data={afterHoursFaq} />
+  <ClosingCta data={afterHoursClosing} accent="after closing time." trialHref={`${base}/pricing`} />
+</div>

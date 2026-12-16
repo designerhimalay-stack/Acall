@@ -1,0 +1,301 @@
+---
+import { Image } from "astro:assets";
+import PageHero from "@/components/page/PageHero.astro";
+import HeroMediaCard from "@/components/page/HeroMediaCard.astro";
+import CallMeWidget from "@/components/page/CallMeWidget.astro";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import FeatureIcon from "@/components/page/FeatureIcon.astro";
+import SampleCallCard from "@/components/page/SampleCallCard.astro";
+import IntegrationsBand from "@/components/page/IntegrationsBand.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import FaqSplit from "@/components/sections/FaqSplit.astro";
+import ClosingCta from "@/components/sections/ClosingCta.astro";
+import Button from "@/components/shared/Button.astro";
+import heroPhoto from "@/assets/photos/unique/inbound-call-hero.jpg";
+import { brand } from "@/data/brand";
+import {
+  inboundHero as h,
+  inboundProblem,
+  inboundSteps,
+  inboundCards,
+  inboundAction,
+  inboundIntegrations,
+  inboundScenarios,
+  inboundFaq,
+  inboundClosing,
+  inboundRelated,
+} from "@/data/inbound-call";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const iconMap: Record<string, string> = {
+  bolt: "spark",
+  checklist: "qualify",
+  calendar: "availability",
+  phone: "calls",
+  transcript: "log",
+  route: "routing",
+};
+
+const integrationItems = [
+  { key: "google-calendar", title: "Google Calendar" },
+  { key: "outlook", title: "Outlook / Exchange" },
+  { key: "google-meet", title: "Google Meet" },
+  { key: "gmail", title: "Gmail" },
+  { key: "microsoft-teams", title: "Microsoft Teams" },
+  { key: "hubspot", title: "HubSpot" },
+  { key: "zoho-crm", title: "Zoho CRM" },
+];
+
+const sampleTranscript = [
+  { at: "0:03", speaker: `${brand.name} AI`, text: "Hello, thanks for calling! How can I direct or schedule your request today?" },
+  { at: "0:11", speaker: "Caller", text: "Hi, I clicked your ad about new-patient consultations—when's your next opening?" },
+  { at: "0:19", speaker: `${brand.name} AI`, text: "We have Thursday at 2:15 PM or Friday at 9:30 AM. Which one should I put on the calendar?" },
+  { at: "0:27", speaker: "Caller", text: "Thursday at 2:15 PM works perfectly." },
+];
+---
+
+<PageHero
+  eyebrow={h.eyebrow}
+  titleBefore={h.titleBefore}
+  titleAccent={h.titleAccent}
+  lead={h.lead}
+  id="inbound-call-title"
+>
+  <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
+    <Button href={h.trialHref} variant="white">{h.actions.trial}</Button>
+    <Button href={h.demoHref} variant="glass">{h.actions.demo}</Button>
+  </div>
+
+  <CallMeWidget title={h.callMeTitle} inputId="hero-call-me" />
+  <p class="mt-4 max-w-[500px] text-[13.5px] leading-[21px] text-brand-100/70">{h.marketLine}</p>
+
+  <div slot="visual">
+    <HeroMediaCard
+      aspectClass="aspect-[4/3.6] tablet:aspect-[4/3.5]"
+      maxWidthClass="max-w-[500px]"
+      topBadge="Inbound voice handling"
+      topIcon="calls"
+      statusBadge="0 missed rings"
+    >
+      <Image
+        src={heroPhoto}
+        alt={`Coordinator supported by ${brand.name} AI inbound call handling`}
+        widths={[720, 1080, 1600]}
+        sizes="(min-width: 1200px) 860px, 140vw"
+        class="absolute inset-0 size-full object-cover object-center"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div slot="overlay" class="absolute inset-x-3 bottom-3 rounded-[22px] bg-white/95 p-4 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl tablet:inset-x-4 tablet:bottom-4">
+        <div class="flex items-center justify-between border-b border-line pb-2.5">
+          <p class="text-[13px] font-semibold text-ink">Live Inbound Ring Handling</p>
+          <span class="rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-medium text-positive">Active</span>
+        </div>
+        <ul class="mt-2.5 space-y-1.5 text-[12px]">
+          <li class="flex items-center justify-between rounded-lg bg-surface px-3 py-1.5">
+            <span class="font-medium text-ink">Google Ad call · Qualified</span>
+            <span class="font-medium text-positive">Slot booked</span>
+          </li>
+          <li class="flex items-center justify-between rounded-lg bg-surface px-3 py-1.5">
+            <span class="font-medium text-ink">Lunch overflow · Policy Q</span>
+            <span class="font-medium text-brand">Answered from KB</span>
+          </li>
+        </ul>
+        <p class="mt-2 text-[11.5px] leading-[16px] text-muted">{h.caption}</p>
+      </div>
+    </HeroMediaCard>
+  </div>
+
+  <ul slot="below" class="grid grid-cols-1 gap-x-5 gap-y-3.5 border-t border-ink/10 pt-6 sm:grid-cols-2 desktop:grid-cols-4">
+    {
+      h.checks.map((c) => (
+        <li class="flex items-start gap-2 text-[13px] leading-[18px] font-medium text-slate tablet:text-[13.5px]">
+          <svg aria-hidden="true" class="mt-px shrink-0 text-brand" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+          </svg>
+          {c}
+        </li>
+      ))
+    }
+  </ul>
+</PageHero>
+
+<!-- The inbound problem -->
+<PageSection id="inbound-problem" tone="page">
+  <SectionHead
+    id="inbound-problem-title"
+    eyebrow={inboundProblem.eyebrow}
+    title={inboundProblem.titleBefore}
+    accent={inboundProblem.titleAccent}
+    lead={inboundProblem.lead}
+  />
+
+  <div class="mt-10 grid gap-6 tablet:grid-cols-2">
+    <div class="rounded-[26px] border border-rose-200/70 bg-white p-6 shadow-xs sm:p-8">
+      <span class="inline-block rounded-full bg-rose-50 px-3 py-1 text-[12px] font-medium text-rose-700">{inboundProblem.without.badge}</span>
+      <h3 class="mt-4 text-[20px] font-semibold text-ink">{inboundProblem.without.title}</h3>
+      <ul class="mt-4 space-y-3 text-[15px] leading-[22px] text-slate">
+        {
+          inboundProblem.without.items.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 font-semibold text-rose-600">✕</span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="rounded-[26px] border border-brand-200/80 bg-[#eef5ff] p-6 shadow-xs sm:p-8">
+      <span class="inline-block rounded-full bg-brand px-3 py-1 text-[12px] font-medium text-white">{inboundProblem.withProduct.badge}</span>
+      <h3 class="mt-4 text-[20px] font-semibold text-ink">{inboundProblem.withProduct.title}</h3>
+      <ul class="mt-4 space-y-3 text-[15px] leading-[22px] text-ink">
+        {
+          inboundProblem.withProduct.items.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 font-semibold text-brand">✓</span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</PageSection>
+
+<!-- How it works -->
+<PageSection id="inbound-steps" tone="white">
+  <SectionHead
+    id="inbound-steps-title"
+    eyebrow={inboundSteps.eyebrow}
+    title={inboundSteps.titleBefore}
+    accent={inboundSteps.titleAccent}
+    lead={inboundSteps.lead}
+  />
+
+  <ol class="mt-10 grid gap-6 desktop:grid-cols-3">
+    {
+      inboundSteps.steps.map((s) => (
+        <li class="rounded-[24px] border border-line bg-[#f6f9ff] p-6 sm:p-7">
+          <span class="grid size-9 place-items-center rounded-full bg-brand text-[13px] font-semibold text-white">{s.num}</span>
+          <h3 class="mt-4 text-[19px] font-semibold text-ink">{s.title}</h3>
+          <p class="mt-2 text-[15px] leading-[23px] text-slate">{s.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <a href={inboundSteps.ctas.trialHref} class="inline-flex h-11 items-center rounded-full bg-brand px-6 text-[14.5px] font-medium text-white shadow-brand transition hover:bg-brand-400">
+      {inboundSteps.ctas.trialLabel}
+    </a>
+    <a href={inboundSteps.ctas.featuresHref} class="inline-flex h-11 items-center rounded-full border border-line bg-white px-6 text-[14.5px] font-medium text-ink transition hover:border-brand hover:text-brand">
+      {inboundSteps.ctas.featuresLabel}
+    </a>
+  </div>
+</PageSection>
+
+<!-- Inbound scenarios 6 cards -->
+<PageSection id="inbound-cards" tone="page">
+  <SectionHead
+    id="inbound-cards-title"
+    eyebrow={inboundCards.eyebrow}
+    title={inboundCards.titleBefore}
+    accent={inboundCards.titleAccent}
+    lead={inboundCards.lead}
+  />
+
+  <div class="mt-10 grid gap-5 sm:grid-cols-2 desktop:grid-cols-3">
+    {
+      inboundCards.items.map((card) => (
+        <article class="reveal rounded-[22px] border border-line bg-white p-6 shadow-xs">
+          <FeatureIcon name={iconMap[card.icon] ?? "spark"} />
+          <h3 class="mt-4 text-[18px] font-semibold text-ink">{card.title}</h3>
+          <p class="mt-2 text-[14.5px] leading-[22px] text-slate">{card.body}</p>
+        </article>
+      ))
+    }
+  </div>
+</PageSection>
+
+<!-- See it in action -->
+<PageSection id="inbound-action" tone="white">
+  <SectionHead
+    id="inbound-action-title"
+    eyebrow={inboundAction.eyebrow}
+    title={inboundAction.titleBefore}
+    accent={inboundAction.titleAccent}
+  />
+
+  <div class="mt-10 grid items-stretch gap-6 desktop:grid-cols-2">
+    <div class="flex flex-col justify-between rounded-[26px] bg-[#eef5ff] p-6 sm:p-7">
+      <SampleCallCard
+        title="Sample call"
+        subtitle="Generic demo clip"
+        body={`${inboundAction.sampleCall.caption} ${inboundAction.sampleCall.outcome}`}
+        transcript={sampleTranscript}
+      />
+    </div>
+
+    <div class="flex flex-col justify-between rounded-[26px] border border-line bg-[#f6f9ff] p-6 sm:p-7">
+      <div>
+        <span class="inline-block rounded-full bg-white px-3 py-1 text-[12px] font-medium text-brand shadow-xs">
+          {inboundAction.chatPreview.badge}
+        </span>
+        <h3 class="mt-4 text-[20px] font-semibold text-ink">{inboundAction.chatPreview.title}</h3>
+        <p class="mt-2 text-[14.5px] leading-[22px] text-slate">{inboundAction.chatPreview.body}</p>
+      </div>
+
+      <div class="mt-6 space-y-2.5 rounded-[20px] bg-white p-4 shadow-xs">
+        {
+          inboundAction.chatPreview.transcript.map((m) => (
+            <div class:list={["rounded-xl px-3.5 py-2 text-[13.5px] leading-[20px]", m.who.includes("Voice") ? "bg-[#eef5ff] text-ink" : "bg-surface text-slate"]}>
+              <span class="block text-[11px] font-medium text-muted">{m.who}</span>
+              <p class="mt-0.5">{m.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</PageSection>
+
+<IntegrationsBand
+  id="inbound-integrations"
+  eyebrow={inboundIntegrations.eyebrow}
+  titleBefore={inboundIntegrations.titleBefore}
+  titleAccent={inboundIntegrations.titleAccent}
+  lead={inboundIntegrations.lead}
+  note={inboundIntegrations.note}
+  moreLabel={inboundIntegrations.linkLabel}
+  moreHref={inboundIntegrations.linkHref}
+  items={integrationItems}
+  tone="page"
+/>
+
+<PageSection id="inbound-voice-scenarios" tone="white">
+  <SectionHead
+    id="inbound-voice-scenarios-title"
+    eyebrow={inboundScenarios.eyebrow}
+    title={inboundScenarios.title}
+  />
+
+  <div class="mt-10 grid gap-5 desktop:grid-cols-3">
+    {
+      inboundScenarios.items.map((item) => (
+        <blockquote class="flex flex-col justify-between rounded-[24px] border border-line bg-[#f6f9ff] p-6">
+          <p class="text-[16px] leading-[25px] text-ink">“{item.quote}”</p>
+          <footer class="mt-4 border-t border-line/70 pt-3 font-mono text-[12px] text-brand">{item.by}</footer>
+        </blockquote>
+      ))
+    }
+  </div>
+</PageSection>
+
+<RelatedStrip links={inboundRelated} />
+
+<div class="mt-4 overflow-clip rounded-t-[32px] bg-night tablet:rounded-t-[48px]">
+  <FaqSplit data={inboundFaq} />
+  <ClosingCta data={inboundClosing} accent="booked appointments." trialHref={`${base}/pricing`} />
+</div>

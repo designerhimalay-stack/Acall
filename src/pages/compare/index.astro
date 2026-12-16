@@ -1,0 +1,17 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import CompareHubView from "@/components/compare/CompareHubView.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { compareHubMeta } from "@/data/compare";
+---
+
+<Layout title={compareHubMeta.title} description={compareHubMeta.description} intro={false}>
+  <Nav current="compare" />
+  <main class="relative">
+    <CompareHubView />
+  </main>
+  <SiteFooter market="us-ca" />
+  <ChatLauncher />
+</Layout>

@@ -29,7 +29,7 @@ const marketBottomLinks =
 const businessHref = Object.fromEntries(mobileBusinessTypes.map((b) => [b.label, b.href]));
 const productHref: Record<string, string> = {
   Features: `${base}/features`,
-  Integrations: `${base}/#integrations`,
+  Integrations: `${base}/integrations`,
   Pricing: `${base}/pricing`,
   "AI Receptionist": `${base}/ai-receptionist`,
   "AI Outbound": `${base}/ai-outbound-calling`,
@@ -40,18 +40,36 @@ const productHref: Record<string, string> = {
   "AI Customer Service": `${base}/ai-customer-service`,
   "After-Hours Answering": `${base}/after-hours-answering-service`,
   "Inbound Call Handling": `${base}/inbound-call-handling`,
+  WhatsApp: `${base}/whatsapp`,
+  [`${brand.name} vs Smith.ai`]: `${base}/compare/aptabook-vs-smith-ai`,
+  [`${brand.name} vs Rosie`]: `${base}/compare/aptabook-vs-rosie`,
+  "All comparisons": `${base}/compare`,
   Blog: `${base}/blogs`,
   FAQ: `${base}/faq`,
   "Knowledge Base": `${base}/knowledge-base`,
 };
 
+const legalHref: Record<string, string> = {
+  About: `${base}/about`,
+  "Privacy Policy": `${base}/privacy`,
+  "Terms of Service": `${base}/terms`,
+};
+
+const bottomLinkHref: Record<string, string> = {
+  "Serving India": `${base}/about`,
+  "Serving the US & Canada": `${base}/about`,
+  "Secure & privacy-minded": `${base}/privacy`,
+};
+
 const socials = [
   {
     label: `${brand.name} on Facebook`,
+    href: "https://www.facebook.com/aptabook",
     paths: ["M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"],
   },
   {
     label: `${brand.name} on Instagram`,
+    href: "https://www.instagram.com/aptabook/",
     paths: [
       "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z",
       "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z",
@@ -80,7 +98,9 @@ const linkClass =
 
         <div class="mt-7 flex flex-wrap items-center gap-3 tablet:mt-0 desktop:mt-7">
           <a
-            href="#"
+            href="https://www.producthunt.com/products/aptabook?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-aptabook"
+            target="_blank"
+            rel="noopener noreferrer"
             class="inline-flex h-11 items-center gap-2 rounded-lg border border-white/12 px-3 transition-colors hover:bg-white/[0.04]"
           >
             <span
@@ -96,7 +116,9 @@ const linkClass =
             </span>
           </a>
           <a
-            href="#"
+            href="https://www.toolpilot.ai"
+            target="_blank"
+            rel="noopener noreferrer"
             class="inline-flex h-11 items-center rounded-lg bg-white px-2 opacity-80 transition-opacity hover:opacity-100"
           >
             <Image src={featuredBadge} alt="Featured on Toolpilot" width={150} class="h-8 w-auto" />
@@ -155,7 +177,9 @@ const linkClass =
           {
             legal.links.map((l) => (
               <li>
-                <span class="text-[14px] leading-[20px] text-white/40">{l}</span>
+                <a href={legalHref[l] ?? "#"} class={linkClass}>
+                  {l}
+                </a>
               </li>
             ))
           }
@@ -174,7 +198,9 @@ const linkClass =
             marketBottomLinks.map((l) => (
               <li class="inline-flex items-center gap-2 text-[13px] leading-[18px] text-white/55">
                 <span aria-hidden="true" class="size-1.5 rounded-full bg-cyan" />
-                {l}
+                <a href={bottomLinkHref[l] ?? `${base}/about`} class="transition-colors hover:text-white">
+                  {l}
+                </a>
               </li>
             ))
           }
@@ -184,7 +210,9 @@ const linkClass =
             socials.map((s) => (
               <li>
                 <a
-                  href="#"
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={s.label}
                   class="flex size-9 items-center justify-center rounded-xl bg-white/[0.06] text-white/70 transition-colors hover:bg-white/[0.1] hover:text-white"
                 >

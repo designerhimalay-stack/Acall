@@ -1,0 +1,340 @@
+---
+import PageHero from "@/components/page/PageHero.astro";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import FaqSplit from "@/components/sections/FaqSplit.astro";
+import ClosingCta from "@/components/sections/ClosingCta.astro";
+import Button from "@/components/shared/Button.astro";
+import { brand } from "@/data/brand";
+import { nav } from "@/data/nav";
+import type { ComparePageData } from "@/data/compare";
+
+interface Props {
+  data: ComparePageData;
+}
+
+const { data: d } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<PageHero
+  eyebrow={d.hero.eyebrow}
+  titleBefore={d.hero.titleBefore}
+  titleAccent={d.hero.titleAccent}
+  lead={d.hero.lead}
+  id="compare-detail-title"
+>
+  <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
+    <Button href={`${base}/pricing`} variant="white">Start free trial</Button>
+    <Button href={nav.demo.href} variant="glass">Book a demo</Button>
+  </div>
+
+  <p class="mt-5 max-w-[540px] text-[14.5px] leading-[22px] text-brand-100/80">
+    {d.hero.intro}
+  </p>
+
+  <div slot="visual" class="mx-auto w-full max-w-[500px] desktop:mx-0">
+    <div class="rounded-[26px] border border-white/15 bg-white/[0.06] p-5 text-white shadow-[0_24px_60px_-20px_rgba(3,10,31,0.7)] backdrop-blur-xl sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/12 pb-3.5">
+        <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-cyan">{brand.name} vs {d.competitorName}</span>
+        <span class="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/90">{d.checkedDate}</span>
+      </div>
+      <ul class="mt-4 space-y-2.5">
+        {
+          d.hero.bullets.map((b) => (
+            <li class="flex items-start gap-2.5 text-[13.5px] leading-[20px] text-brand-100/95">
+              <span class="mt-1 grid size-4 shrink-0 place-items-center rounded-full bg-cyan/20 text-cyan">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span>{b}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-5 rounded-[16px] bg-white/10 px-4 py-3 text-[12.5px] leading-[18px] text-white/85">
+        Public pricing tiers & features verified side-by-side so there are no surprises at checkout.
+      </div>
+    </div>
+  </div>
+
+  <div slot="below" class="border-t border-ink/10 pt-5 text-center text-[13.5px] text-slate">
+    <a href={`${base}/compare`} class="font-medium text-brand hover:underline">← Back to all comparisons</a>
+    <span class="mx-2 text-ink/25">·</span>
+    <span>{d.checkedDate}</span>
+  </div>
+</PageHero>
+
+<PageSection id="best-for" tone="page">
+  <SectionHead
+    id="best-for-title"
+    eyebrow="Best for"
+    title="Who each"
+    accent="one is for"
+    lead={d.bestFor.subtitle}
+  />
+
+  <div class="mt-10 grid gap-6 tablet:grid-cols-2">
+    <div class="rounded-[26px] border border-brand-200/80 bg-[#eef5ff] p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-[20px] font-semibold text-ink">{brand.name} is best for</h3>
+        <span class="rounded-full bg-brand px-3 py-0.5 text-[11.5px] font-medium text-white">All-in-one channels</span>
+      </div>
+      <ul class="mt-5 space-y-3">
+        {
+          d.bestFor.productItems.map((item) => (
+            <li class="flex items-start gap-2.5 text-[15px] leading-[22px] text-ink">
+              <span class="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-brand text-white">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="rounded-[26px] border border-line bg-white p-6 shadow-xs sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-[20px] font-semibold text-ink">{d.competitorName} is best for</h3>
+        <span class="rounded-full bg-surface px-3 py-0.5 text-[11.5px] font-medium text-muted">Alternative fit</span>
+      </div>
+      <ul class="mt-5 space-y-3">
+        {
+          d.bestFor.competitorItems.map((item) => (
+            <li class="flex items-start gap-2.5 text-[15px] leading-[22px] text-slate">
+              <span class="mt-2 size-1.5 shrink-0 rounded-full bg-slate/50" aria-hidden="true"></span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</PageSection>
+
+<PageSection id="feature-comparison" tone="white">
+  <SectionHead
+    id="feature-comparison-title"
+    eyebrow="Features"
+    title="Feature"
+    accent="comparison"
+    lead={d.featureTable.note}
+  />
+  <p class="mt-3 text-center font-mono text-[12px] text-muted">{d.checkedDate}</p>
+
+  <!-- Mobile stacked comparison cards (< 768px) -->
+  <div class="mt-8 space-y-3 tablet:hidden">
+    {
+      d.featureTable.rows.map((row) => (
+        <article class="rounded-[20px] border border-line bg-[#f6f9ff] p-4 shadow-xs">
+          <h3 class="text-[14px] font-semibold text-ink">{row.feature}</h3>
+          <div class="mt-2.5 space-y-2 border-t border-line/70 pt-2.5 text-[13.5px] leading-[20px]">
+            <div class="rounded-xl bg-white px-3 py-2">
+              <span class="block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-brand">{brand.name}</span>
+              <span class="mt-0.5 block text-ink">{row.product}</span>
+            </div>
+            <div class="rounded-xl bg-white/70 px-3 py-2">
+              <span class="block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-muted">{d.competitorName}</span>
+              <span class="mt-0.5 block text-slate">{row.competitor}</span>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <!-- Desktop / Tablet crisp comparison table (>= 768px) -->
+  <div class="mt-8 hidden overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_18px_40px_-28px_rgba(10,37,64,0.16)] tablet:block">
+    <table class="w-full border-collapse text-left">
+      <thead>
+        <tr class="border-b border-line bg-[#eef5ff]">
+          <th class="w-[22%] px-5 py-4 text-[13px] font-semibold uppercase tracking-wider text-slate">Capability</th>
+          <th class="w-[39%] px-5 py-4 text-[14px] font-semibold text-brand">{brand.name}</th>
+          <th class="w-[39%] px-5 py-4 text-[14px] font-semibold text-ink">{d.competitorName}</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line/80 text-[14.5px] leading-[22px]">
+        {
+          d.featureTable.rows.map((row) => (
+            <tr class="hover:bg-[#f8fbff]">
+              <th scope="row" class="px-5 py-3.5 align-top font-semibold text-ink">{row.feature}</th>
+              <td class="bg-[#fafcff] px-5 py-3.5 align-top text-ink">{row.product}</td>
+              <td class="px-5 py-3.5 align-top text-slate">{row.competitor}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</PageSection>
+
+<PageSection id="pricing-comparison" tone="page">
+  <SectionHead
+    id="pricing-comparison-title"
+    eyebrow="Pricing"
+    title="Plan"
+    accent="by plan"
+    lead={d.pricingSection.body}
+  />
+  <p class="mt-3 text-center font-mono text-[12px] text-muted">{d.checkedDate}</p>
+
+  <!-- Mobile plan cards -->
+  <div class="mt-8 space-y-3 tablet:hidden">
+    {
+      d.pricingSection.plans.map((p, idx) => (
+        <article class:list={["rounded-[20px] border p-4", idx === 0 ? "border-brand-200 bg-[#eef5ff]" : "border-line bg-white"]}>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-[15px] font-semibold text-ink">{p.plan}</h3>
+            <span class="font-semibold text-brand">{p.price}</span>
+          </div>
+          <p class="mt-2 text-[13.5px] leading-[20px] text-slate">{p.included}</p>
+          <p class="mt-1 text-[13px] font-medium text-ink">{d.pricingSection.extraColHeader}: {p.extra}</p>
+        </article>
+      ))
+    }
+  </div>
+
+  <!-- Desktop plan table -->
+  <div class="mt-8 hidden overflow-hidden rounded-[24px] border border-line bg-white shadow-xs tablet:block">
+    <table class="w-full border-collapse text-left">
+      <thead>
+        <tr class="border-b border-line bg-[#eef5ff] text-[13px] font-semibold text-ink">
+          <th class="px-5 py-3.5">Plan</th>
+          <th class="px-5 py-3.5">Price</th>
+          <th class="px-5 py-3.5">Included</th>
+          <th class="px-5 py-3.5">{d.pricingSection.extraColHeader}</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line/80 text-[14.5px] leading-[22px]">
+        {
+          d.pricingSection.plans.map((p, idx) => (
+            <tr class={idx === 0 ? "bg-[#f4f8ff]" : ""}>
+              <th scope="row" class="px-5 py-3.5 font-semibold text-ink">{p.plan}</th>
+              <td class="px-5 py-3.5 font-medium text-brand">{p.price}</td>
+              <td class="px-5 py-3.5 text-slate">{p.included}</td>
+              <td class="px-5 py-3.5 text-ink">{p.extra}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="mt-4 text-[13px] leading-[20px] text-muted">{d.pricingSection.footnote}</p>
+
+  <div class="mt-12">
+    <h3 class="text-center text-[22px] font-semibold text-ink">{d.pricingSection.volumeSubheading}</h3>
+    {d.pricingSection.volumeNote && <p class="mt-2 text-center text-[14px] text-slate">{d.pricingSection.volumeNote}</p>}
+
+    <!-- Mobile volume cards -->
+    <div class="mt-6 space-y-3 tablet:hidden">
+      {
+        d.pricingSection.volumeRows.map((v) => (
+          <article class="rounded-[20px] border border-line bg-white p-4">
+            <p class="font-mono text-[13px] font-semibold text-brand">{v.calls} calls / month</p>
+            <p class="mt-2 text-[13.5px] text-ink"><strong>{brand.name}:</strong> {v.product}</p>
+            <p class="mt-1.5 text-[13.5px] text-slate"><strong>{d.competitorName}:</strong> {v.competitor}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Desktop volume table -->
+    <div class="mt-6 hidden overflow-hidden rounded-[22px] border border-line bg-white tablet:block">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="border-b border-line bg-surface text-[13px] font-semibold text-ink">
+            <th class="w-[18%] px-5 py-3.5">Calls a month</th>
+            <th class="w-[38%] px-5 py-3.5">{brand.name}</th>
+            <th class="w-[44%] px-5 py-3.5">{d.competitorName}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-line/80 text-[14px] leading-[21px]">
+          {
+            d.pricingSection.volumeRows.map((v) => (
+              <tr>
+                <th scope="row" class="px-5 py-3.5 font-semibold text-brand">{v.calls}</th>
+                <td class="px-5 py-3.5 text-ink">{v.product}</td>
+                <td class="px-5 py-3.5 text-slate">{v.competitor}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</PageSection>
+
+<PageSection id="decision-guide" tone="white">
+  <SectionHead
+    id="decision-guide-title"
+    eyebrow="The choice"
+    title={d.choice.titleBefore}
+    accent={d.choice.titleAccent}
+  />
+
+  <div class="mt-10 grid gap-6 tablet:grid-cols-2">
+    <div class="rounded-[24px] border border-brand-200 bg-[#f6f9ff] p-6 shadow-xs sm:p-8">
+      <h3 class="text-[19px] font-semibold text-brand">Choose {brand.name} if</h3>
+      <ul class="mt-4 space-y-2.5 text-[15px] leading-[22px] text-ink">
+        {
+          d.choice.chooseProduct.map((line) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 font-bold text-brand">✓</span>
+              <span>{line}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="rounded-[24px] border border-line bg-white p-6 shadow-xs sm:p-8">
+      <h3 class="text-[19px] font-semibold text-ink">Choose {d.competitorName} if</h3>
+      <ul class="mt-4 space-y-2.5 text-[15px] leading-[22px] text-slate">
+        {
+          d.choice.chooseCompetitor.map((line) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 text-muted">•</span>
+              <span>{line}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</PageSection>
+
+<PageSection id="switching" tone="page">
+  <SectionHead
+    id="switching-title"
+    eyebrow="Switching"
+    title="Go live in"
+    accent="under 10 minutes"
+    lead={d.switching.lead}
+  />
+
+  <ol class="mt-10 grid gap-4 sm:grid-cols-2 desktop:grid-cols-5">
+    {
+      d.switching.steps.map((s) => (
+        <li class="flex flex-col rounded-[22px] border border-line bg-white p-5 shadow-xs">
+          <span class="grid size-8 place-items-center rounded-full bg-brand text-[13px] font-semibold text-white">
+            {s.num}
+          </span>
+          <h3 class="mt-3.5 text-[16px] font-semibold text-ink">{s.title}</h3>
+          <p class="mt-1.5 text-[13.5px] leading-[20px] text-slate">{s.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+</PageSection>
+
+<RelatedStrip links={d.related} />
+
+<div class="mt-4 overflow-clip rounded-t-[32px] bg-night tablet:rounded-t-[48px]">
+  <FaqSplit data={d.faq} />
+  <ClosingCta data={d.closing} accent={d.closing.accent} trialHref={`${base}/pricing`} />
+</div>

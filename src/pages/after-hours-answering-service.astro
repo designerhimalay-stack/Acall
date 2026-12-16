@@ -1,0 +1,17 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import AfterHoursView from "@/components/after-hours/AfterHoursView.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { afterHoursMeta } from "@/data/after-hours";
+---
+
+<Layout title={afterHoursMeta.title} description={afterHoursMeta.description} intro={false}>
+  <Nav current="after-hours-answering-service" />
+  <main class="relative">
+    <AfterHoursView />
+  </main>
+  <SiteFooter market="us-ca" />
+  <ChatLauncher />
+</Layout>

@@ -1,0 +1,17 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import WhatsAppView from "@/components/whatsapp/WhatsAppView.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { whatsappMeta } from "@/data/whatsapp";
+---
+
+<Layout title={whatsappMeta.title} description={whatsappMeta.description} intro={false}>
+  <Nav current="whatsapp" />
+  <main class="relative">
+    <WhatsAppView />
+  </main>
+  <SiteFooter market="us-ca" />
+  <ChatLauncher />
+</Layout>

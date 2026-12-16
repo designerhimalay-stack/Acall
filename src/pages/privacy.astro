@@ -1,0 +1,17 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import LegalDocView from "@/components/legal/LegalDocView.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { privacyDocument } from "@/data/company";
+---
+
+<Layout title={privacyDocument.meta.title} description={privacyDocument.meta.description} intro={false}>
+  <Nav current="privacy" />
+  <main class="relative">
+    <LegalDocView doc={privacyDocument} />
+  </main>
+  <SiteFooter market="us-ca" />
+  <ChatLauncher />
+</Layout>

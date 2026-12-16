@@ -50,8 +50,8 @@ const wx = (i: number) => `--wx:${Math.round((i - (total - 1) / 2) * 34)}px;--d:
       Astro.slots.has("below") ? "pb-[72px] tablet:pb-[84px]" : "pb-[calc(var(--fade)+24px)]",
     ]}
   >
-    <div class="flex flex-col items-center text-center desktop:items-start desktop:text-left">
-      <div class="ph-rise" style="--d:0.05s">
+    <div class="flex min-w-0 max-w-full flex-col items-center text-center desktop:items-start desktop:text-left">
+      <div class="ph-rise max-w-full" style="--d:0.05s">
         <Eyebrow tone="glass">{eyebrow}</Eyebrow>
       </div>
 

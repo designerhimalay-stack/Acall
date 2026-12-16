@@ -1,0 +1,17 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import CompareDetailView from "@/components/compare/CompareDetailView.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { rosieComparison } from "@/data/compare";
+---
+
+<Layout title={rosieComparison.meta.title} description={rosieComparison.meta.description} intro={false}>
+  <Nav current="compare" />
+  <main class="relative">
+    <CompareDetailView data={rosieComparison} />
+  </main>
+  <SiteFooter market="us-ca" />
+  <ChatLauncher />
+</Layout>

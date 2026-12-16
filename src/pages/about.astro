@@ -1,0 +1,17 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import AboutView from "@/components/company/AboutView.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { aboutMeta } from "@/data/company";
+---
+
+<Layout title={aboutMeta.title} description={aboutMeta.description} intro={false}>
+  <Nav current="about" />
+  <main class="relative">
+    <AboutView />
+  </main>
+  <SiteFooter market="us-ca" />
+  <ChatLauncher />
+</Layout>

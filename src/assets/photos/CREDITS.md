@@ -58,6 +58,12 @@ Wide square crops (person plus their work) from Pexels photos (Pexels License: f
 | unique/salon-hero.jpg | Blake Wisz | 1556740758-90de374c12ad |
 | unique/law-outcome.jpg | Md Ishak Rahman | 1780733064275-d1ade9b83a3d |
 | unique/re-hero-2.jpg | Zac Gudakov | 1613545325278-f24b0cae1224 |
+| unique/integrations-hero.jpg | LOGAN WEAVER | 1758640920659-0bb864175983 |
+| unique/after-hours-hero.jpg | Vitaly Gariev | 1758520144743-49488c3ab529 |
+| unique/inbound-call-hero.jpg | BaljkanN4 | 1766066014237-00645c74e9c6 |
+| unique/whatsapp-hero.jpg | Swello | 1789724920077-eac097759d54 |
+| unique/compare-hero.jpg | Christina @ wocintechchat.com M | 1573164574001-518958d9baa2 |
+| unique/about-team.jpg | Vitaly Gariev | 1758691737124-05c5bffe46f0 |
 
 ## Videos (public/videos/)
 

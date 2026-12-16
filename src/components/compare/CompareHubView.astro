@@ -1,0 +1,155 @@
+---
+import { Image } from "astro:assets";
+import PageHero from "@/components/page/PageHero.astro";
+import HeroMediaCard from "@/components/page/HeroMediaCard.astro";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import FaqSplit from "@/components/sections/FaqSplit.astro";
+import ClosingCta from "@/components/sections/ClosingCta.astro";
+import Button from "@/components/shared/Button.astro";
+import heroPhoto from "@/assets/photos/unique/compare-hero.jpg";
+import { brand } from "@/data/brand";
+import { compareHubData as d } from "@/data/compare";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<PageHero
+  eyebrow={d.eyebrow}
+  titleBefore={d.titleBefore}
+  titleAccent={d.titleAccent}
+  lead={d.lead}
+  id="compare-hub-title"
+>
+  <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
+    <Button href={d.trialHref} variant="white">Start free trial</Button>
+    <Button href={d.demoHref} variant="glass">Book a demo</Button>
+  </div>
+
+  <p class="mt-5 max-w-[560px] text-[14.5px] leading-[22px] text-brand-100/80">
+    {d.intro}
+  </p>
+
+  <div slot="visual">
+    <HeroMediaCard
+      aspectClass="aspect-[4/3.4] tablet:aspect-[4/3.3]"
+      maxWidthClass="max-w-[490px]"
+      topBadge="Side-by-side comparison"
+      topIcon="qualify"
+      statusBadge="Checked Dec 9, 2026"
+    >
+      <Image
+        src={heroPhoto}
+        alt={`Team comparing ${brand.name} AI receptionist capabilities`}
+        widths={[720, 1080, 1600]}
+        sizes="(min-width: 1200px) 860px, 140vw"
+        class="absolute inset-0 size-full object-cover object-center"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div slot="overlay" class="absolute inset-x-3 bottom-3 rounded-[22px] bg-white/95 p-4 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl tablet:inset-x-4 tablet:bottom-4">
+        <p class="text-[12.5px] font-semibold text-ink">Key points checked across vendors</p>
+        <ul class="mt-2 space-y-1.5 text-[12px] text-slate">
+          {
+            d.checks.map((item) => (
+              <li class="flex items-start gap-2">
+                <span class="mt-1 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </HeroMediaCard>
+  </div>
+
+  <ul slot="below" class="grid grid-cols-1 gap-x-5 gap-y-3.5 border-t border-ink/10 pt-6 sm:grid-cols-2 desktop:grid-cols-4">
+    {
+      d.checks.map((c) => (
+        <li class="flex items-start gap-2 text-[13px] leading-[18px] font-medium text-slate tablet:text-[13.5px]">
+          <svg aria-hidden="true" class="mt-px shrink-0 text-brand" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+          </svg>
+          {c}
+        </li>
+      ))
+    }
+  </ul>
+</PageHero>
+
+<PageSection id="comparisons" tone="page">
+  <SectionHead
+    id="comparisons-title"
+    eyebrow="Comparisons"
+    title="Choose a"
+    accent="comparison"
+    lead="Each page covers who it is for, the features, plan-by-plan pricing and how to switch."
+  />
+
+  <div class="mt-10 grid gap-6 tablet:grid-cols-2">
+    {
+      d.cards.map((card) => (
+        <article class="reveal flex flex-col rounded-[28px] border border-line bg-white p-7 shadow-[0_18px_40px_-28px_rgba(10,37,64,0.16)] sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full bg-[#eef5ff] px-3 py-1 text-[12px] font-medium text-brand">
+              {card.badge}
+            </span>
+            <span class="font-mono text-[12px] text-muted">{card.competitorPrice}</span>
+          </div>
+
+          <h3 class="mt-5 text-[24px] leading-[30px] font-semibold tracking-[-0.02em] text-ink">
+            {card.title}
+          </h3>
+          <p class="mt-3 text-[15.5px] leading-[24px] text-slate">{card.summary}</p>
+
+          <ul class="mt-6 flex-1 space-y-2.5 border-t border-line pt-5">
+            {card.highlights.map((hl) => (
+              <li class="flex items-start gap-2.5 text-[14px] leading-[20px] text-ink">
+                <svg class="mt-0.5 shrink-0 text-brand" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>{hl}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-7">
+            <a
+              href={card.href}
+              class="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-[14.5px] font-medium text-white shadow-brand transition hover:-translate-y-px hover:bg-brand-400"
+            >
+              <span>{card.ctaLabel}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</PageSection>
+
+<PageSection id="plans-overview" tone="white">
+  <SectionHead
+    id="plans-overview-title"
+    eyebrow={d.plansBanner.eyebrow}
+    title={d.plansBanner.titleBefore}
+    accent={d.plansBanner.titleAccent}
+    lead={d.plansBanner.body}
+  />
+  <div class="mt-8 flex justify-center">
+    <a
+      href={d.plansBanner.ctaHref}
+      class="inline-flex h-11 items-center gap-2 rounded-full border border-brand/25 bg-[#eef5ff] px-6 text-[14.5px] font-semibold text-brand shadow-xs transition hover:border-brand hover:bg-brand hover:text-white"
+    >
+      {d.plansBanner.ctaLabel} →
+    </a>
+  </div>
+</PageSection>
+
+<RelatedStrip links={d.related} />
+
+<div class="mt-4 overflow-clip rounded-t-[32px] bg-night tablet:rounded-t-[48px]">
+  <FaqSplit data={d.faq} />
+  <ClosingCta data={d.closing} accent="on your own number" trialHref={`${base}/pricing`} />
+</div>

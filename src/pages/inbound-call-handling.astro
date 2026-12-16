@@ -1,0 +1,17 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import InboundCallView from "@/components/inbound-call/InboundCallView.astro";
+import SiteFooter from "@/components/sections/SiteFooter.astro";
+import ChatLauncher from "@/components/sections/ChatLauncher.astro";
+import { inboundMeta } from "@/data/inbound-call";
+---
+
+<Layout title={inboundMeta.title} description={inboundMeta.description} intro={false}>
+  <Nav current="inbound-call-handling" />
+  <main class="relative">
+    <InboundCallView />
+  </main>
+  <SiteFooter market="us-ca" />
+  <ChatLauncher />
+</Layout>
