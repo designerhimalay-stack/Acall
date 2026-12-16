@@ -1,326 +1,274 @@
 ---
 /**
- * /pricing bespoke view:
- * - Night Hero with crisp billing summary visual + Start 15-day free trial & Book a demo
- * - Interactive Monthly / Yearly (Save 15%) toggle across Solo ($5), Silver ($25), Starter ($49), Enterprise (Custom)
- * - Outbound Sequences 3-Step Flow & Per-Plan Pricing Add-On Band
- * - Billing Rules Callout + Full 7-Group Plan Comparison Matrix
+ * /pricing view (no hero: the page opens on the plans, under a light nav).
+ * - Monthly / Yearly toggle and one card per public plan
+ * - Outbound sequences add-on band, billing notes
+ * - Full plan comparison matrix
+ *
+ * Plans come from the AptaCall API at build time (snapshot fallback), then the script
+ * below fetches them again in the browser and updates the cards, rates and matrix in
+ * place, so price changes in the database show up without a rebuild.
  */
-import { Image } from "astro:assets";
-import PageHero from "@/components/page/PageHero.astro";
-import HeroMediaCard from "@/components/page/HeroMediaCard.astro";
 import PageSection from "@/components/page/PageSection.astro";
 import SectionHead from "@/components/ui/SectionHead.astro";
-import Button from "@/components/shared/Button.astro";
-import WaveGlyph from "@/components/shared/WaveGlyph.astro";
 import FeatureIcon from "@/components/page/FeatureIcon.astro";
-import pricingHeroPhoto from "@/assets/photos/unique/reception-desk-1.jpg";
 import {
-  pricingHero as h,
-  pricingPlans as plans,
+  loadPricing,
+  pricingIntro as intro,
   outboundAddon as ob,
   billingNotes as notes,
-  comparisonMatrix as matrix,
   pricingLinks as links,
 } from "@/data/pricing";
+
+const { model } = await loadPricing();
+const { plans, outboundRates, matrix, discount, trialDays } = model;
+const popularIdx = plans.findIndex((p) => p.popular);
 ---
 
-<PageHero eyebrow={h.eyebrow} titleBefore={h.titleBefore} titleAccent={h.titleAccent} lead={h.lead} id="pricing-title">
-  <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
-    <Button href="#plans" variant="white">{h.trialBtn}</Button>
-    <Button href={links.demo} variant="glass">{h.demoBtn}</Button>
-  </div>
-  <p class="mt-4 max-w-[480px] text-[13.5px] leading-[21px] text-brand-100/75">{h.note}</p>
-
-  <div slot="visual">
-    <HeroMediaCard
-      aspectClass="aspect-[4/3.6] tablet:aspect-[4/3.5]"
-      maxWidthClass="max-w-[520px]"
-      topBadge="15-day free trial · No card"
-      topIcon="plans"
-      statusBadge="$0 line fee"
-    >
-      <Image
-        src={pricingHeroPhoto}
-        alt="Business owner reviewing transparent service plans at her desk"
-        widths={[720, 1200]}
-        sizes="(min-width: 1200px) 520px, 92vw"
-        loading="eager"
-        class="absolute inset-0 size-full object-cover object-[50%_22%]"
-      />
-      <div
-        slot="overlay"
-        class="absolute inset-x-3 bottom-3 rounded-[22px] bg-white/95 p-3.5 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl tablet:inset-x-4 tablet:bottom-4 tablet:p-4"
-      >
-        <div class="flex items-center justify-between gap-2 border-b border-line pb-2.5">
-          <div class="flex items-center gap-2.5">
-            <span class="grid size-7 place-items-center rounded-full bg-brand text-white"><WaveGlyph /></span>
-            <div>
-              <p class="text-[13px] font-medium text-ink">Every channel · Predictable billing</p>
-              <p class="text-[11px] text-muted">Starts at $5/month · Save 15% yearly</p>
-            </div>
-          </div>
-          <span class="rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-medium text-positive">Live plans</span>
-        </div>
-        <div class="mt-2.5 grid grid-cols-3 gap-1.5 text-center text-[11.5px]">
-          <div class="rounded-[10px] bg-surface px-2 py-1.5 font-medium text-ink">Solo $5</div>
-          <div class="rounded-[10px] bg-brand px-2 py-1.5 font-medium text-white">Silver $25</div>
-          <div class="rounded-[10px] bg-surface px-2 py-1.5 font-medium text-ink">Starter $49</div>
-        </div>
-        <p class="mt-2.5 text-[11.5px] leading-[16px] text-muted">{h.figureCaption}</p>
+<!-- Chapter 1: Monthly / Yearly toggle + plan cards -->
+<PageSection id="plans" tone="page" class="pt-28! tablet:pt-36!">
+  <div data-pricing-root data-links-features={links.features}>
+    <div class="flex flex-col items-center justify-between gap-6 text-center tablet:flex-row tablet:items-end tablet:text-left">
+      <div>
+        <p class="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-brand">{intro.eyebrow}</p>
+        <h1 id="plans-title" class="mt-2 font-display text-[34px] leading-[1.12] font-medium tracking-[-0.7px] text-ink tablet:text-[46px]">
+          {intro.titleBefore}{" "}
+          <span class="font-serif font-normal text-brand italic">{intro.titleAccent}</span>
+        </h1>
+        <p class="mt-3 text-[14.5px] leading-[22px] text-slate">{intro.note}</p>
       </div>
-    </HeroMediaCard>
-  </div>
-</PageHero>
 
-<!-- Chapter 1: Monthly / Yearly Toggle + 4 Plan Cards -->
-<PageSection id="plans" tone="page">
-  <div class="flex flex-col items-center justify-between gap-6 text-center tablet:flex-row tablet:text-left">
-    <div>
-      <p class="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-brand">Transparent plans</p>
-      <h2 class="mt-2 font-display text-[32px] leading-[1.15] font-medium tracking-[-0.6px] text-ink tablet:text-[40px]">
-        Simple pricing that scales with{" "}
-        <span class="font-serif font-normal text-brand italic">your call volume.</span>
-      </h2>
-    </div>
-
-    <div
-      data-pricing-toggle
-      role="group"
-      aria-label="Billing interval"
-      class="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-white p-1 shadow-[0_2px_8px_rgba(10,37,64,0.06)]"
-    >
-      <button
-        type="button"
-        data-bill-btn="monthly"
-        aria-pressed="true"
-        class="cursor-pointer rounded-full px-5 py-2 text-[14px] font-medium transition-colors aria-[pressed=true]:bg-ink aria-[pressed=true]:text-white aria-[pressed=false]:text-slate aria-[pressed=false]:hover:text-ink"
+      <div
+        data-pricing-toggle
+        role="group"
+        aria-label="Billing interval"
+        class="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-white p-1 shadow-[0_2px_8px_rgba(10,37,64,0.06)]"
       >
-        Monthly
-      </button>
-      <button
-        type="button"
-        data-bill-btn="yearly"
-        aria-pressed="false"
-        class="inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-[14px] font-medium transition-colors aria-[pressed=true]:bg-ink aria-[pressed=true]:text-white aria-[pressed=false]:text-slate aria-[pressed=false]:hover:text-ink"
-      >
-        <span>Yearly</span>
-        <span class="rounded-full bg-emerald-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-800">
-          Save 15%
-        </span>
-      </button>
-    </div>
-  </div>
-
-  <!-- 4 Plan Cards -->
-  <div data-plans-grid class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-    {
-      plans.map((p) => (
-        <article
-          class:list={[
-            "reveal relative flex flex-col justify-between overflow-hidden rounded-[26px] border p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5",
-            p.popular
-              ? "border-brand/60 bg-white shadow-[0_28px_64px_-30px_rgba(36,89,201,0.34)] ring-1 ring-brand/25"
-              : "border-line bg-white shadow-[0_10px_30px_-22px_rgba(10,37,64,0.16)] hover:shadow-[0_18px_40px_-24px_rgba(10,37,64,0.2)]",
-          ]}
+        <button
+          type="button"
+          data-bill-btn="monthly"
+          aria-pressed="true"
+          class="cursor-pointer rounded-full px-5 py-2 text-[14px] font-medium transition-colors aria-[pressed=true]:bg-ink aria-[pressed=true]:text-white aria-[pressed=false]:text-slate aria-[pressed=false]:hover:text-ink"
         >
-          {p.popular && (
-            <div aria-hidden="true" class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand via-cyan to-brand"></div>
-          )}
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink">{p.name}</h3>
-              {p.popular && (
-                <span class="rounded-full bg-brand px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-white">
+          Monthly
+        </button>
+        <button
+          type="button"
+          data-bill-btn="yearly"
+          aria-pressed="false"
+          class="inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-[14px] font-medium transition-colors aria-[pressed=true]:bg-ink aria-[pressed=true]:text-white aria-[pressed=false]:text-slate aria-[pressed=false]:hover:text-ink"
+        >
+          <span>Yearly</span>
+          <span
+            data-f="discountBadge"
+            hidden={!discount}
+            class="rounded-full bg-emerald-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-800"
+          >
+            Save {discount}%
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Plan cards. Popular styling hangs off data-popular so the script can move it. -->
+    <div data-plans-grid class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      {
+        plans.map((p) => (
+          <article
+            data-plan={p.id}
+            data-popular={String(p.popular)}
+            class="group/card reveal relative flex flex-col justify-between overflow-hidden rounded-[26px] border border-line bg-white p-6 shadow-[0_10px_30px_-22px_rgba(10,37,64,0.16)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(10,37,64,0.2)] data-[popular=true]:border-brand/60 data-[popular=true]:shadow-[0_28px_64px_-30px_rgba(36,89,201,0.34)] data-[popular=true]:ring-1 data-[popular=true]:ring-brand/25"
+          >
+            <div aria-hidden="true" class="absolute inset-x-0 top-0 hidden h-1 bg-gradient-to-r from-brand via-cyan to-brand group-data-[popular=true]/card:block"></div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h2 data-f="name" class="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink">{p.name}</h2>
+                <span class="hidden rounded-full bg-brand px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-white group-data-[popular=true]/card:inline">
                   Most Popular
                 </span>
-              )}
-            </div>
-
-            <p class="mt-2 min-h-[40px] text-[13.5px] leading-[19px] text-slate">{p.desc}</p>
-
-            <!-- Price Switcher -->
-            <div class="mt-5 border-b border-line pb-5">
-              <div data-price-monthly class="flex items-baseline gap-1.5">
-                <span class="font-display text-[36px] leading-none font-semibold tracking-[-0.03em] text-ink">
-                  {p.monthlyPrice}
-                </span>
-                {p.monthlyPrice !== "Custom" && <span class="text-[14px] text-muted">/month</span>}
               </div>
 
-              <div data-price-yearly hidden class="space-y-1">
-                <div class="flex items-baseline gap-1.5">
-                  <span class="font-display text-[34px] leading-none font-semibold tracking-[-0.03em] text-ink">
-                    {p.yearlyTotal}
+              <p data-f="desc" class="mt-2 min-h-[40px] text-[13.5px] leading-[19px] text-slate">{p.desc}</p>
+
+              <!-- Price switcher -->
+              <div class="mt-5 border-b border-line pb-5">
+                <div data-price-monthly class="flex items-baseline gap-1.5">
+                  <span data-f="monthlyPrice" class="font-display text-[36px] leading-none font-semibold tracking-[-0.03em] text-ink">
+                    {p.monthlyPrice}
                   </span>
-                  {p.yearlyTotal !== "Custom" && <span class="text-[14px] text-muted">/year</span>}
+                  <span data-f="monthlyUnit" hidden={p.monthlyPrice === "Custom"} class="text-[14px] text-muted">/month</span>
                 </div>
-                {p.yearlyStruck && (
-                  <p class="font-mono text-[11.5px] text-emerald-700">
-                    <span class="line-through text-muted">{p.yearlyStruck}</span> · {p.yearlyMonthlyEq} (15% off)
+
+                <div data-price-yearly hidden class="space-y-1">
+                  <div class="flex items-baseline gap-1.5">
+                    <span data-f="yearlyTotal" class="font-display text-[34px] leading-none font-semibold tracking-[-0.03em] text-ink">
+                      {p.yearlyTotal}
+                    </span>
+                    <span data-f="yearlyUnit" hidden={p.yearlyTotal === "Custom"} class="text-[14px] text-muted">/year</span>
+                  </div>
+                  <p data-f="yearlyNote" hidden={!p.yearlyStruck} class="font-mono text-[11.5px] text-emerald-700">
+                    <span data-f="yearlyStruck" class="line-through text-muted">{p.yearlyStruck}</span> ·{" "}
+                    <span data-f="yearlyMonthlyEq">{p.yearlyMonthlyEq}</span> (<span data-f="discountPct">{discount}</span>% off)
                   </p>
-                )}
+                </div>
+
+                <p data-f="trialLabel" class="mt-2.5 text-[12.5px] font-medium text-brand">{p.trialLabel}</p>
               </div>
 
-              <p class="mt-2.5 text-[12.5px] font-medium text-brand">{p.trialLabel}</p>
-            </div>
+              <!-- Conversations & overage -->
+              <div class="mt-4 space-y-1 rounded-xl bg-[#f8fafc] px-3.5 py-2.5">
+                <p data-f="conversations" class="text-[13.5px] font-semibold text-ink">{p.conversations}</p>
+                <p data-f="overage" class="text-[12px] text-muted">{p.overage}</p>
+              </div>
 
-            <!-- Conversations & Overage -->
-            <div class="mt-4 space-y-1 rounded-xl bg-[#f8fafc] px-3.5 py-2.5">
-              <p class="text-[13.5px] font-semibold text-ink">{p.conversations}</p>
-              <p class="text-[12px] text-muted">{p.overage}</p>
-            </div>
+              <!-- Channels -->
+              <div class="mt-5">
+                <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-muted">AI Channels</p>
+                <ul data-list="channels" class="mt-2 grid grid-cols-2 gap-1.5 text-[13px]">
+                  {p.channels.map((c) => (
+                    <li
+                      data-included={String(c.included)}
+                      aria-label={c.included ? c.label : `${c.label}, not included`}
+                      class="group/ch flex items-center gap-1.5 text-muted/65 line-through data-[included=true]:font-medium data-[included=true]:text-ink data-[included=true]:no-underline"
+                    >
+                      <span aria-hidden="true" class="text-muted/60 group-data-[included=true]/ch:text-emerald-600">
+                        <span class="group-data-[included=true]/ch:hidden">—</span>
+                        <span class="hidden group-data-[included=true]/ch:inline">✓</span>
+                      </span>
+                      <span data-t>{c.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-            <!-- Channels -->
-            <div class="mt-5">
-              <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-muted">AI Channels</p>
-              <ul class="mt-2 grid grid-cols-2 gap-1.5 text-[13px]">
-                {p.channels.map((c) => (
-                  <li
-                    aria-label={c.included ? c.label : `${c.label} — not included`}
-                    class:list={["flex items-center gap-1.5", c.included ? "font-medium text-ink" : "text-muted/65 line-through"]}
-                  >
-                    <span class:list={[c.included ? "text-emerald-600" : "text-muted/60"]} aria-hidden="true">
-                      {c.included ? "✓" : "—"}
+              <!-- Included highlights -->
+              <ul data-list="features" class="mt-5 space-y-2.5 border-t border-line pt-4 text-[13px] leading-[18px] text-slate">
+                {p.features.map((f) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-brand-50 text-brand">
+                      <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
                     </span>
-                    <span>{c.label}</span>
+                    <span data-t>{f}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <!-- Included highlights -->
-            <ul class="mt-5 space-y-2.5 border-t border-line pt-4 text-[13px] leading-[18px] text-slate">
-              {p.features.map((f) => (
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-brand-50 text-brand">
-                    <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M5 12.5l4.5 4.5L19 7.5" />
-                    </svg>
-                  </span>
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div class="mt-6 space-y-3 border-t border-line pt-4">
-            <div class="flex items-center justify-between text-[12px]">
-              <span class="text-muted">{p.outboundNote}</span>
-              <a href={links.features} class="font-medium text-brand hover:underline">
-                All features →
+            <div class="mt-6 space-y-3 border-t border-line pt-4">
+              <div class="flex items-center justify-between gap-2 text-[12px]">
+                <span data-f="outboundNote" class="text-muted">{p.outboundNote}</span>
+                <a href={links.features} class="shrink-0 font-medium text-brand hover:underline">
+                  All features →
+                </a>
+              </div>
+              <a
+                data-f="cta"
+                href={p.ctaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex h-11 w-full items-center justify-center rounded-full bg-ink text-[14px] font-semibold text-white transition-colors hover:bg-navy group-data-[popular=true]/card:bg-brand group-data-[popular=true]/card:shadow-brand group-data-[popular=true]/card:hover:bg-[#1f4fb5]"
+              >
+                {p.ctaLabel}
               </a>
             </div>
-            <a
-              href={p.ctaHref}
-              target={p.external ? "_blank" : undefined}
-              rel={p.external ? "noopener noreferrer" : undefined}
-              class:list={[
-                "inline-flex h-11 w-full items-center justify-center rounded-full text-[14px] font-semibold transition-colors",
-                p.popular
-                  ? "bg-brand text-white shadow-brand hover:bg-[#1f4fb5]"
-                  : "bg-ink text-white hover:bg-navy",
-              ]}
-            >
-              {p.ctaLabel}
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Outbound sequences add-on -->
+    <section
+      aria-label="Outbound sequences add-on"
+      class="reveal relative mt-12 overflow-hidden rounded-[28px] border border-brand/25 bg-night p-6 text-white shadow-[0_32px_70px_-34px_rgba(3,10,31,0.7)] tablet:p-10"
+    >
+      <div aria-hidden="true" class="pointer-events-none absolute -top-28 -right-20 size-72 rounded-full bg-brand/35 blur-[90px]"></div>
+      <div class="relative grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-cyan">
+              <FeatureIcon name="outbound" tone="dark" size="sm" class="size-5! rounded-full! bg-transparent! shadow-none! [&>svg]:size-3.5" />
+              {ob.eyebrow}
+            </span>
+            <span class="rounded-full border border-white/15 px-2.5 py-0.5 font-mono text-[11px] text-brand-100/80">{ob.waitLabel}</span>
+          </div>
+          <h2 class="mt-3 font-display text-[26px] leading-[1.2] font-semibold tracking-[-0.02em] text-white tablet:text-[32px]">
+            {ob.title}
+          </h2>
+          <p class="mt-2.5 max-w-[560px] text-[15px] leading-[1.6] text-brand-100/85">{ob.subtitle}</p>
+
+          <ol class="mt-6 grid gap-3 sm:grid-cols-3">
+            {ob.steps.map((s) => (
+              <li class="rounded-2xl border border-white/12 bg-white/[0.06] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-cyan/15 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-cyan">Step {s.num}</span>
+                  <span class="size-1.5 rounded-full bg-cyan/70" aria-hidden="true"></span>
+                </div>
+                <h3 class="mt-2.5 font-display text-[15.5px] font-semibold text-white">{s.title}</h3>
+                <p class="mt-1 text-[12.5px] leading-[18px] text-brand-100/75">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-emerald-300">
+            {ob.compliance.map((c) => (
+              <span class="inline-flex items-center gap-1.5">
+                <span aria-hidden="true">✓</span> {c}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div class="rounded-[22px] border border-white/15 bg-white/[0.06] p-5 tablet:p-6">
+          <p class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-cyan">Price by plan</p>
+          <ul data-list="outbound" class="mt-4 divide-y divide-white/10">
+            {outboundRates.map((r) => (
+              <li class="flex items-center justify-between gap-4 py-3">
+                <div>
+                  <p data-t="plan" class="font-display text-[15.5px] font-semibold text-white">{r.plan}</p>
+                  <p data-t="limit" class="text-[12.5px] text-brand-100/70">{r.limit}</p>
+                </div>
+                <span data-t="price" class="font-mono text-[14px] font-semibold text-cyan">{r.price}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-4 text-[12.5px]">
+            <span class="text-brand-100/75">{ob.footnote}</span>
+            <a href={ob.linkHref} class="font-medium text-cyan underline underline-offset-4 hover:text-white">
+              {ob.linkLabel} →
             </a>
           </div>
-        </article>
-      ))
-    }
-  </div>
-
-  <!-- Outbound Sequences Add-On Region -->
-  <section
-    aria-label="Outbound sequences add-on"
-    class="reveal relative mt-12 overflow-hidden rounded-[28px] border border-brand/25 bg-night p-6 text-white shadow-[0_32px_70px_-34px_rgba(3,10,31,0.7)] tablet:p-10"
-  >
-    <div aria-hidden="true" class="pointer-events-none absolute -top-28 -right-20 size-72 rounded-full bg-brand/35 blur-[90px]"></div>
-    <div class="relative grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-      <div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-cyan">
-            <FeatureIcon name="outbound" tone="dark" size="sm" class="size-5! rounded-full! bg-transparent! shadow-none! [&>svg]:size-3.5" />
-            {ob.eyebrow}
-          </span>
-          <span class="rounded-full border border-white/15 px-2.5 py-0.5 font-mono text-[11px] text-brand-100/80">{ob.waitLabel}</span>
-        </div>
-        <h3 class="mt-3 font-display text-[26px] leading-[1.2] font-semibold tracking-[-0.02em] text-white tablet:text-[32px]">
-          {ob.title}
-        </h3>
-        <p class="mt-2.5 max-w-[560px] text-[15px] leading-[1.6] text-brand-100/85">{ob.subtitle}</p>
-
-        <!-- 3-Step Sequence Flow -->
-        <ol class="mt-6 grid gap-3 sm:grid-cols-3">
-          {ob.steps.map((s) => (
-            <li class="rounded-2xl border border-white/12 bg-white/[0.06] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-              <div class="flex items-center justify-between">
-                <span class="rounded-full bg-cyan/15 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-cyan">Step {s.num}</span>
-                <span class="size-1.5 rounded-full bg-cyan/70" aria-hidden="true"></span>
-              </div>
-              <h4 class="mt-2.5 font-display text-[15.5px] font-semibold text-white">{s.title}</h4>
-              <p class="mt-1 text-[12.5px] leading-[18px] text-brand-100/75">{s.body}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-emerald-300">
-          {ob.compliance.map((c) => (
-            <span class="inline-flex items-center gap-1.5">
-              <span aria-hidden="true">✓</span> {c}
-            </span>
-          ))}
         </div>
       </div>
+    </section>
 
-      <div class="rounded-[22px] border border-white/15 bg-white/[0.06] p-5 tablet:p-6">
-        <p class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-cyan">Price by plan</p>
-        <ul class="mt-4 divide-y divide-white/10">
-          {ob.planRates.map((r) => (
-            <li class="flex items-center justify-between gap-4 py-3">
-              <div>
-                <p class="font-display text-[15.5px] font-semibold text-white">{r.plan}</p>
-                <p class="text-[12.5px] text-brand-100/70">{r.limit}</p>
-              </div>
-              <span class="font-mono text-[14px] font-semibold text-cyan">{r.price}</span>
-            </li>
-          ))}
-        </ul>
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-4 text-[12.5px]">
-          <span class="text-brand-100/75">{ob.footnote}</span>
-          <a href={ob.linkHref} class="font-medium text-cyan underline underline-offset-4 hover:text-white">
-            {ob.linkLabel} →
-          </a>
-        </div>
+    <!-- Plan callout & billing notes -->
+    <div class="reveal mt-8 rounded-[26px] border border-brand/15 bg-[#eef5ff] p-6 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.08)] tablet:p-8">
+      <div class="flex flex-col justify-between gap-4 border-b border-line pb-6 md:flex-row md:items-center">
+        <p data-f="callout" class="text-[16px] font-semibold text-ink">{notes.callout(discount, trialDays)}</p>
+        <a
+          href={notes.ctaHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-brand px-6 text-[14px] font-semibold text-white shadow-brand transition-colors hover:bg-[#1f4fb5]"
+        >
+          {notes.ctaLabel}
+        </a>
       </div>
+      <ul class="mt-5 grid gap-3 text-[13.5px] leading-[21px] text-slate md:grid-cols-2">
+        {notes.bullets.map((b) => (
+          <li class="flex items-start gap-2.5">
+            <span class="mt-2 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>
     </div>
-  </section>
-
-  <!-- Plan Callout & Billing Notes -->
-  <div class="reveal mt-8 rounded-[26px] border border-brand/15 bg-[#eef5ff] p-6 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.08)] tablet:p-8">
-    <div class="flex flex-col justify-between gap-4 border-b border-line pb-6 md:flex-row md:items-center">
-      <p class="text-[16px] font-semibold text-ink">{notes.callout}</p>
-      <a
-        href={notes.ctaHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-brand px-6 text-[14px] font-semibold text-white shadow-brand transition-colors hover:bg-[#1f4fb5]"
-      >
-        {notes.ctaLabel}
-      </a>
-    </div>
-    <ul class="mt-5 grid gap-3 text-[13.5px] leading-[21px] text-slate md:grid-cols-2">
-      {notes.bullets.map((b) => (
-        <li class="flex items-start gap-2.5">
-          <span class="mt-2 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
-          <span>{b}</span>
-        </li>
-      ))}
-    </ul>
   </div>
 </PageSection>
 
-<!-- Chapter 2: Full Feature & Limit Comparison Matrix -->
+<!-- Chapter 2: Full feature & limit comparison matrix -->
 <PageSection id="compare-plans" tone="white">
   <SectionHead
     eyebrow="Compare all plans"
@@ -331,22 +279,21 @@ import {
   />
 
   <div class="mt-10 overflow-x-auto rounded-[24px] border border-line bg-white shadow-[0_12px_36px_-24px_rgba(10,37,64,0.14)]">
-    <table class="w-full min-w-[520px] border-collapse text-left text-[12.5px] sm:min-w-[680px] sm:text-[13.5px]">
+    <table data-matrix data-popular-col={popularIdx} class="w-full min-w-[520px] border-collapse text-left text-[12.5px] sm:min-w-[680px] sm:text-[13.5px]">
       <thead>
-        <tr class="border-b border-line bg-[#f8fafc] text-ink">
+        <tr data-matrix-head class="border-b border-line bg-[#f8fafc] text-ink">
           <th scope="col" class="w-[122px] py-3 px-3 font-semibold sm:w-[32%] sm:py-4 sm:px-5">Feature / Limit</th>
-          <th scope="col" class="py-3 px-2.5 font-semibold text-center sm:py-4 sm:px-4">Solo</th>
-          <th scope="col" class="py-3 px-2.5 font-semibold text-center text-brand sm:py-4 sm:px-4">Silver</th>
-          <th scope="col" class="py-3 px-2.5 font-semibold text-center sm:py-4 sm:px-4">Starter</th>
-          <th scope="col" class="py-3 px-2.5 font-semibold text-center sm:py-4 sm:px-4">Enterprise</th>
+          {plans.map((p) => (
+            <th scope="col" class:list={["py-3 px-2.5 text-center font-semibold sm:py-4 sm:px-4", p.popular && "text-brand"]}>{p.name}</th>
+          ))}
         </tr>
       </thead>
-      <tbody class="divide-y divide-line">
+      <tbody data-matrix-body class="divide-y divide-line">
         {
           matrix.map((grp) => (
             <>
               <tr class="bg-page/75">
-                <th colspan="5" scope="colgroup" class="py-2.5 px-3 font-mono text-[11px] font-semibold uppercase tracking-[0.11em] text-brand sm:px-5">
+                <th colspan={plans.length + 1} scope="colgroup" class="py-2.5 px-3 font-mono text-[11px] font-semibold uppercase tracking-[0.11em] text-brand sm:px-5">
                   {grp.group}
                 </th>
               </tr>
@@ -361,8 +308,8 @@ import {
                           ? "font-semibold text-emerald-700"
                           : val === "—"
                             ? "text-muted/60"
-                            : colIdx === 1
-                              ? "font-medium text-ink bg-brand-50/35"
+                            : colIdx === popularIdx
+                              ? "bg-brand-50/35 font-medium text-ink"
                               : "text-slate",
                       ]}
                     >
@@ -391,21 +338,145 @@ import {
 </PageSection>
 
 <script>
-  const root = document.querySelector("[data-pricing-toggle]");
-  const grid = document.querySelector("[data-plans-grid]");
-  if (root && grid) {
-    const btns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-bill-btn]"));
-    const monthlyEls = Array.from(grid.querySelectorAll<HTMLElement>("[data-price-monthly]"));
-    const yearlyEls = Array.from(grid.querySelectorAll<HTMLElement>("[data-price-yearly]"));
+  import { buildPricing, fetchPricingSource, type PricingModel } from "@/lib/aptacall-api";
 
-    btns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const mode = btn.dataset.billBtn;
-        const isYearly = mode === "yearly";
-        btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        monthlyEls.forEach((el) => el.toggleAttribute("hidden", isYearly));
-        yearlyEls.forEach((el) => el.toggleAttribute("hidden", !isYearly));
+  const root = document.querySelector<HTMLElement>("[data-pricing-root]");
+  const grid = root?.querySelector<HTMLElement>("[data-plans-grid]");
+  const btns = Array.from(root?.querySelectorAll<HTMLButtonElement>("[data-bill-btn]") ?? []);
+  let yearly = false;
+
+  const applyMode = () => {
+    btns.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.billBtn === "yearly") === yearly)));
+    grid?.querySelectorAll<HTMLElement>("[data-price-monthly]").forEach((el) => (el.hidden = yearly));
+    grid?.querySelectorAll<HTMLElement>("[data-price-yearly]").forEach((el) => (el.hidden = !yearly));
+  };
+  btns.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      yearly = btn.dataset.billBtn === "yearly";
+      applyMode();
+    }),
+  );
+
+  const setText = (scope: ParentNode, key: string, text: string) => {
+    scope.querySelectorAll<HTMLElement>(`[data-f="${key}"]`).forEach((el) => (el.textContent = text));
+  };
+  const setHidden = (scope: ParentNode, key: string, hidden: boolean) => {
+    scope.querySelectorAll<HTMLElement>(`[data-f="${key}"]`).forEach((el) => (el.hidden = hidden));
+  };
+
+  /** Rebuild a list from its first item, filling [data-t] slots. */
+  function fillList<T>(list: HTMLElement | null, items: T[], fill: (li: HTMLElement, item: T) => void) {
+    const tpl = list?.firstElementChild as HTMLElement | null;
+    if (!list || !tpl) return;
+    list.replaceChildren(
+      ...items.map((item) => {
+        const li = tpl.cloneNode(true) as HTMLElement;
+        fill(li, item);
+        return li;
+      }),
+    );
+  }
+
+  function render(m: PricingModel) {
+    if (!root || !grid) return;
+    const tpl = grid.querySelector<HTMLElement>("[data-plan]");
+    if (!tpl) return;
+
+    setText(root, "discountBadge", `Save ${m.discount}%`);
+    setHidden(root, "discountBadge", !m.discount);
+    setText(root, "callout", `${m.discount ? `Annual billing saves ${m.discount}%. ` : ""}Start with a ${m.trialDays}-day free trial; no credit card required.`);
+
+    const existing = new Map(Array.from(grid.querySelectorAll<HTMLElement>("[data-plan]")).map((el) => [el.dataset.plan, el]));
+    const cards = m.plans.map((p) => {
+      const card = existing.get(p.id) ?? (tpl.cloneNode(true) as HTMLElement);
+      card.dataset.plan = p.id;
+      card.dataset.popular = String(p.popular);
+      card.classList.add("is-in"); // clones skip the scroll reveal
+      setText(card, "name", p.name);
+      setText(card, "desc", p.desc);
+      setText(card, "monthlyPrice", p.monthlyPrice);
+      setHidden(card, "monthlyUnit", p.monthlyPrice === "Custom");
+      setText(card, "yearlyTotal", p.yearlyTotal);
+      setHidden(card, "yearlyUnit", p.yearlyTotal === "Custom");
+      setText(card, "yearlyStruck", p.yearlyStruck);
+      setText(card, "yearlyMonthlyEq", p.yearlyMonthlyEq);
+      setText(card, "discountPct", String(m.discount));
+      setHidden(card, "yearlyNote", !p.yearlyStruck);
+      setText(card, "trialLabel", p.trialLabel);
+      setText(card, "conversations", p.conversations);
+      setText(card, "overage", p.overage);
+      setText(card, "outboundNote", p.outboundNote);
+      const cta = card.querySelector<HTMLAnchorElement>('[data-f="cta"]');
+      if (cta) {
+        cta.href = p.ctaHref;
+        cta.textContent = p.ctaLabel;
+      }
+      fillList(card.querySelector('[data-list="channels"]'), p.channels, (li, c) => {
+        li.dataset.included = String(c.included);
+        li.setAttribute("aria-label", c.included ? c.label : `${c.label}, not included`);
+        li.querySelector("[data-t]")!.textContent = c.label;
+      });
+      fillList(card.querySelector('[data-list="features"]'), p.features, (li, f) => {
+        li.querySelector("[data-t]")!.textContent = f;
+      });
+      return card;
+    });
+    grid.replaceChildren(...cards);
+    applyMode();
+
+    fillList(root.querySelector('[data-list="outbound"]'), m.outboundRates, (li, r) => {
+      li.querySelector('[data-t="plan"]')!.textContent = r.plan;
+      li.querySelector('[data-t="limit"]')!.textContent = r.limit;
+      li.querySelector('[data-t="price"]')!.textContent = r.price;
+    });
+
+    renderMatrix(m);
+  }
+
+  function renderMatrix(m: PricingModel) {
+    const head = document.querySelector<HTMLElement>("[data-matrix-head]");
+    const body = document.querySelector<HTMLElement>("[data-matrix-body]");
+    if (!head || !body) return;
+    const pop = m.plans.findIndex((p) => p.popular);
+    const el = (tag: string, cls: string, text = "") => {
+      const n = document.createElement(tag);
+      n.className = cls;
+      n.textContent = text;
+      return n;
+    };
+    const first = head.firstElementChild!;
+    head.replaceChildren(
+      first,
+      ...m.plans.map((p, i) => {
+        const th = el("th", `py-3 px-2.5 text-center font-semibold sm:py-4 sm:px-4${i === pop ? " text-brand" : ""}`, p.name);
+        th.setAttribute("scope", "col");
+        return th;
+      }),
+    );
+    const rows: HTMLElement[] = [];
+    m.matrix.forEach((grp) => {
+      const tr = el("tr", "bg-page/75");
+      const th = el("th", "py-2.5 px-3 font-mono text-[11px] font-semibold uppercase tracking-[0.11em] text-brand sm:px-5", grp.group);
+      th.setAttribute("colspan", String(m.plans.length + 1));
+      th.setAttribute("scope", "colgroup");
+      tr.append(th);
+      rows.push(tr);
+      grp.rows.forEach((row) => {
+        const r = el("tr", "hover:bg-[#f8fafc]/70");
+        r.append(el("td", "py-2.5 px-3 font-medium text-ink sm:py-3 sm:px-5", row.label));
+        row.values.forEach((v, i) => {
+          const tone =
+            v === "✓" ? "font-semibold text-emerald-700" : v === "—" ? "text-muted/60" : i === pop ? "bg-brand-50/35 font-medium text-ink" : "text-slate";
+          r.append(el("td", `py-2.5 px-2.5 text-center sm:py-3 sm:px-4 ${tone}`, v));
+        });
+        rows.push(r);
       });
     });
+    body.replaceChildren(...rows);
   }
+
+  // Refresh from the API; the built page stays as-is if the request fails.
+  fetchPricingSource().then((src) => {
+    if (src) render(buildPricing(src.plans, src.settings));
+  });
 </script>

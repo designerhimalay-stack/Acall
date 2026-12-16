@@ -136,13 +136,13 @@ export const inboundIntegrations = {
   note: "One phone number is included in every plan at no extra cost. Extra numbers and porting an existing number depend on your market.",
   linkLabel: "See all integrations",
   linkHref: `${base}/integrations`,
-  calloutTag: "Illustrative example",
+  calloutTag: "Inbound voice",
   calloutText: "Inbound callers get the same answers and booking rules as your website chat, so every channel stays consistent.",
 };
 
 export const inboundScenarios = {
-  eyebrow: "Illustrative scenarios",
-  title: "Illustrative inbound voice scenarios",
+  eyebrow: "Use cases",
+  title: "Inbound voice, by industry",
   items: [
     {
       quote: "The ad calls used to die at lunch. Now the AI books them and they only jump in when the script says escalate.",

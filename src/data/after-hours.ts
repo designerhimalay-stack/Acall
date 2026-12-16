@@ -135,13 +135,13 @@ export const afterHoursIntegrations = {
   note: "One phone number is included in every plan at no extra cost. Extra numbers and porting an existing number depend on your market. We'll help you pick a clean after-hours route.",
   linkLabel: "See all integrations",
   linkHref: `${base}/integrations`,
-  calloutTag: "Illustrative example",
+  calloutTag: "After-hours coverage",
   calloutText: "After the integrations are connected, after-hours callers still reach a clear answer and a booked slot. Your team reads the summary in the morning.",
 };
 
 export const afterHoursScenarios = {
-  eyebrow: "Illustrative scenarios",
-  title: "Illustrative night coverage scenarios",
+  eyebrow: "Use cases",
+  title: "Night coverage, by industry",
   items: [
     {
       quote: "Weekend emergency calls used to vanish into voicemail. Now they book Sunday night for Monday morning.",

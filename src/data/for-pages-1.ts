@@ -31,7 +31,7 @@ const name = brand.name;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const sharedLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
   integrations: `${base}/integrations`,
@@ -131,7 +131,7 @@ export const clinicsPageConfig: BusinessPageConfig = {
       image: clinicsStage,
       alt: "Healthcare provider consulting warmly with a patient in an exam room",
       objectPosition: "object-[50%_20%]",
-      eyebrow: "Illustrative example",
+      eyebrow: "Family clinic · Lunch break",
       badge: "Lunch-break booking",
       text: `A parent calls a family clinic during the lunch break. ${name} books a sick visit for the afternoon and the staff see it when they get back.`,
       flip: true,
@@ -248,7 +248,7 @@ export const clinicsPageConfig: BusinessPageConfig = {
     ],
   },
   scenarios: {
-    eyebrow: "Illustrative scenarios",
+    eyebrow: "Use cases",
     titleBefore: "How clinics",
     titleAccent: `use ${name}.`,
     items: [
@@ -371,7 +371,7 @@ export const vetPageConfig: BusinessPageConfig = {
       image: vetStage,
       alt: "Pet owner smiling holding his dog outside a veterinary clinic",
       objectPosition: "object-[50%_22%]",
-      eyebrow: "Illustrative example",
+      eyebrow: "Veterinary clinic · 11:00 PM",
       badge: "11 PM urgent handoff",
       text: `A dog owner calls at 11 PM, worried. ${name} takes the details and hands the call to the on-call team right away, with no medical advice from the AI.`,
       flip: true,
@@ -610,7 +610,7 @@ export const dentistsPageConfig: BusinessPageConfig = {
       image: dentistStage,
       alt: "Dentist speaking with a smiling patient in a sunlit dental treatment room",
       objectPosition: "object-[50%_18%]",
-      eyebrow: "Illustrative example",
+      eyebrow: "Dental practice · Saturday morning",
       badge: "Saturday cleaning booked",
       text: `A new patient calls on Saturday morning. ${name} books a cleaning and exam for Tuesday, and the front desk starts the week with a fuller schedule.`,
       flip: true,
@@ -726,7 +726,7 @@ export const dentistsPageConfig: BusinessPageConfig = {
     ],
   },
   scenarios: {
-    eyebrow: "Illustrative scenarios",
+    eyebrow: "Use cases",
     titleBefore: "How dental practices",
     titleAccent: `use ${name}.`,
     items: [
@@ -849,7 +849,7 @@ export const lawFirmsPageConfig: BusinessPageConfig = {
       image: lawStage,
       alt: "Attorney reviewing signed consultation intake notes warmly across office desk",
       objectPosition: "object-[50%_18%]",
-      eyebrow: "Illustrative example",
+      eyebrow: "Personal injury firm · 8:00 PM",
       badge: "8 PM intake captured",
       text: `A potential client calls after an accident at 8 PM. ${name} captures the intake details, with no legal advice, and books a consultation for the morning.`,
       flip: true,
@@ -965,7 +965,7 @@ export const lawFirmsPageConfig: BusinessPageConfig = {
     ],
   },
   scenarios: {
-    eyebrow: "Illustrative scenarios",
+    eyebrow: "Use cases",
     titleBefore: "How firms keep intake",
     titleAccent: "running 24/7.",
     items: [

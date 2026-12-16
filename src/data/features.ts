@@ -3,6 +3,7 @@
 // "re crawl" -> "re-crawl"). Text that appears only inside product visuals is marked.
 
 import { brand } from "./brand";
+import { nav } from "./nav";
 
 const name = brand.name;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -14,12 +15,12 @@ export const featuresMeta = {
 };
 
 export const featureLinks = {
-  trial: "#start",
-  demo: "#demo",
+  trial: `${base}/pricing`,
+  demo: nav.demo.href,
   liveAi: "#call-me",
-  pricing: `${base}/#pricing`,
-  outbound: "#outbound-detail",
-  integrations: `${base}/#integrations`,
+  pricing: `${base}/pricing`,
+  outbound: `${base}/ai-outbound-calling`,
+  integrations: `${base}/integrations`,
 };
 
 export const featuresHero = {

@@ -11,10 +11,10 @@ export const qualifyMeta = {
 };
 
 export const qualifyLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   outbound: `${base}/ai-outbound-calling`,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
 };
 
 export const qualifyHero = {
@@ -150,7 +150,7 @@ export const qualifyWorkflow = {
     },
   ],
   illustrativeExample: {
-    label: "Illustrative example",
+    label: "Real estate team · Buyer inquiry",
     body: `A couple asks a real estate team about 3-bedroom homes near a school district; ${name} asks budget, timeline, and area, then books a showing with the neighborhood agent.`,
   },
 };
@@ -206,7 +206,7 @@ export const qualifyGuides = [
   { label: "AI Receptionist", href: `${base}/ai-receptionist` },
   { label: "AI Appointment Booking", href: `${base}/ai-appointment-booking` },
   { label: "AI Outbound Calling", href: `${base}/ai-outbound-calling` },
-  { label: "Integrations", href: `${base}/#integrations` },
+  { label: "Integrations", href: `${base}/integrations` },
   { label: "Real Estate Agents", href: `${base}/for/real-estate-agents` },
 ];
 

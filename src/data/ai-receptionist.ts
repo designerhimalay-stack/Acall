@@ -11,14 +11,14 @@ export const receptionistMeta = {
 };
 
 export const receptionistLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   pricing: `${base}/pricing`,
   features: `${base}/features`,
   demo: nav.demo.href,
   callMe: "#call-me",
   booking: `${base}/ai-appointment-booking`,
   qualification: `${base}/ai-lead-qualification`,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
 };
 
 export const receptionistHero = {
@@ -144,7 +144,7 @@ export const howItWorks = {
   ctaPrimary: "Start free trial",
   ctaSecondary: "See features",
   illustrativeExample: {
-    label: "Illustrative example",
+    label: "Busy practice · Two lines at once",
     body: `The front desk coordinator at a busy practice is checking in a patient when two lines ring. ${name} answers both, books one caller and schedules a callback for the other, and she never has to say please hold.`,
     lines: [
       { line: "Line 1", caller: "New patient · Cleaning", result: "Booked Thu 10:00 AM" },
@@ -287,10 +287,10 @@ export const receptionistIntegrations = {
 };
 
 export const receptionistScenarios = {
-  eyebrow: "Illustrative scenarios",
+  eyebrow: "Use cases",
   titleBefore: "How businesses use",
   titleAccent: `${name}.`,
-  lead: "Composite front-desk workflows built for teams that can't afford missed first contact.",
+  lead: "Front-desk workflows for teams that can't afford missed first contact.",
   items: [
     {
       cite: "Multi-chair salon · daytime overflow",

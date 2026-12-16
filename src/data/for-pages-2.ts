@@ -31,7 +31,7 @@ const name = brand.name;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const sharedLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
   integrations: `${base}/integrations`,
@@ -131,7 +131,7 @@ export const homeServicesPageConfig: BusinessPageConfig = {
       image: hsDispatchHuman,
       alt: "Homeowner speaking by phone at home to book a residential service visit",
       objectPosition: "object-[50%_18%]",
-      eyebrow: "Illustrative example",
+      eyebrow: "HVAC company · On a roof",
       badge: "Roof call captured",
       text: `An HVAC owner is on a roof when a no-heat call comes in. ${name} books the visit with the address and the problem, and the owner finishes the job without picking up.`,
       flip: true,
@@ -248,7 +248,7 @@ export const homeServicesPageConfig: BusinessPageConfig = {
     ],
   },
   scenarios: {
-    eyebrow: "Illustrative scenarios",
+    eyebrow: "Use cases",
     titleBefore: "What owner-managed shops",
     titleAccent: "use it for.",
     items: [
@@ -378,7 +378,7 @@ export const realEstatePageConfig: BusinessPageConfig = {
       image: reCafe,
       alt: "Real estate agent smiling at table while booking details sync between client meetings",
       objectPosition: "object-[50%_18%]",
-      eyebrow: "Illustrative example",
+      eyebrow: "Buyer's agent · At a closing",
       badge: "Mid-closing save",
       text: `A buyer texts about a listing while the agent is at a closing. ${name} answers, asks the basics and books a showing for that evening.`,
       flip: true,
@@ -494,9 +494,9 @@ export const realEstatePageConfig: BusinessPageConfig = {
     ],
   },
   scenarios: {
-    eyebrow: "Illustrative scenarios",
-    titleBefore: "Illustrative",
-    titleAccent: "agent scenarios",
+    eyebrow: "Use cases",
+    titleBefore: "How agents",
+    titleAccent: `use ${name}.`,
     items: [
       {
         quote: "Speed-to-lead is everything. Now every inquiry gets an instant reply and a booked showing, staff stopped losing buyers to whoever called back first.",
@@ -617,7 +617,7 @@ export const salonsSpasPageConfig: BusinessPageConfig = {
       image: salonTablet,
       alt: "Stylist checking updated appointment slot on tablet without leaving station",
       objectPosition: "object-[50%_18%]",
-      eyebrow: "Illustrative example",
+      eyebrow: "Hair salon · Mid-color",
       badge: "Mid-color booking",
       text: `A stylist is mid-color when the phone rings. ${name} books the caller with the right stylist and service, and nobody has to step away from the chair.`,
       flip: true,
@@ -734,7 +734,7 @@ export const salonsSpasPageConfig: BusinessPageConfig = {
     ],
   },
   scenarios: {
-    eyebrow: "Illustrative scenarios",
+    eyebrow: "Use cases",
     titleBefore: "How salons and spas",
     titleAccent: `use ${name}.`,
     items: [
@@ -856,7 +856,7 @@ export const yogaStudiosPageConfig: BusinessPageConfig = {
       image: yogaClass,
       alt: "Yoga instructor guiding a calm evening studio class while AI answers phones",
       objectPosition: "object-[50%_18%]",
-      eyebrow: "Illustrative example",
+      eyebrow: "Yoga studio · 10:00 PM",
       badge: "10 PM intro class booked",
       text: `A new student asks about beginner classes at 10 PM. ${name} answers and books her into Saturday's intro session.`,
       flip: true,
@@ -973,7 +973,7 @@ export const yogaStudiosPageConfig: BusinessPageConfig = {
     ],
   },
   scenarios: {
-    eyebrow: "Illustrative scenarios",
+    eyebrow: "Use cases",
     titleBefore: "How studios",
     titleAccent: `use ${name}.`,
     items: [

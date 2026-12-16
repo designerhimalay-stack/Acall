@@ -15,8 +15,10 @@ import { nav, mobileBusinessTypes, type NavItem } from "@/data/nav";
 
 interface Props {
   current?: string;
+  /** Start in the light look (pages with no dark hero, e.g. /pricing). */
+  theme?: "glass" | "light";
 }
-const { current } = Astro.props;
+const { current, theme = "glass" } = Astro.props;
 
 const linkCls = [
   "relative block text-[15px] leading-[18px] font-medium tracking-[-0.075px] whitespace-pre text-brand-100 transition-colors duration-200 ease-smooth hover:text-white motion-reduce:transition-none",
@@ -44,7 +46,7 @@ const menuIcons: Record<string, { svg: string; tone: string }> = {
 
 <div
   data-nav
-  data-theme="glass"
+  data-theme={theme}
   class="group/nav pointer-events-none fixed inset-x-0 top-0 z-30 tablet:h-[76px]"
 >
   <nav
@@ -124,8 +126,8 @@ const menuIcons: Record<string, { svg: string; tone: string }> = {
                             href={l.href}
                             aria-current={l.key === current ? "page" : undefined}
                             class:list={[
-                              "group/item flex items-start gap-3 rounded-[14px] px-3 transition-colors duration-200 hover:bg-surface aria-[current=page]:bg-brand-50/75",
-                              l.subtitle ? "py-2.5" : "items-center py-[10px]",
+                              "group/item flex gap-3 rounded-[14px] px-3 transition-colors duration-200 hover:bg-surface aria-[current=page]:bg-brand-50/75",
+                              l.subtitle ? "items-start py-2.5" : "items-center py-[10px]",
                             ]}
                           >
                             {menuIcons[l.key] ? (

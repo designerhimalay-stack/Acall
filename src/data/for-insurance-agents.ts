@@ -11,10 +11,10 @@ export const insuranceMeta = {
 };
 
 export const insuranceLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
   pricing: `${base}/pricing`,
 };
 
@@ -118,7 +118,7 @@ export const insuranceWorkflow = {
     },
   ],
   illustrativeExample: {
-    eyebrow: "Illustrative example",
+    eyebrow: "Insurance agency · Sunday quote",
     text: `A driver calls for a quote on Sunday. ${name} gathers the coverage details and books a quote call for Monday.`,
     alt: "Front desk receptionist helping a visitor at the counter",
     badge: "Sunday quote request -> Monday 9:30 AM call",
@@ -193,9 +193,9 @@ export const insuranceIntegrations = {
 };
 
 export const insuranceScenarios = {
-  eyebrow: "Illustrative scenarios",
-  titleBefore: "Illustrative agent",
-  titleAccent: "scenarios",
+  eyebrow: "Use cases",
+  titleBefore: "How agencies",
+  titleAccent: `use ${name}.`,
   items: [
     {
       quote: "Prospects used to call us and two competitors. Now they answer first every time and book the quote, their bind rate on new leads jumped.",

@@ -58,7 +58,7 @@ export const whatsappUseCases = {
     },
   ],
   scenario: {
-    tag: "Illustrative scenario",
+    tag: "After-hours WhatsApp",
     headline: "10:15 PM WhatsApp inquiry → confirmed 11:00 AM appointment",
     body: "After-hours WhatsApp messages still get a clear answer and a booked time, without a staff member watching the phone.",
     thread: [

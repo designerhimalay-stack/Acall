@@ -18,7 +18,7 @@ const { id, tone = "page", labelledby, class: className = "", innerClass = "" } 
   id={id}
   aria-labelledby={labelledby ?? `${id}-title`}
   class:list={[
-    "relative scroll-mt-[140px] px-4 py-16 tablet:scroll-mt-[150px] tablet:px-8 tablet:py-24",
+    "relative scroll-mt-[140px] px-4 py-12 tablet:scroll-mt-[150px] tablet:px-8 tablet:py-20",
     tone === "white" && "mx-2 rounded-[32px] bg-white tablet:mx-4 tablet:rounded-[48px]",
     tone === "night" && "mx-2 overflow-clip rounded-[32px] bg-night tablet:mx-4 tablet:rounded-[48px]",
     className,

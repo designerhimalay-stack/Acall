@@ -33,7 +33,7 @@ const chevron = (dir: "left" | "right") =>
   dir === "left" ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6";
 ---
 
-<section id="scenarios" class="px-3 py-24 tablet:px-8 tablet:py-32" aria-labelledby="scenarios-title">
+<section id="scenarios" class="px-3 py-14 tablet:px-8 tablet:py-20" aria-labelledby="scenarios-title">
   <div
     class="mx-auto max-w-[1376px] overflow-hidden rounded-[24px] bg-white px-5 py-10 tablet:px-12 tablet:py-12 desktop:px-14 desktop:py-14"
     data-scn
@@ -86,7 +86,7 @@ const chevron = (dir: "left" | "right") =>
       tabindex="0"
     >
       {
-        scenarios.items.map((quote, i) => (
+        scenarios.items.map(({ quote, name }, i) => (
           <li
             class:list={["scn-card flex min-h-[340px] w-[78vw] max-w-[420px] md:min-h-[380px] shrink-0 snap-start flex-col rounded-[20px] p-6 tablet:w-[560px] tablet:max-w-none tablet:p-8", i < 3 && "reveal"]}
             style={`background:${tints[i % tints.length]};--reveal-delay:${80 + i * 70}ms`}
@@ -108,7 +108,7 @@ const chevron = (dir: "left" | "right") =>
                 style={`object-position:${media[i].pos}`}
               />
               <span class="min-w-0">
-                <span class="block text-[15px] leading-[20px] font-medium text-ink">{scenarios.tag}</span>
+                <span class="block text-[15px] leading-[20px] font-medium text-ink">{name}</span>
                 <span class="mt-0.5 block text-[13px] leading-[18px] text-muted">{media[i].label}</span>
               </span>
             </div>

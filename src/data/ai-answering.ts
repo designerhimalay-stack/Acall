@@ -11,7 +11,7 @@ export const answeringMeta = {
 };
 
 export const answeringLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   pricing: `${base}/pricing`,
 };
@@ -152,7 +152,7 @@ export const answeringWorkflow = {
     },
   ],
   illustrativeExample: {
-    label: "Illustrative example · 8:00 AM",
+    label: "Law firm · 8:00 AM",
     body: "A law firm partner no longer checks voicemail nightly; intake calls after 6 PM are answered, details are captured, and summaries are waiting at 8 AM.",
   },
 };

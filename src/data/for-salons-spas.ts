@@ -11,10 +11,10 @@ export const salonsMeta = {
 };
 
 export const salonsLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
   pricing: `${base}/pricing`,
 };
 
@@ -88,7 +88,7 @@ export const salonsWorkflow = {
     },
   ],
   illustrativeExample: {
-    eyebrow: "Illustrative example",
+    eyebrow: "Hair salon · Mid-color",
     text: `A stylist is mid-color when the phone rings. ${name} books the caller with the right stylist and service, and nobody has to step away from the chair.`,
     alt: "Owner checking bookings on a tablet at the counter",
     badge: "Stylist stays in the chair",
@@ -206,7 +206,7 @@ export const salonsIntegrations = {
 };
 
 export const salonsScenarios = {
-  eyebrow: "Illustrative scenarios",
+  eyebrow: "Use cases",
   titleBefore: "How salons and spas",
   titleAccent: `use ${name}.`,
   items: [

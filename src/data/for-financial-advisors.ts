@@ -11,10 +11,10 @@ export const financialMeta = {
 };
 
 export const financialLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
   pricing: `${base}/pricing`,
 };
 
@@ -92,7 +92,7 @@ export const financialWorkflow = {
     },
   ],
   illustrativeExample: {
-    eyebrow: "Illustrative example",
+    eyebrow: "Advisory practice · Between meetings",
     text: `A prospect calls between meetings. ${name} collects what they need help with and books an intro call, so the advisor's first conversation is useful.`,
     alt: "Small team meeting around laptops in an office",
     tags: ["Goals & assets captured", "Intro call booked"],
@@ -190,9 +190,9 @@ export const financialIntegrations = {
 };
 
 export const financialScenarios = {
-  eyebrow: "Illustrative scenarios",
-  titleBefore: "What advisors",
-  titleAccent: "are saying.",
+  eyebrow: "Use cases",
+  titleBefore: "How advisors",
+  titleAccent: `use ${name}.`,
   items: [
     {
       quote: "It screens prospects against their minimums before they ever hit their calendar. My discovery meetings are now almost all qualified-fit prospects.",

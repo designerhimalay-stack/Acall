@@ -11,7 +11,7 @@ export const outboundMeta = {
 };
 
 export const outboundLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   pricing: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
@@ -145,7 +145,7 @@ export const outboundWorkflow = {
     },
   ],
   illustrativeExample: {
-    label: "Illustrative example",
+    label: "Family clinic · Annual reminders",
     body: "A clinic office manager uploads patients who asked for annual reminders; a text goes out first, an AI call follows 3 days later for anyone who has not booked, freeing her Friday afternoon.",
   },
 };

@@ -11,10 +11,10 @@ export const homeServicesMeta = {
 };
 
 export const homeServicesLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: `${nav.demo.href}?ab_demo_page=%2Ffor%2Fhome-services`,
   features: `${base}/features`,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
   pricing: `${base}/pricing`,
 };
 
@@ -37,7 +37,7 @@ export const homeServicesHero = {
     trial: "Start free trial",
   },
   callMeTitle: "Try how it sounds yourself. Enter your number for a live call:",
-  videoLabel: "Illustrative story: a homeowner calling an after-hours dispatch line from indoors",
+  videoLabel: "A homeowner calling an after-hours dispatch line from indoors",
   videoBadge: "Emergency slot booked · Crew notified",
 };
 
@@ -65,13 +65,13 @@ export const homeServicesWorkflow = {
   ],
   illustrativeExamples: [
     {
-      eyebrow: "Illustrative example · HVAC",
+      eyebrow: "HVAC company · On a roof",
       badge: "Roof job undisturbed",
       text: `An HVAC owner is on a roof when a no-heat call comes in. ${name} books the visit with the address and the problem, and the owner finishes the job without picking up.`,
       alt: "Businesswoman on the phone holding a laptop",
     },
     {
-      eyebrow: "Illustrative example · Plumbing",
+      eyebrow: "Plumbing dispatch · Between jobs",
       badge: "Crew texted summary",
       text: `A plumbing dispatcher is between jobs when an emergency leak call comes in. ${name} captures the address and urgency, books the next open slot, and texts your crew the summary.`,
       alt: "Service professional on the phone while reviewing a job",
@@ -185,7 +185,7 @@ export const homeServicesIntegrations = {
 };
 
 export const homeServicesScenarios = {
-  eyebrow: "Illustrative scenarios",
+  eyebrow: "Use cases",
   titleBefore: "What owner-managed shops",
   titleAccent: "use it for.",
   items: [

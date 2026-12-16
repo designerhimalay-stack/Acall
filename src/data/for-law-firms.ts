@@ -11,10 +11,10 @@ export const lawMeta = {
 };
 
 export const lawLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
 };
 
 export const lawHero = {
@@ -107,7 +107,7 @@ export const lawWorkflow = {
     },
   ],
   illustrativeExample: {
-    label: "Illustrative example · 8:00 PM",
+    label: "Personal injury firm · 8:00 PM",
     body: `A potential client calls after an accident at 8 PM; ${name} captures intake details with no legal advice and books a morning consultation.`,
   },
   actionSection: {

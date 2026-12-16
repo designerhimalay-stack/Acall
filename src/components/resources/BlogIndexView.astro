@@ -10,14 +10,18 @@ import { Image } from "astro:assets";
 import PageHero from "@/components/page/PageHero.astro";
 import HeroMediaCard from "@/components/page/HeroMediaCard.astro";
 import PageSection from "@/components/page/PageSection.astro";
-import { blogHeader as h, blogCategories, blogPosts, topReads, type BlogCategory } from "@/data/blogs";
+import BlogCover from "@/components/resources/BlogCover.astro";
+import { blogHeader as h, type BlogCategory } from "@/data/blogs";
 import { blogIndexHeroMedia, getBlogMedia } from "@/data/blog-media";
+import { loadBlog } from "@/lib/blog-source";
 
 interface Props {
   activeCategory?: BlogCategory;
 }
 
 const { activeCategory } = Astro.props;
+const { posts: blogPosts, categories: blogCategories, topReads } = await loadBlog();
+const coverOf = (slug: string) => blogPosts.find((p) => p.slug === slug)?.coverUrl;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const isCategoryView = Boolean(activeCategory);
@@ -32,7 +36,6 @@ for (const post of blogPosts) {
 }
 
 const heroLead = activeCategory?.description ?? h.subtitle;
-const featuredMedia = featuredPost ? getBlogMedia(featuredPost.slug) : undefined;
 const whatsappEmptyMedia = getBlogMedia("automated-appointment-reminder-software-reduces-no-shows");
 ---
 
@@ -185,7 +188,7 @@ const whatsappEmptyMedia = getBlogMedia("automated-appointment-reminder-software
 
   <!-- Featured Post Spotlight Banner -->
   {
-    featuredPost && featuredMedia && (
+    featuredPost && (
       <article
         data-blog-card
         data-search={`${featuredPost.title} ${featuredPost.category} ${featuredPost.excerpt}`.toLowerCase()}
@@ -195,9 +198,10 @@ const whatsappEmptyMedia = getBlogMedia("automated-appointment-reminder-software
           href={featuredPost.href}
           class="relative block aspect-[16/10] overflow-hidden bg-surface lg:aspect-auto lg:min-h-[360px]"
         >
-          <Image
-            src={featuredMedia.image}
-            alt={featuredMedia.alt}
+          <BlogCover
+            slug={featuredPost.slug}
+            coverUrl={featuredPost.coverUrl}
+            title={featuredPost.title}
             widths={[640, 1200]}
             sizes="(min-width: 1024px) 580px, 100vw"
             quality={86}
@@ -241,6 +245,7 @@ const whatsappEmptyMedia = getBlogMedia("automated-appointment-reminder-software
               type="button"
               data-blog-toggle
               aria-expanded="false"
+              hidden={featuredPost.takeaways.length === 0}
               class="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white px-4 text-[13.5px] font-semibold text-ink transition-colors hover:border-brand/40 hover:text-brand"
             >
               <span>Key takeaways</span>
@@ -281,7 +286,6 @@ const whatsappEmptyMedia = getBlogMedia("automated-appointment-reminder-software
         feedPosts.length > 0 ? (
           <div class="mt-5 grid gap-6 sm:grid-cols-2">
             {feedPosts.map((post) => {
-              const media = getBlogMedia(post.slug);
               return (
                 <article
                   data-blog-card
@@ -289,9 +293,10 @@ const whatsappEmptyMedia = getBlogMedia("automated-appointment-reminder-software
                   class="group flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_14px_34px_-26px_rgba(10,37,64,0.16)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[0_22px_46px_-26px_rgba(36,89,201,0.24)]"
                 >
                   <a href={post.href} class="relative block aspect-[16/10] overflow-hidden bg-surface">
-                    <Image
-                      src={media.image}
-                      alt={media.alt}
+                    <BlogCover
+                      slug={post.slug}
+                      coverUrl={post.coverUrl}
+                      title={post.title}
                       widths={[480, 800]}
                       sizes="(min-width: 640px) 420px, 100vw"
                       quality={84}
@@ -327,7 +332,7 @@ const whatsappEmptyMedia = getBlogMedia("automated-appointment-reminder-software
                         </a>
                       </div>
 
-                      <div class="mt-2.5">
+                      <div class="mt-2.5" hidden={post.takeaways.length === 0}>
                         <button
                           type="button"
                           data-blog-toggle
@@ -414,13 +419,13 @@ const whatsappEmptyMedia = getBlogMedia("automated-appointment-reminder-software
         <ol class="mt-5 divide-y divide-white/12">
           {
             topReads.map((tr) => {
-              const thumb = getBlogMedia(tr.slug);
               return (
                 <li class="py-4 first:pt-0 last:pb-0">
                   <a href={`${base}/blogs/${tr.slug}`} class="group flex items-start gap-3">
-                    <Image
-                      src={thumb.image}
-                      alt={thumb.alt}
+                    <BlogCover
+                      slug={tr.slug}
+                      coverUrl={coverOf(tr.slug)}
+                      title={tr.title}
                       widths={[160, 240]}
                       sizes="64px"
                       class="mt-0.5 size-14 shrink-0 rounded-xl border border-white/15 object-cover"

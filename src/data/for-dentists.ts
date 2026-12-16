@@ -11,10 +11,10 @@ export const dentistsMeta = {
 };
 
 export const dentistsLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
   answering: `${base}/ai-answering-service`,
 };
 
@@ -129,7 +129,7 @@ export const dentistsWorkflow = {
     },
   ],
   illustrativeExample: {
-    label: "Illustrative example · Saturday morning",
+    label: "Dental practice · Saturday morning",
     body: `A new patient calls on Saturday morning; ${name} books a cleaning and exam for Tuesday so the front desk starts the week with a fuller schedule.`,
   },
   sampleCall: {
@@ -165,7 +165,7 @@ export const dentistsIntegrations = {
 };
 
 export const dentistsScenarios = {
-  eyebrow: "Illustrative scenarios",
+  eyebrow: "Use cases",
   titleBefore: "How dental practices use",
   titleAccent: `${name}.`,
   items: [

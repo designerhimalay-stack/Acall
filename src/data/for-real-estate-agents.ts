@@ -11,10 +11,10 @@ export const realEstateMeta = {
 };
 
 export const realEstateLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
   pricing: `${base}/pricing`,
   crmGuide: `${base}/knowledge-base`,
 };
@@ -101,7 +101,7 @@ export const realEstateWorkflow = {
     },
   ],
   illustrativeExample: {
-    eyebrow: "Illustrative example",
+    eyebrow: "Buyer's agent · At a closing",
     text: `A buyer texts about a listing while the agent is at a closing. ${name} answers, asks the basics and books a showing for that evening.`,
     alt: "Real estate agent handing keys to a happy buyer",
     badge: "Closing covered · 6:30 PM showing booked",
@@ -228,9 +228,9 @@ export const realEstateIntegrations = {
 };
 
 export const realEstateScenarios = {
-  eyebrow: "Illustrative scenarios",
-  titleBefore: "Illustrative agent",
-  titleAccent: "scenarios",
+  eyebrow: "Use cases",
+  titleBefore: "How agents",
+  titleAccent: `use ${name}.`,
   items: [
     {
       quote: "Speed-to-lead is everything. Now every inquiry gets an instant reply and a booked showing, staff stopped losing buyers to whoever called back first.",

@@ -1,21 +1,15 @@
 ---
 /**
- * Headline screen: the section right after the hero. One full screen of page colour that
- * tucks up under the hero's sky fade (by 110 / 170 / 200px at phone / tablet / desktop)
- * and centres its content in the screen below that. Holds RingCopy
- * ("Any business, always answered.").
+ * Headline band: the section right after the hero. It tucks a little way up into the hero's
+ * sky fade and holds RingCopy ("Any business, always answered.") with compact padding, so
+ * the page moves straight on to the next section instead of spending a full screen here.
  */
 import { brand } from "@/data/brand";
 ---
 
 <section
-  class="relative isolate z-[1] -mt-[110px] overflow-x-clip tablet:-mt-[170px] desktop:-mt-[200px]"
+  class="relative isolate z-[1] -mt-[70px] overflow-x-clip pb-10 tablet:-mt-[100px] tablet:pb-14 desktop:-mt-[110px]"
   aria-label={`${brand.name} headline`}
 >
-  <div class="relative h-[calc(110px+100svh)] tablet:h-[calc(170px+100svh)] desktop:h-[calc(200px+100svh)]">
-    <!-- Content: one screen tall, sitting just under the hero -->
-    <div class="absolute inset-x-0 bottom-0 h-svh">
-      <slot />
-    </div>
-  </div>
+  <slot />
 </section>

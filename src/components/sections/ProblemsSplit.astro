@@ -29,14 +29,14 @@ const phone =
   "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2";
 ---
 
-<section id="problems" aria-labelledby="problems-title" class="px-3 py-24 tablet:px-8 tablet:py-32">
+<section id="problems" aria-labelledby="problems-title" class="px-3 py-14 tablet:px-8 tablet:py-20">
   <div class="mx-auto max-w-[1200px]">
     <SectionHead id="problems-title" eyebrow={problems.eyebrow} title={problems.title} lead={problems.lead} />
 
-    <div class="ps relative mt-14 grid gap-4 md:grid-cols-2" data-ps>
+    <div class="ps relative mt-14 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2" data-ps>
       <!-- Problem -->
       <article
-        class="reveal flex flex-col rounded-[24px] border border-[#f6dede] bg-[linear-gradient(180deg,#fff_0%,#fffafa_100%)] p-7 tablet:p-10"
+        class="reveal flex flex-col rounded-[24px] border border-[#f6dede] bg-[linear-gradient(180deg,#fff_0%,#fffafa_100%)] p-5 min-[380px]:p-7 tablet:p-10"
         style="--reveal-delay:120ms"
       >
         <span class={`${labelCls} self-start border-[#fbd5d5] bg-white text-[#b42318]`}>{problems.problemLabel}</span>
@@ -48,7 +48,7 @@ const phone =
               <span data-count>3</span> missed
             </span>
           </div>
-          <ul class="grid gap-1">
+          <ul class="grid grid-cols-[minmax(0,1fr)] gap-1">
             {
               calls.map((c) => (
                 <li class="ps-row" data-row data-state="lost">
@@ -85,7 +85,7 @@ const phone =
 
       <!-- Solution -->
       <article
-        class="reveal flex flex-col rounded-[24px] border border-[#d9f2e2] bg-[linear-gradient(180deg,#f6fcf8_0%,#eefaf2_100%)] p-7 tablet:p-10"
+        class="reveal flex flex-col rounded-[24px] border border-[#d9f2e2] bg-[linear-gradient(180deg,#f6fcf8_0%,#eefaf2_100%)] p-5 min-[380px]:p-7 tablet:p-10"
         style="--reveal-delay:220ms"
       >
         <span class={`${labelCls} self-start border-[#bfe9cf] bg-white text-[#15803d]`}>{problems.solutionLabel}</span>
@@ -97,7 +97,7 @@ const phone =
               <span data-count>3</span> booked
             </span>
           </div>
-          <ul class="grid gap-1">
+          <ul class="grid grid-cols-[minmax(0,1fr)] gap-1">
             {
               calls.map((c) => (
                 <li class="ps-row" data-row data-state="lost">

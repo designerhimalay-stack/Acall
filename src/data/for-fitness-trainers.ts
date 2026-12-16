@@ -11,10 +11,10 @@ export const fitnessMeta = {
 };
 
 export const fitnessLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
   pricing: `${base}/pricing`,
 };
 
@@ -89,7 +89,7 @@ export const fitnessWorkflow = {
     },
   ],
   illustrativeExample: {
-    eyebrow: "Illustrative example",
+    eyebrow: "Personal trainer · Mid-session",
     text: `A trainer is with a client when a prospect calls. ${name} answers, books a first session and the trainer sees it after the workout.`,
     alt: "Smiling member checking in at the front desk of a fitness studio",
     badge: "Intro session booked between sets",
@@ -208,7 +208,7 @@ export const fitnessIntegrations = {
 };
 
 export const fitnessScenarios = {
-  eyebrow: "Illustrative scenarios",
+  eyebrow: "Use cases",
   titleBefore: "How trainers and studios",
   titleAccent: `use ${name}.`,
   items: [

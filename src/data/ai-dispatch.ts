@@ -11,9 +11,9 @@ export const dispatchMeta = {
 };
 
 export const dispatchLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
 };
 
 export const dispatchHero = {
@@ -141,7 +141,7 @@ export const dispatchWorkflow = {
     },
   ],
   illustrativeExample: {
-    label: "Illustrative example · 7:00 AM",
+    label: "Plumbing company · 7:00 AM",
     body: `A homeowner calls at 7 AM about a leaking water heater; ${name} finds an available water-heater technician, books him for 9:30, sends him the job with the address, and the office manager reads the summary.`,
   },
 };
@@ -198,7 +198,7 @@ export const dispatchGuides = [
   { label: "AI Appointment Booking", href: `${base}/ai-appointment-booking` },
   { label: "Home Services", href: `${base}/for/home-services` },
   { label: "Property Management", href: `${base}/for/property-management` },
-  { label: "Integrations", href: `${base}/#integrations` },
+  { label: "Integrations", href: `${base}/integrations` },
 ];
 
 export const dispatchFaq = {

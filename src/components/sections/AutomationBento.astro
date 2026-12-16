@@ -51,7 +51,7 @@ const windowCls = `relative mx-auto h-[230px] w-full max-w-[340px] overflow-hidd
 const chipCls = "flex h-[30px] items-center gap-1.5 rounded-full border border-line bg-white px-3 text-[11.5px] font-medium text-ink";
 ---
 
-<section id={embedded ? undefined : "automation"} aria-labelledby={embedded ? undefined : "automation-title"} class:list={[!embedded && "px-3 py-24 tablet:px-8 tablet:py-32"]}>
+<section id={embedded ? undefined : "automation"} aria-labelledby={embedded ? undefined : "automation-title"} class:list={[!embedded && "px-3 py-14 tablet:px-8 tablet:py-20"]}>
   <div class:list={["mx-auto max-w-[1200px]", pair && "grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"]}>
     {!embedded && (
       <SectionHead

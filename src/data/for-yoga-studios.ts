@@ -11,10 +11,10 @@ export const yogaMeta = {
 };
 
 export const yogaLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
   pricing: `${base}/pricing`,
 };
 
@@ -92,7 +92,7 @@ export const yogaWorkflow = {
     },
   ],
   illustrativeExample: {
-    eyebrow: "Illustrative example",
+    eyebrow: "Yoga studio · 10:00 PM",
     text: `A new student asks about beginner classes at 10 PM. ${name} answers and books her into Saturday's intro session.`,
     alt: "Smiling woman on the phone after a workout",
     badge: "10 PM inquiry -> Saturday intro booked",
@@ -204,7 +204,7 @@ export const yogaIntegrations = {
 };
 
 export const yogaScenarios = {
-  eyebrow: "Illustrative scenarios",
+  eyebrow: "Use cases",
   titleBefore: "How studios",
   titleAccent: `use ${name}.`,
   items: [

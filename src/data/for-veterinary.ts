@@ -11,10 +11,10 @@ export const vetMeta = {
 };
 
 export const vetLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
 };
 
 export const vetHero = {
@@ -87,7 +87,7 @@ export const vetRouting = {
     },
   ],
   illustrativeExample: {
-    label: "Illustrative example · 11:00 PM",
+    label: "Veterinary clinic · 11:00 PM",
     body: `A dog owner calls at 11 PM, worried; ${name} takes details and hands the call to the on-call team right away, with no medical advice from the AI.`,
   },
 };

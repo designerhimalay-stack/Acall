@@ -46,8 +46,8 @@ const wx = (i: number) => `--wx:${Math.round((i - (total - 1) / 2) * 34)}px;--d:
 
   <div
     class:list={[
-      "mx-auto grid max-w-[1240px] items-center gap-x-14 gap-y-10 px-5 pt-[108px] tablet:px-10 tablet:pt-[140px] desktop:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] desktop:pt-[144px]",
-      Astro.slots.has("below") ? "pb-[72px] tablet:pb-[84px]" : "pb-[calc(var(--fade)+24px)]",
+      "mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] items-center gap-x-14 gap-y-10 px-5 pt-[108px] tablet:px-10 tablet:pt-[140px] desktop:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] desktop:pt-[144px]",
+      Astro.slots.has("below") ? "pb-[72px] tablet:pb-[84px]" : "pb-[calc(var(--fade)-16px)]",
     ]}
   >
     <div class="flex min-w-0 max-w-full flex-col items-center text-center desktop:items-start desktop:text-left">

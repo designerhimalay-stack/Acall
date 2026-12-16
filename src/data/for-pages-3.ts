@@ -31,7 +31,7 @@ const name = brand.name;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const sharedLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
   integrations: `${base}/integrations`,
@@ -131,7 +131,7 @@ export const fitnessTrainersPageConfig: BusinessPageConfig = {
       image: fitCoaching,
       alt: "Personal trainer coaching an athlete pushing a weighted sled in a bright gym",
       objectPosition: "object-[50%_18%]",
-      eyebrow: "Illustrative example",
+      eyebrow: "Personal trainer · Mid-session",
       badge: "Booked while coaching",
       text: `A trainer is with a client when a prospect calls. ${name} answers, books a first session and the trainer sees it after the workout.`,
       flip: true,
@@ -252,7 +252,7 @@ export const fitnessTrainersPageConfig: BusinessPageConfig = {
     ],
   },
   scenarios: {
-    eyebrow: "Illustrative scenarios",
+    eyebrow: "Use cases",
     titleBefore: "How trainers and studios",
     titleAccent: `use ${name}.`,
     items: [
@@ -375,7 +375,7 @@ export const financialAdvisorsPageConfig: BusinessPageConfig = {
       image: finTeam,
       alt: "Advisory associates reviewing screened discovery briefs together on a laptop",
       objectPosition: "object-[50%_18%]",
-      eyebrow: "Illustrative example",
+      eyebrow: "Advisory practice · Between meetings",
       badge: "Goals & assets captured",
       text: `A prospect calls between meetings. ${name} collects what they need help with and books an intro call, so the advisor's first conversation is useful.`,
       flip: true,
@@ -495,9 +495,9 @@ export const financialAdvisorsPageConfig: BusinessPageConfig = {
     ],
   },
   scenarios: {
-    eyebrow: "Illustrative scenarios",
-    titleBefore: "What advisors",
-    titleAccent: "are saying.",
+    eyebrow: "Use cases",
+    titleBefore: "How advisors",
+    titleAccent: `use ${name}.`,
     items: [
       {
         quote: "It screens prospects against their minimums before they ever hit their calendar. My discovery meetings are now almost all qualified-fit prospects.",
@@ -618,7 +618,7 @@ export const insuranceAgentsPageConfig: BusinessPageConfig = {
       image: insCounter,
       alt: "Insurance agency coordinator seated with laptop and intake binder at the front office desk",
       objectPosition: "object-[50%_15%]",
-      eyebrow: "Illustrative example",
+      eyebrow: "Insurance agency · Sunday quote",
       badge: "Sunday quote -> Monday 9:30 AM",
       text: `A driver calls for a quote on Sunday. ${name} gathers the coverage details and books a quote call for Monday.`,
       flip: true,
@@ -738,9 +738,9 @@ export const insuranceAgentsPageConfig: BusinessPageConfig = {
     ],
   },
   scenarios: {
-    eyebrow: "Illustrative scenarios",
-    titleBefore: "Illustrative agent",
-    titleAccent: "scenarios",
+    eyebrow: "Use cases",
+    titleBefore: "How agencies",
+    titleAccent: `use ${name}.`,
     items: [
       {
         quote: "Prospects used to call us and two competitors. Now they answer first every time and book the quote, their bind rate on new leads jumped.",
@@ -860,7 +860,7 @@ export const propertyManagementPageConfig: BusinessPageConfig = {
       image: pmOwnerLaptop,
       alt: "Property manager at home office desk reviewing unit floor plans, phone notes and laptop schedules",
       objectPosition: "object-[50%_18%]",
-      eyebrow: "Illustrative example",
+      eyebrow: "Property manager · Sunday night leak",
       badge: "Sunday leak -> On-call alerted",
       text: `A resident reports a leak on a Sunday night. ${name} logs the request, marks it urgent per your rules and hands it to the maintenance contact right away.`,
       flip: true,
@@ -983,7 +983,7 @@ export const propertyManagementPageConfig: BusinessPageConfig = {
     ],
   },
   scenarios: {
-    eyebrow: "Illustrative scenarios",
+    eyebrow: "Use cases",
     titleBefore: "How property managers",
     titleAccent: `use ${name}.`,
     items: [

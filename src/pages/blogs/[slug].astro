@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
 import Nav from "@/components/Nav.astro";
 import PageHero from "@/components/page/PageHero.astro";
@@ -8,23 +7,30 @@ import PageSection from "@/components/page/PageSection.astro";
 import ClosingCta from "@/components/sections/ClosingCta.astro";
 import SiteFooter from "@/components/sections/SiteFooter.astro";
 import ChatLauncher from "@/components/sections/ChatLauncher.astro";
-import { fullBlogArticles } from "@/data/blog-details";
+import BlogCover from "@/components/resources/BlogCover.astro";
 import { blogHeader } from "@/data/blogs";
-import { getBlogMedia } from "@/data/blog-media";
+import { loadBlog } from "@/lib/blog-source";
 import { brand } from "@/data/brand";
 import { nav } from "@/data/nav";
 
-export function getStaticPaths() {
-  return fullBlogArticles.map((post) => ({
+export async function getStaticPaths() {
+  const { articles } = await loadBlog();
+  return articles.map((post) => ({
     params: { slug: post.slug },
     props: { post },
   }));
 }
 
 const { post } = Astro.props;
+const { posts, articles } = await loadBlog();
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const media = getBlogMedia(post.slug);
-const keepReading = fullBlogArticles.filter((p) => p.slug !== post.slug).slice(0, 4);
+const siteUrl = new URL(`${base}/blogs/${post.slug}`, Astro.site ?? "https://aptacall.ai").href;
+const hasTakeaways = post.takeaways.length > 0;
+const headed = post.sections.filter((s) => s.heading);
+// Keep reading: the newest posts on the blog index, then other articles.
+const keepReading = [...posts, ...articles]
+  .filter((p, i, all) => p.slug !== post.slug && all.findIndex((q) => q.slug === p.slug) === i)
+  .slice(0, 4);
 
 const closingData = {
   pill: "Free 15-Day Trial",
@@ -79,9 +85,10 @@ const closingData = {
           topIcon="spark"
           statusBadge={post.readTime}
         >
-          <Image
-            src={media.image}
-            alt={media.alt}
+          <BlogCover
+            slug={post.slug}
+            coverUrl={post.coverUrl}
+            title={post.title}
             widths={[640, 1200]}
             sizes="(min-width: 1200px) 520px, 100vw"
             quality={86}
@@ -105,10 +112,10 @@ const closingData = {
                 </div>
               </div>
               <a
-                href="#quick-takeaways"
+                href={hasTakeaways ? "#quick-takeaways" : "#sec-0"}
                 class="shrink-0 rounded-full bg-[#eef5ff] px-3 py-1.5 text-[11.5px] font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
               >
-                Takeaways ↓
+                {hasTakeaways ? "Takeaways" : "Start reading"} ↓
               </a>
             </div>
           </div>
@@ -144,7 +151,7 @@ const closingData = {
             </svg>
           </a>
           <a
-            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://aptacall.ai/blogs/${post.slug}`)}`}
+            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(siteUrl)}`}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Share on LinkedIn"
@@ -173,9 +180,10 @@ const closingData = {
         <article class="min-w-0 rounded-[28px] border border-line bg-white p-6 shadow-[0_18px_40px_-28px_rgba(10,37,64,0.12)] sm:p-10">
           <!-- Full-width Feature Frame -->
           <div class="mb-8 overflow-hidden rounded-[22px] border border-line bg-surface">
-            <Image
-              src={media.image}
-              alt={media.alt}
+            <BlogCover
+              slug={post.slug}
+              coverUrl={post.coverUrl}
+              title={post.title}
               widths={[640, 1200]}
               sizes="(min-width: 1024px) 720px, 100vw"
               quality={86}
@@ -184,7 +192,7 @@ const closingData = {
           </div>
 
           <!-- Quick Takeaways Box -->
-          <div id="quick-takeaways" class="scroll-mt-[110px] rounded-[22px] border border-brand/15 bg-[#eef5ff] p-5 sm:p-6">
+          <div id="quick-takeaways" hidden={!hasTakeaways} class="scroll-mt-[110px] rounded-[22px] border border-brand/15 bg-[#eef5ff] p-5 sm:p-6">
             <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">Quick takeaways</p>
             <ul class="mt-3 space-y-2.5 text-[14.5px] leading-[22px] text-ink">
               {
@@ -207,12 +215,16 @@ const closingData = {
             {
               post.sections.map((sec, idx) => (
                 <section id={`sec-${idx}`} class:list={["scroll-mt-[110px]", idx > 0 && "border-t border-line/80 pt-8"]}>
-                  <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <h2 class="mt-1 font-display text-[22px] leading-[1.28] font-semibold tracking-[-0.02em] text-ink sm:text-[24px]">
-                    {sec.heading}
-                  </h2>
+                  {sec.heading && (
+                    <>
+                      <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
+                        {String(headed.indexOf(sec) + 1).padStart(2, "0")}
+                      </span>
+                      <h2 class="mt-1 font-display text-[22px] leading-[1.28] font-semibold tracking-[-0.02em] text-ink sm:text-[24px]">
+                        {sec.heading}
+                      </h2>
+                    </>
+                  )}
                   {sec.paragraphs.map((p) => (
                     <p class="mt-3.5 text-[16px] leading-[27px] text-slate">{p}</p>
                   ))}
@@ -258,14 +270,14 @@ const closingData = {
         <!-- Right Sticky TOC + Author Sidebar -->
         <aside class="space-y-5 desktop:sticky desktop:top-[108px]">
           {
-            post.sections.length > 1 && (
+            headed.length > 1 && (
               <div class="rounded-[24px] border border-line bg-white p-6 shadow-xs">
                 <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">In this article</p>
                 <ol class="mt-3.5 space-y-2.5">
-                  {post.sections.map((sec, idx) => (
+                  {headed.map((sec, idx) => (
                     <li>
                       <a
-                        href={`#sec-${idx}`}
+                        href={`#sec-${post.sections.indexOf(sec)}`}
                         class="flex items-start gap-2.5 text-[13.5px] leading-[19px] text-slate transition-colors hover:text-brand"
                       >
                         <span class="font-mono text-[11px] font-semibold text-muted">{String(idx + 1).padStart(2, "0")}</span>
@@ -307,16 +319,16 @@ const closingData = {
         <div class="mt-6 grid gap-6 sm:grid-cols-2">
           {
             keepReading.map((item) => {
-              const itemMedia = getBlogMedia(item.slug);
               return (
                 <a
                   href={`${base}/blogs/${item.slug}`}
                   class="group flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_12px_30px_-24px_rgba(10,37,64,0.16)] transition duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[0_20px_42px_-24px_rgba(36,89,201,0.22)]"
                 >
                   <div class="relative aspect-[16/9.5] overflow-hidden bg-surface">
-                    <Image
-                      src={itemMedia.image}
-                      alt={itemMedia.alt}
+                    <BlogCover
+                      slug={item.slug}
+                      coverUrl={item.coverUrl}
+                      title={item.title}
                       widths={[480, 800]}
                       sizes="(min-width: 640px) 520px, 100vw"
                       class="size-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"

@@ -2,6 +2,9 @@
 // Sections import from this file so copy changes happen in one place.
 
 import { brand } from "./brand";
+import { nav } from "./nav";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 // Hero lead and page meta (verbatim from the content).
 export const hero = {
@@ -14,9 +17,9 @@ export const meta = {
 };
 
 export const links = {
-  pricing: "#pricing",
-  trial: "#start",
-  demo: "#demo",
+  pricing: `${base}/pricing`,
+  trial: `${base}/pricing`,
+  demo: nav.demo.href,
   liveChat: "#live-chat",
   callMe: "#call-me",
   integrations: "#integrations",
@@ -325,20 +328,28 @@ export const guide = {
 };
 
 export const scenarios = {
-  eyebrow: "Illustrative scenarios",
+  eyebrow: "Use cases",
   title: `How teams use ${brand.name} across industries`,
-  lead: "Composite examples inspired by common workflows, not reviews or endorsements from named customers.",
-  tag: "Illustrative example",
+  lead: "Six everyday front-desk problems, and what changes once every call and chat gets answered.",
   items: [
-    "After-hours callers used to sit in voicemail until Monday. Now they book overnight.",
-    `${brand.name} follows clinic scripts and never invents clinical advice. Staff only see booked visits.`,
-    "Setup took minutes. Callers hear a receptionist tone, not a phone tree.",
-    "Evening callers used to go to the practice down the street. Chairs now fill overnight.",
-    `${brand.name} books cleanings and consults so the front desk can stay with patients in the chair.`,
-    `While a solo dentist is mid-procedure, ${brand.name} answers and books the cleaning.`,
+    { name: "Overnight booking", quote: "After-hours callers used to sit in voicemail until Monday. Now they book overnight." },
+    {
+      name: "Clinic scripts, no advice",
+      quote: `${brand.name} follows clinic scripts and never invents clinical advice. Staff only see booked visits.`,
+    },
+    { name: "Same-day setup", quote: "Setup took minutes. Callers hear a receptionist tone, not a phone tree." },
+    { name: "Evening calls captured", quote: "Evening callers used to go to the practice down the street. Chairs now fill overnight." },
+    {
+      name: "Front desk overflow",
+      quote: `${brand.name} books cleanings and consults so the front desk can stay with patients in the chair.`,
+    },
+    {
+      name: "Mid-procedure coverage",
+      quote: `While a solo dentist is mid-procedure, ${brand.name} answers and books the cleaning.`,
+    },
   ],
   feature: {
-    tag: "Illustrative scenario",
+    tag: "After-hours coverage",
     body: `When your desk is closed, your callers still reach someone helpful. ${brand.name} takes the after-hours calls and chats, books on your calendar, and leaves your team a clear summary for the morning.`,
   },
 };

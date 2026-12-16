@@ -11,7 +11,7 @@ export const serviceMeta = {
 };
 
 export const serviceLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
 };
 
@@ -139,7 +139,7 @@ export const serviceWorkflow = {
     },
   ],
   illustrativeExample: {
-    label: "Illustrative example · Sunday",
+    label: "Training studio · Sunday",
     body: `A gym member calls on Sunday to move her personal training session; ${name} finds a new time, updates the trainer's calendar, and confirms by email so Monday morning has no voicemail backlog.`,
   },
 };

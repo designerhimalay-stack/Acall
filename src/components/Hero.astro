@@ -7,6 +7,7 @@
 import Eyebrow from "@/components/shared/Eyebrow.astro";
 import Button from "@/components/shared/Button.astro";
 import { hero } from "@/data/sections";
+import { nav } from "@/data/nav";
 import DotField from "@/components/shared/DotField.astro";
 import HeroPlayer from "@/components/HeroPlayer.astro";
 
@@ -23,7 +24,7 @@ const quickStats = [
   <!-- Sky -->
   <div
     data-hero-sky
-    class="hero-sky relative flex w-full flex-col items-center px-5 pt-[126px] pb-[156px] tablet:px-10 tablet:pt-[152px] tablet:pb-[188px] desktop:pt-[154px] desktop:pb-[216px]"
+    class="hero-sky relative flex w-full flex-col items-center px-5 pt-[118px] pb-[210px] tablet:px-10 tablet:pt-[140px] tablet:pb-[250px] desktop:pt-[136px] desktop:pb-[250px]"
   >
     <!-- Backdrop -->
     <div aria-hidden="true" class="hero-backdrop pointer-events-none absolute inset-x-0 top-0 overflow-clip">
@@ -50,7 +51,7 @@ const quickStats = [
     </div>
 
     <div
-      class="relative grid w-full max-w-[860px] items-center gap-y-12 desktop:max-w-[1260px] desktop:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] desktop:gap-x-12"
+      class="relative grid w-full max-w-[860px] grid-cols-[minmax(0,1fr)] items-center gap-y-12 desktop:max-w-[1340px] desktop:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] desktop:gap-x-14"
     >
       <!-- Left: Hero copy + concise micro-elements -->
       <div class="relative flex w-full flex-col items-center text-center desktop:items-start desktop:text-left">
@@ -80,7 +81,7 @@ const quickStats = [
         <div data-intro="cta" class="mt-7 flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
           <span class="relative inline-flex" style="--i:0">
             <span aria-hidden="true" class="cta-ring pointer-events-none absolute inset-0 rounded-full"></span>
-            <Button href="#start" variant="white">Start free</Button>
+            <Button href={nav.trial.href} variant="white">Start free</Button>
           </span>
           <span class="inline-flex" style="--i:1">
             <Button href="#how-it-works" variant="glass">See how it works</Button>
@@ -146,12 +147,13 @@ const quickStats = [
 </header>
 
 <style>
+  /* The sky is as tall as its content plus the fade zone (bottom padding), so there is no
+     empty screen of gradient under the hero. */
   .hero-sky {
-    --fade: 300px;
-    min-height: calc(100svh + var(--fade));
+    --fade: 220px;
   }
   .hero-backdrop {
-    height: calc(100svh + var(--fade));
+    height: 100%;
     background-image: linear-gradient(
       rgb(3, 10, 31) 0%,
       rgb(10, 31, 77) 36%,
@@ -165,7 +167,7 @@ const quickStats = [
   }
   @media (min-width: 810px) {
     .hero-sky {
-      --fade: 360px;
+      --fade: 260px;
     }
   }
   .hero-blur {

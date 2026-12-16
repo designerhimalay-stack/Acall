@@ -83,6 +83,8 @@ export interface BlogPost {
   readTime: string;
   href: string;
   takeaways: string[];
+  /** Cover from the CMS, used when there is no local photo for the slug. */
+  coverUrl?: string;
 }
 
 export const blogPosts: BlogPost[] = [

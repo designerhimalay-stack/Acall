@@ -11,7 +11,7 @@ export const bookingMeta = {
 };
 
 export const bookingLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   pricing: `${base}/pricing`,
   demo: nav.demo.href,
   integrations: `${base}/integrations`,
@@ -145,7 +145,7 @@ export const bookingWorkflow = {
     },
   ],
   illustrativeExample: {
-    label: "Illustrative example · 9:40 PM",
+    label: "Hair salon · 9:40 PM",
     body: "A caller finds a salon at 9:40 PM, books a Tuesday 10:00 AM cut with her usual stylist, receives an email confirmation, and the front desk sees it on the calendar the next morning.",
   },
 };
@@ -213,7 +213,7 @@ export const bookingFits = {
 export const bookingGuides = [
   { label: "AI Receptionist", href: `${base}/ai-receptionist` },
   { label: "Features", href: `${base}/features` },
-  { label: "Integrations", href: `${base}/#integrations` },
+  { label: "Integrations", href: `${base}/integrations` },
   { label: "AI Dispatch", href: `${base}/ai-dispatch` },
   { label: "AI Answering Service", href: `${base}/ai-answering-service` },
 ];

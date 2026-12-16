@@ -22,6 +22,7 @@ export interface FullBlogArticle {
   readTime: string;
   sections: BlogArticleSection[];
   takeaways: string[];
+  coverUrl?: string;
 }
 
 export const fullBlogArticles: FullBlogArticle[] = [

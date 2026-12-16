@@ -11,10 +11,10 @@ export const clinicsMeta = {
 };
 
 export const clinicsLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
   pricing: `${base}/pricing`,
 };
 
@@ -112,7 +112,7 @@ export const clinicsWorkflow = {
     },
   ],
   illustrativeExample: {
-    label: "Illustrative example · Lunch break",
+    label: "Family clinic · Lunch break",
     body: "A parent calls a family clinic during the lunch break; AptaCall books a sick visit for the afternoon and the staff see it when they get back.",
   },
   actionSection: {
@@ -156,7 +156,7 @@ export const clinicsIntegrations = {
 };
 
 export const clinicsScenarios = {
-  eyebrow: "Illustrative scenarios",
+  eyebrow: "Use cases",
   titleBefore: "How clinics use",
   titleAccent: `${name}.`,
   items: [

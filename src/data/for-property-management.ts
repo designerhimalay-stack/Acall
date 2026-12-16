@@ -11,10 +11,10 @@ export const propertyMeta = {
 };
 
 export const propertyLinks = {
-  trial: "#start",
+  trial: `${base}/pricing`,
   demo: nav.demo.href,
   features: `${base}/features`,
-  integrations: `${base}/#integrations`,
+  integrations: `${base}/integrations`,
   pricing: `${base}/pricing`,
 };
 
@@ -108,7 +108,7 @@ export const propertyWorkflow = {
     },
   ],
   illustrativeExample: {
-    eyebrow: "Illustrative example",
+    eyebrow: "Property manager · Sunday night leak",
     text: `A resident reports a leak on a Sunday night. ${name} logs the request, marks it urgent per your rules and hands it to the maintenance contact right away.`,
     alt: "Woman on the phone holding a laptop",
     badge: "Sunday leak logged · On-call alerted",

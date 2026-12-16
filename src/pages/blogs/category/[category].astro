@@ -4,10 +4,11 @@ import Nav from "@/components/Nav.astro";
 import BlogIndexView from "@/components/resources/BlogIndexView.astro";
 import SiteFooter from "@/components/sections/SiteFooter.astro";
 import ChatLauncher from "@/components/sections/ChatLauncher.astro";
-import { blogCategories } from "@/data/blogs";
+import { loadBlog } from "@/lib/blog-source";
 
-export function getStaticPaths() {
-  return blogCategories.map((cat) => ({
+export async function getStaticPaths() {
+  const { categories } = await loadBlog();
+  return categories.map((cat) => ({
     params: { category: cat.slug },
     props: { category: cat },
   }));
