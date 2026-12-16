@@ -13,7 +13,7 @@ import { dentistsMeta, dentistsFaq, dentistsClosing, dentistsLinks } from "@/dat
   <Nav current="dentists" />
   <main class="relative">
     <DentistsView />
-    <div class="mt-10 overflow-clip rounded-t-[32px] bg-night tablet:mt-16 tablet:rounded-t-[48px]">
+    <div class="mt-4 overflow-clip rounded-t-[32px] bg-night tablet:rounded-t-[48px]">
       <FaqSplit data={dentistsFaq} />
       <ClosingCta data={dentistsClosing} accent="answered first." trialHref={dentistsLinks.trial} />
     </div>

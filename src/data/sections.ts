@@ -20,7 +20,8 @@ export const links = {
   pricing: `${base}/pricing`,
   trial: `${base}/pricing`,
   demo: nav.demo.href,
-  liveChat: "#live-chat",
+  // No live-chat widget is embedded yet: the floating chat button opens demo booking.
+  liveChat: nav.demo.href,
   callMe: "#call-me",
   integrations: "#integrations",
 };

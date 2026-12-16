@@ -8,6 +8,7 @@ import "@fontsource/jetbrains-mono/500.css";
 import "@/styles/global.css";
 import Motion from "@/components/page/Motion.astro";
 import { meta } from "@/data/sections";
+import { nav } from "@/data/nav";
 
 interface Props {
   title?: string;
@@ -65,5 +66,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <body class="min-h-dvh overflow-x-hidden bg-page text-ink">
     <Motion />
     <slot />
+    <script is:inline define:vars={{ demoHref: nav.demo.href }}>
+      // "Call me" links jump to the hero's call-me form. Pages without that form send
+      // them to the demo booking page instead of a dead #call-me anchor.
+      if (!document.getElementById("call-me")) {
+        document.querySelectorAll('a[href="#call-me"]').forEach(function (a) {
+          a.href = demoHref;
+          a.target = "_blank";
+          a.rel = "noopener";
+        });
+      }
+    </script>
   </body>
 </html>
