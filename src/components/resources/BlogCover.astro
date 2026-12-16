@@ -1,7 +1,7 @@
 ---
 /**
- * A blog post's cover: the local photo for its slug when we have one (optimised by
- * astro:assets), otherwise the CMS cover URL, otherwise the default local photo.
+ * A blog post's cover: the CMS cover URL from the API when the post has one, otherwise
+ * the local photo for its slug (optimised by astro:assets), otherwise the default photo.
  */
 import { Image } from "astro:assets";
 import { blogMediaBySlug, defaultBlogMedia } from "@/data/blog-media";
@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { slug, coverUrl, title, widths, sizes, class: cls, quality, loading = "lazy", fetchpriority } = Astro.props;
-const local = blogMediaBySlug[slug] ?? (coverUrl ? undefined : defaultBlogMedia);
+const local = coverUrl ? undefined : (blogMediaBySlug[slug] ?? defaultBlogMedia);
 ---
 
 {
@@ -35,6 +35,14 @@ const local = blogMediaBySlug[slug] ?? (coverUrl ? undefined : defaultBlogMedia)
       fetchpriority={fetchpriority}
     />
   ) : (
-    <img src={coverUrl} alt={title} class={cls} loading={loading} fetchpriority={fetchpriority} decoding="async" />
+    <img
+      src={coverUrl}
+      alt={title}
+      class={cls}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      decoding="async"
+      referrerpolicy="no-referrer"
+    />
   )
 }
