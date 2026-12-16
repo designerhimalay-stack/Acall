@@ -23,6 +23,7 @@ export interface BlogCategory {
   href: string;
   pageTitle: string;
   metaDescription: string;
+  description: string;
   emptyText?: string;
 }
 
@@ -33,6 +34,7 @@ export const blogCategories: BlogCategory[] = [
     href: `${base}/blogs/category/guides`,
     pageTitle: `Guides articles | ${name}`,
     metaDescription: `Guides articles from ${name} on AI reception, voice agents, and appointment booking for service businesses.`,
+    description: "Playbooks for setup, booking, and agent training.",
   },
   {
     slug: "whatsapp",
@@ -40,6 +42,7 @@ export const blogCategories: BlogCategory[] = [
     href: `${base}/blogs/category/whatsapp`,
     pageTitle: `WhatsApp articles | ${name}`,
     metaDescription: `WhatsApp articles from ${name} on AI reception, voice agents, and appointment booking for service businesses.`,
+    description: "Messaging channels that convert conversations.",
     emptyText: "No published posts in this category yet.",
   },
   {
@@ -48,6 +51,7 @@ export const blogCategories: BlogCategory[] = [
     href: `${base}/blogs/category/industry`,
     pageTitle: `Industry articles | ${name}`,
     metaDescription: `Industry articles from ${name} on AI reception, voice agents, and appointment booking for service businesses.`,
+    description: "Ideas for law, real estate, finance, and insurance.",
   },
   {
     slug: "product",
@@ -55,6 +59,7 @@ export const blogCategories: BlogCategory[] = [
     href: `${base}/blogs/category/product`,
     pageTitle: `Product articles | ${name}`,
     metaDescription: `Product articles from ${name} on AI reception, voice agents, and appointment booking for service businesses.`,
+    description: "Feature launches and product updates.",
   },
   {
     slug: "integrations",
@@ -62,6 +67,7 @@ export const blogCategories: BlogCategory[] = [
     href: `${base}/blogs/category/integrations`,
     pageTitle: `Integrations articles | ${name}`,
     metaDescription: `Integrations articles from ${name} on AI reception, voice agents, and appointment booking for service businesses.`,
+    description: "Calendars, CRM, webhooks, and tools.",
   },
 ];
 
@@ -81,26 +87,10 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "unfinished-chat-follow-ups",
-    category: "Product",
-    categorySlug: "product",
-    featured: true,
-    title: "Shipping unfinished-chat follow-ups without sounding desperate",
-    excerpt: "How the unfinished conversation automation works, which quiet hours we recommend, and the mistake of enabling every recipe on day one.",
-    date: "Jul 9, 2026",
-    author: "Hemant Madaan",
-    readTime: "1 min read",
-    href: `${base}/blogs/unfinished-chat-follow-ups`,
-    takeaways: [
-      "Enable appointment reminders first before turning on abandoned-chat follow-ups.",
-      "Honor time-zone quiet hours strictly so nudges feel helpful rather than spammy.",
-      "Review follow-up replies after 72 hours to calibrate tone and frequency.",
-    ],
-  },
-  {
     slug: "after-hours-ai-phone-booking",
     category: "Guides",
     categorySlug: "guides",
+    featured: true,
     title: "What actually happens on an after-hours AI phone booking",
     excerpt: `A concrete walkthrough of how ${name} answers a missed-call scenario, checks real calendar busy times, and writes the appointment back—plus where teams usually trip.`,
     date: "Jul 12, 2026",
@@ -111,6 +101,22 @@ export const blogPosts: BlogPost[] = [
       "Open times are computed live from weekly schedules plus busy Google/Outlook events.",
       "Clarify provider-specific durations upfront so color blocks or intake evals never double-book.",
       "Send a plain email or SMS confirmation with calendar details right before hangup.",
+    ],
+  },
+  {
+    slug: "unfinished-chat-follow-ups",
+    category: "Product",
+    categorySlug: "product",
+    title: "Shipping unfinished-chat follow-ups without sounding desperate",
+    excerpt: "How the unfinished conversation automation works, which quiet hours we recommend, and the mistake of enabling every recipe on day one.",
+    date: "Jul 9, 2026",
+    author: "Hemant Madaan",
+    readTime: "1 min read",
+    href: `${base}/blogs/unfinished-chat-follow-ups`,
+    takeaways: [
+      "Enable appointment reminders first before turning on abandoned-chat follow-ups.",
+      "Honor time-zone quiet hours strictly so nudges feel helpful rather than spammy.",
+      "Review follow-up replies after 72 hours to calibrate tone and frequency.",
     ],
   },
   {
@@ -203,5 +209,11 @@ export const topReads = [
     title: "Shipping unfinished-chat follow-ups without sounding desperate",
     meta: "Product · 1 min read",
     slug: "unfinished-chat-follow-ups",
+  },
+  {
+    num: "03",
+    title: "Law firm intake: capture the matter without inventing legal advice",
+    meta: "Industry · 1 min read",
+    slug: "law-firm-intake-without-legal-advice",
   },
 ];

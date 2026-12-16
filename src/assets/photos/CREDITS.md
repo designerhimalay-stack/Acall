@@ -88,6 +88,19 @@ Wide square crops (person plus their work) from Pexels photos (Pexels License: f
 | unique/hs-tech-real.jpg | Marc Zeman | 1732660780054-0cf9fadb9d30 |
 | unique/hs-dispatch-human.jpg | Centre for Ageing Better | 1756312177615-e153c9db507d |
 
+`blogs/*` are dedicated editorial blog cover photos (Unsplash License + supplied AptaCall reference asset):
+
+| File | Source / Unsplash photo id |
+| --- | --- |
+| blogs/blog-after-hours-phone.webp | Supplied AptaCall blog editorial photo |
+| blogs/blog-unfinished-chat.jpg | Unsplash 1460925895917-afdab827c52f |
+| blogs/blog-law-intake.jpg | Unsplash 1589829545856-d10d557cf95f |
+| blogs/blog-calendar-sync.jpg | Unsplash 1506784983877-45594efa4cbe |
+| blogs/blog-webhooks-crm.jpg | Unsplash 1558494949-ef010cbdcc31 |
+| blogs/blog-call-me-now.jpg | Unsplash 1521737604893-d14cc237f11d |
+| blogs/blog-real-estate-speed.jpg | Unsplash 1560518883-ce09059eeffa |
+| blogs/blog-editorial-studio.jpg | Unsplash 1553877522-43269d4ea984 |
+
 ## Videos (public/videos/)
 
 Stock clips from Pexels (free to use under the Pexels license), re-encoded small and silent.

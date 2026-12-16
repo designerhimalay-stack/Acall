@@ -1,14 +1,17 @@
 ---
 /**
- * Shared Blog & Category Index view (/blogs and /blogs/category/[category]):
- * - Night Hero with editorial mission context & team attribution
- * - Live Category Link Bar (All + 5 category routes with aria-current highlight)
- * - Featured spotlight card (on main /blogs), Main editorial feed w/ inline takeaway reader,
- *   Sticky Top Reads sidebar, and calm empty state on /blogs/category/whatsapp
+ * Modern Editorial Blog & Category Index view (/blogs and /blogs/category/[category]):
+ * - Night Hero featuring HeroMediaCard editorial visual, category stats & quick links
+ * - Sticky pill filter bar with post counts + live instant keyword filter
+ * - Featured asymmetric editorial spotlight card (16:10 cover photo + inline highlights)
+ * - 2-column visual card grid + sticky dark bg-night Top Reads rail
  */
+import { Image } from "astro:assets";
 import PageHero from "@/components/page/PageHero.astro";
+import HeroMediaCard from "@/components/page/HeroMediaCard.astro";
 import PageSection from "@/components/page/PageSection.astro";
 import { blogHeader as h, blogCategories, blogPosts, topReads, type BlogCategory } from "@/data/blogs";
+import { blogIndexHeroMedia, getBlogMedia } from "@/data/blog-media";
 
 interface Props {
   activeCategory?: BlogCategory;
@@ -22,257 +25,443 @@ const featuredPost = !isCategoryView ? blogPosts.find((p) => p.featured) : undef
 const feedPosts = isCategoryView
   ? blogPosts.filter((p) => p.categorySlug === activeCategory!.slug)
   : blogPosts.filter((p) => !p.featured);
+
+const categoryCounts = new Map<string, number>();
+for (const post of blogPosts) {
+  categoryCounts.set(post.categorySlug, (categoryCounts.get(post.categorySlug) ?? 0) + 1);
+}
+
+const heroLead = activeCategory?.description ?? h.subtitle;
+const featuredMedia = featuredPost ? getBlogMedia(featuredPost.slug) : undefined;
+const whatsappEmptyMedia = getBlogMedia("automated-appointment-reminder-software-reduces-no-shows");
 ---
 
 <PageHero
-  eyebrow={h.eyebrow}
+  eyebrow={activeCategory ? `${activeCategory.label} · Resources` : h.eyebrow}
   titleBefore={activeCategory ? `${activeCategory.label}` : h.title.split(" ")[0]}
-  titleAccent={activeCategory ? "articles" : h.title.split(" ").slice(1).join(" ")}
-  lead={h.subtitle}
+  titleAccent={activeCategory ? "playbooks" : "editorial"}
+  lead={heroLead}
   id="blog-title"
 >
-  <p class="max-w-[560px] text-[13.5px] leading-[21px] text-brand-100/80">{h.editorialLead}</p>
+  <p class="max-w-[540px] text-[13.5px] leading-[22px] text-brand-100/80">{h.editorialLead}</p>
 
-  <aside
-    slot="visual"
-    class="relative mx-auto w-full max-w-[500px] overflow-hidden rounded-[28px] border border-white/15 bg-night/90 p-6 shadow-[0_50px_100px_-40px_rgba(3,10,31,0.88)] backdrop-blur-xl tablet:p-7"
-  >
-    <div aria-hidden="true" class="pointer-events-none absolute -top-20 -right-20 size-52 rounded-full bg-brand/35 blur-[70px]"></div>
-    <div class="relative">
-      <div class="flex items-center justify-between gap-2">
-        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-cyan">
-          <span class="size-1.5 rounded-full bg-cyan" aria-hidden="true"></span>
-          Editorial standard
-        </span>
-        <span class="font-mono text-[11px] text-brand-100/75">{blogCategories.length} categories</span>
+  <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5 desktop:justify-start">
+    <a
+      href={`${base}/knowledge-base`}
+      class="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.08] px-4 text-[13px] font-medium text-white backdrop-blur-md transition hover:bg-white/[0.16]"
+    >
+      Knowledge Base →
+    </a>
+    <a
+      href={`${base}/faq`}
+      class="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.08] px-4 text-[13px] font-medium text-white backdrop-blur-md transition hover:bg-white/[0.16]"
+    >
+      FAQ →
+    </a>
+    <a
+      href={`${base}/pricing`}
+      class="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-semibold text-ink transition hover:bg-brand-100"
+    >
+      See Pricing →
+    </a>
+  </div>
+
+  <div slot="visual">
+    <HeroMediaCard
+      aspectClass="aspect-[4/3.1] tablet:aspect-[4/3]"
+      maxWidthClass="max-w-[490px]"
+      topBadge="Editorial Team · US & Canada"
+      topIcon="spark"
+      statusBadge={`${blogPosts.length} Playbooks`}
+    >
+      <Image
+        src={blogIndexHeroMedia.image}
+        alt={blogIndexHeroMedia.alt}
+        widths={[640, 1080]}
+        sizes="(min-width: 1200px) 520px, 100vw"
+        quality={86}
+        class="absolute inset-0 size-full object-cover object-center"
+        loading="eager"
+        fetchpriority="high"
+      />
+
+      <div
+        slot="overlay"
+        class="rounded-[22px] bg-white/95 p-4 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl min-[480px]:absolute min-[480px]:inset-x-4 min-[480px]:bottom-4"
+      >
+        <div class="flex items-center justify-between gap-2 border-b border-line pb-2.5">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.11em] text-brand">Editorial Standard</p>
+          <span class="rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-medium text-positive">
+            {blogCategories.length} categories
+          </span>
+        </div>
+        <p class="mt-2.5 text-[12.5px] leading-[19px] text-slate">{h.editorialTeamNote}</p>
       </div>
-      <p class="mt-3.5 text-[14px] leading-[22px] text-brand-100/90">{h.editorialTeamNote}</p>
-      <div class="mt-5 flex flex-wrap gap-2 border-t border-white/12 pt-4">
-        <a
-          href={`${base}/knowledge-base`}
-          class="rounded-full bg-white/12 px-3.5 py-1.5 text-[12.5px] font-medium text-white transition-colors hover:bg-white/22"
-        >
-          Knowledge Base →
-        </a>
-        <a
-          href={`${base}/faq`}
-          class="rounded-full bg-white/12 px-3.5 py-1.5 text-[12.5px] font-medium text-white transition-colors hover:bg-white/22"
-        >
-          FAQ →
-        </a>
-        <a
-          href={`${base}/pricing`}
-          class="rounded-full bg-white/12 px-3.5 py-1.5 text-[12.5px] font-medium text-white transition-colors hover:bg-white/22"
-        >
-          Pricing →
-        </a>
-      </div>
-    </div>
-  </aside>
+    </HeroMediaCard>
+  </div>
 </PageHero>
 
 <PageSection id="blog-feed" tone="page">
-  <!-- Category Filter Navigation -->
-  <nav aria-label="Blog categories" class="flex flex-wrap items-center gap-2 border-b border-line pb-6">
-    <a
-      href={`${base}/blogs`}
-      aria-current={!activeCategory ? "page" : undefined}
-      class:list={[
-        "inline-flex h-10 items-center rounded-full px-4 text-[13.5px] font-medium transition-colors",
-        !activeCategory
-          ? "bg-ink text-white"
-          : "bg-white text-slate shadow-[inset_0_0_0_1px_var(--color-line)] hover:text-ink",
-      ]}
-    >
-      All
-    </a>
-    {
-      blogCategories.map((cat) => {
-        const active = activeCategory?.slug === cat.slug;
-        return (
-          <a
-            href={cat.href}
-            aria-current={active ? "page" : undefined}
-            class:list={[
-              "inline-flex h-10 items-center rounded-full px-4 text-[13.5px] font-medium transition-colors",
-              active
-                ? "bg-ink text-white"
-                : "bg-white text-slate shadow-[inset_0_0_0_1px_var(--color-line)] hover:text-ink",
-            ]}
-          >
-            {cat.label}
-          </a>
-        );
-      })
-    }
-  </nav>
+  <!-- Category Pills + Live Search Toolbar -->
+  <div class="flex flex-col gap-4 border-b border-line pb-6 desktop:flex-row desktop:items-center desktop:justify-between">
+    <nav aria-label="Blog categories" class="flex flex-wrap items-center gap-2">
+      <a
+        href={`${base}/blogs`}
+        aria-current={!activeCategory ? "page" : undefined}
+        class:list={[
+          "inline-flex h-10 items-center gap-2 rounded-full px-4 text-[13.5px] font-medium transition-colors",
+          !activeCategory
+            ? "bg-ink text-white shadow-[0_6px_18px_-8px_rgba(10,37,64,0.45)]"
+            : "bg-white text-slate shadow-[inset_0_0_0_1px_var(--color-line)] hover:text-ink",
+        ]}
+      >
+        <span>All</span>
+        <span
+          class:list={[
+            "rounded-full px-1.5 py-0.5 font-mono text-[11px]",
+            !activeCategory ? "bg-white/16 text-white" : "bg-surface text-muted",
+          ]}
+        >
+          {blogPosts.length}
+        </span>
+      </a>
+      {
+        blogCategories.map((cat) => {
+          const active = activeCategory?.slug === cat.slug;
+          const count = categoryCounts.get(cat.slug) ?? 0;
+          return (
+            <a
+              href={cat.href}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "inline-flex h-10 items-center gap-2 rounded-full px-4 text-[13.5px] font-medium transition-colors",
+                active
+                  ? "bg-ink text-white shadow-[0_6px_18px_-8px_rgba(10,37,64,0.45)]"
+                  : "bg-white text-slate shadow-[inset_0_0_0_1px_var(--color-line)] hover:text-ink",
+              ]}
+            >
+              <span>{cat.label}</span>
+              <span
+                class:list={[
+                  "rounded-full px-1.5 py-0.5 font-mono text-[11px]",
+                  active ? "bg-white/16 text-white" : "bg-surface text-muted",
+                ]}
+              >
+                {count}
+              </span>
+            </a>
+          );
+        })
+      }
+    </nav>
 
-  <!-- Featured Post Spotlight (main /blogs view, #eef5ff stage matching Features TrainSection) -->
+    {
+      feedPosts.length > 0 && (
+        <div class="relative w-full desktop:w-[270px]">
+          <svg
+            aria-hidden="true"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            data-blog-search
+            placeholder="Search playbooks..."
+            aria-label="Filter articles by keyword"
+            class="h-10 w-full rounded-full border border-line bg-white pr-4 pl-9 text-[13.5px] text-ink placeholder:text-muted focus:border-brand focus:outline-none"
+          />
+        </div>
+      )
+    }
+  </div>
+
+  <!-- Featured Post Spotlight Banner -->
   {
-    featuredPost && (
-      <article class="reveal mt-8 grid items-center gap-6 rounded-[28px] bg-[#eef5ff] p-4 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.1)] tablet:p-7 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8">
-        <div class="px-1">
-          <div class="flex flex-wrap items-center gap-3 text-[12px] font-medium">
-            <span class="rounded-full bg-white px-3 py-1 font-mono font-semibold text-brand shadow-[0_1px_2px_rgba(10,37,64,0.06)]">
-              Featured · {featuredPost.category}
-            </span>
-            <span class="text-slate">
-              {featuredPost.date} · {featuredPost.author} · {featuredPost.readTime}
+    featuredPost && featuredMedia && (
+      <article
+        data-blog-card
+        data-search={`${featuredPost.title} ${featuredPost.category} ${featuredPost.excerpt}`.toLowerCase()}
+        class="group reveal mt-8 grid overflow-hidden rounded-[28px] border border-brand/15 bg-white shadow-[0_24px_54px_-34px_rgba(10,37,64,0.22)] lg:grid-cols-[1.08fr_0.92fr]"
+      >
+        <a
+          href={featuredPost.href}
+          class="relative block aspect-[16/10] overflow-hidden bg-surface lg:aspect-auto lg:min-h-[360px]"
+        >
+          <Image
+            src={featuredMedia.image}
+            alt={featuredMedia.alt}
+            widths={[640, 1200]}
+            sizes="(min-width: 1024px) 580px, 100vw"
+            quality={86}
+            class="size-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            loading="eager"
+          />
+          <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/45 via-transparent to-night/10"></div>
+          <span class="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-night/80 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-white backdrop-blur-md">
+            <span class="size-1.5 rounded-full bg-cyan" aria-hidden="true"></span>
+            Featured · {featuredPost.category}
+          </span>
+        </a>
+
+        <div class="flex flex-col justify-center bg-[#f6f9ff] p-6 tablet:p-8 lg:p-10">
+          <div class="flex flex-wrap items-center gap-2 text-[12.5px] text-slate">
+            <span class="font-medium text-ink">{featuredPost.date}</span>
+            <span aria-hidden="true">·</span>
+            <span>{featuredPost.author}</span>
+            <span aria-hidden="true">·</span>
+            <span class="rounded-full bg-white px-2.5 py-0.5 font-mono text-[11px] text-brand shadow-[inset_0_0_0_1px_rgba(36,89,201,0.14)]">
+              {featuredPost.readTime}
             </span>
           </div>
-          <h2 class="mt-4 font-display text-[26px] leading-[1.2] font-semibold tracking-[-0.025em] text-ink tablet:text-[34px]">
-            <a href={featuredPost.href} class="hover:text-brand transition-colors">{featuredPost.title}</a>
+
+          <h2 class="mt-4 font-display text-[26px] leading-[1.2] font-semibold tracking-[-0.025em] text-ink tablet:text-[32px]">
+            <a href={featuredPost.href} class="transition-colors hover:text-brand">
+              {featuredPost.title}
+            </a>
           </h2>
-          <p class="mt-3 text-[15.5px] leading-[1.6] text-slate">{featuredPost.excerpt}</p>
-          <div class="mt-6">
+
+          <p class="mt-3 text-[15.5px] leading-[1.62] text-slate">{featuredPost.excerpt}</p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={featuredPost.href}
+              class="inline-flex h-10 items-center rounded-full bg-ink px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-brand"
+            >
+              Read full playbook →
+            </a>
             <button
               type="button"
               data-blog-toggle
               aria-expanded="false"
-              class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-brand"
+              class="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white px-4 text-[13.5px] font-semibold text-ink transition-colors hover:border-brand/40 hover:text-brand"
             >
-              <span>Read article highlights</span>
+              <span>Key takeaways</span>
               <span aria-hidden="true">↓</span>
             </button>
-            <ul data-blog-takeaways hidden class="mt-4 space-y-2 rounded-2xl border border-line bg-white p-5 text-[14px] text-ink shadow-[0_6px_18px_-12px_rgba(10,37,64,0.16)]">
-              {featuredPost.takeaways.map((t) => (
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-            <a
-              href={featuredPost.href}
-              class="mt-3 ml-2 inline-flex h-10 items-center rounded-full border border-brand/25 bg-white px-5 text-[13.5px] font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
-            >
-              Read full article →
-            </a>
           </div>
-        </div>
 
-        <div class="rounded-[22px] bg-[#dde9fb] p-4 shadow-[inset_0_0_0_1px_rgba(36,89,201,0.08)]">
-          <div class="overflow-hidden rounded-[16px] border border-line bg-white shadow-[0_8px_24px_-12px_rgba(10,37,64,0.16)]">
-            <div class="flex h-7 items-center justify-between border-b border-line bg-[#f7f9fb] px-3">
-              <span class="flex gap-1.5" aria-hidden="true">
-                <span class="size-2 rounded-full bg-[#d5dbe3]"></span>
-                <span class="size-2 rounded-full bg-[#d5dbe3]"></span>
-                <span class="size-2 rounded-full bg-[#d5dbe3]"></span>
-              </span>
-              <span class="font-mono text-[10.5px] text-muted">Key Takeaways Preview</span>
-            </div>
-            <div class="space-y-2.5 p-4 text-[13px] leading-[19px]">
-              {featuredPost.takeaways.slice(0, 2).map((t, idx) => (
-                <div class="flex items-start gap-2.5 rounded-xl bg-[#f8fafc] p-3">
-                  <span class="grid size-5 shrink-0 place-items-center rounded-full bg-brand-50 font-mono text-[10.5px] font-semibold text-brand">{idx + 1}</span>
-                  <span class="text-slate">{t}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <ul
+            data-blog-takeaways
+            hidden
+            class="mt-4 space-y-2 rounded-2xl border border-line bg-white p-4 text-[13.5px] leading-[20px] text-ink shadow-xs"
+          >
+            {featuredPost.takeaways.map((t) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </article>
     )
   }
 
-  <!-- Feed + Top Reads Split -->
-  <div class="mt-10 grid items-start gap-8 lg:grid-cols-[1.4fr_0.6fr]">
-    <div>
-      <h2 class="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink">
-        {activeCategory ? activeCategory.label : "Latest articles"}
-      </h2>
+  <!-- Feed Grid + Sticky Obsidian Top Reads Sidebar -->
+  <div class="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div class="min-w-0">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink tablet:text-[24px]">
+          {activeCategory ? `${activeCategory.label} articles` : "Latest articles"}
+        </h2>
+        <span data-blog-count class="font-mono text-[12px] text-muted">
+          {feedPosts.length} {feedPosts.length === 1 ? "article" : "articles"}
+        </span>
+      </div>
 
       {
         feedPosts.length > 0 ? (
-          <div class="mt-5 grid gap-5">
-            {feedPosts.map((post) => (
-              <article class="rounded-[24px] border border-line bg-white p-6 shadow-[0_10px_28px_-24px_rgba(10,37,64,0.16)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[0_16px_36px_-22px_rgba(36,89,201,0.2)]">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-[12px]">
-                  <span class="rounded-full bg-brand-50 px-2.5 py-0.5 font-mono font-semibold uppercase tracking-[0.07em] text-brand">{post.category}</span>
-                  <span class="text-muted">
-                    {post.date} · {post.author} · {post.readTime}
-                  </span>
-                </div>
-                <h3 class="mt-2.5 font-display text-[20px] leading-[1.3] font-semibold tracking-[-0.015em] text-ink">
-                  <a href={post.href} class="hover:text-brand transition-colors">{post.title}</a>
-                </h3>
-                {post.excerpt && <p class="mt-2 text-[14.5px] leading-[22px] text-slate">{post.excerpt}</p>}
-                <div class="mt-4 border-t border-line pt-3.5">
-                  <button
-                    type="button"
-                    data-blog-toggle
-                    aria-expanded="false"
-                    class="inline-flex cursor-pointer items-center gap-1.5 text-[13.5px] font-semibold text-brand hover:underline"
-                  >
-                    <span>Key takeaways</span>
-                    <span aria-hidden="true">→</span>
-                  </button>
-                  <ul data-blog-takeaways hidden class="mt-3 space-y-2 rounded-2xl bg-[#f8fafc] p-4 text-[13.5px] leading-[20px] text-ink">
-                    {post.takeaways.map((t) => (
-                      <li class="flex items-start gap-2">
-                        <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
-                        <span>{t}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div class="mt-2.5">
-                    <a href={post.href} class="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink hover:text-brand">
-                      <span>Read full article</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
+          <div class="mt-5 grid gap-6 sm:grid-cols-2">
+            {feedPosts.map((post) => {
+              const media = getBlogMedia(post.slug);
+              return (
+                <article
+                  data-blog-card
+                  data-search={`${post.title} ${post.category} ${post.excerpt}`.toLowerCase()}
+                  class="group flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_14px_34px_-26px_rgba(10,37,64,0.16)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[0_22px_46px_-26px_rgba(36,89,201,0.24)]"
+                >
+                  <a href={post.href} class="relative block aspect-[16/10] overflow-hidden bg-surface">
+                    <Image
+                      src={media.image}
+                      alt={media.alt}
+                      widths={[480, 800]}
+                      sizes="(min-width: 640px) 420px, 100vw"
+                      quality={84}
+                      class="size-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/30 via-transparent to-transparent"></div>
+                    <span class="absolute top-3 left-3 rounded-full bg-white/92 px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink shadow-xs backdrop-blur-md">
+                      {post.category}
+                    </span>
+                    <span class="absolute right-3 bottom-3 rounded-full bg-night/75 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-white backdrop-blur-md">
+                      {post.readTime}
+                    </span>
+                  </a>
+
+                  <div class="flex flex-1 flex-col p-5 sm:p-6">
+                    <h3 class="font-display text-[19px] leading-[1.32] font-semibold tracking-[-0.015em] text-ink">
+                      <a href={post.href} class="transition-colors hover:text-brand">
+                        {post.title}
+                      </a>
+                    </h3>
+
+                    {post.excerpt && (
+                      <p class="mt-2.5 text-[14px] leading-[22px] text-slate">{post.excerpt}</p>
+                    )}
+
+                    <div class="mt-auto pt-5">
+                      <div class="flex items-center justify-between gap-2 border-t border-line pt-3.5 text-[12px] text-muted">
+                        <span class="truncate">
+                          {post.date} · {post.author}
+                        </span>
+                        <a href={post.href} class="shrink-0 font-semibold text-brand hover:underline">
+                          Read →
+                        </a>
+                      </div>
+
+                      <div class="mt-2.5">
+                        <button
+                          type="button"
+                          data-blog-toggle
+                          aria-expanded="false"
+                          class="inline-flex cursor-pointer items-center gap-1.5 text-[12.5px] font-medium text-slate hover:text-brand"
+                        >
+                          <span>Quick takeaways</span>
+                          <span aria-hidden="true">↓</span>
+                        </button>
+                        <ul
+                          data-blog-takeaways
+                          hidden
+                          class="mt-2.5 space-y-2 rounded-2xl bg-[#f6f9ff] p-3.5 text-[13px] leading-[19px] text-ink"
+                        >
+                          {post.takeaways.map((t) => (
+                            <li class="flex items-start gap-2">
+                              <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+                              <span>{t}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
+          <p data-blog-empty hidden class="mt-6 rounded-[22px] border border-line bg-white p-8 text-center text-[15px] text-slate">
+            No published playbooks match that search keyword. Clear the filter to browse all articles.
+          </p>
         ) : (
-          <div class="mt-5 rounded-[26px] border border-brand/15 bg-[#eef5ff] p-10 text-center shadow-[inset_0_0_0_1px_rgba(36,89,201,0.08)]">
-            <span class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 font-mono text-[11px] font-semibold text-emerald-700 shadow-[0_1px_2px_rgba(10,37,64,0.05)]">
-              <span class="size-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
-              Included on Silver & Starter plans
-            </span>
-            <p class="mt-4 font-display text-[20px] font-semibold text-ink">
-              {activeCategory?.emptyText ?? "No published posts in this category yet."}
-            </p>
-            <p class="mx-auto mt-2 max-w-[460px] text-[14.5px] leading-[22px] text-slate">
-              Check our published setup playbooks across other topics or see how WhatsApp works alongside voice and web chat.
-            </p>
-            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href={`${base}/blogs`}
-                class="inline-flex h-10 items-center rounded-full bg-ink px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-brand"
-              >
-                Browse all articles →
-              </a>
-              <a
-                href={`${base}/whatsapp`}
-                class="inline-flex h-10 items-center rounded-full border border-line bg-white px-5 text-[13.5px] font-semibold text-ink hover:border-brand-200 hover:text-brand"
-              >
-                See WhatsApp features
-              </a>
+          <div class="mt-5 grid overflow-hidden rounded-[26px] border border-brand/15 bg-white shadow-[0_18px_40px_-28px_rgba(10,37,64,0.16)] md:grid-cols-[0.45fr_0.55fr]">
+            <div class="relative aspect-[16/10] bg-surface md:aspect-auto">
+              <Image
+                src={whatsappEmptyMedia.image}
+                alt={whatsappEmptyMedia.alt}
+                widths={[480, 800]}
+                sizes="(min-width: 768px) 320px, 100vw"
+                class="size-full object-cover object-center"
+              />
+            </div>
+            <div class="flex flex-col justify-center bg-[#eef5ff]/75 p-7 sm:p-8">
+              <span class="inline-flex w-fit items-center gap-2 rounded-full bg-white px-3.5 py-1 font-mono text-[11px] font-semibold text-emerald-700 shadow-xs">
+                <span class="size-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                Included on Silver & Starter plans
+              </span>
+              <p class="mt-4 font-display text-[21px] leading-[1.3] font-semibold text-ink">
+                {activeCategory?.emptyText ?? "No published posts in this category yet."}
+              </p>
+              <p class="mt-2 text-[14.5px] leading-[22px] text-slate">
+                Browse our published setup guides across voice, chat, and integrations, or explore WhatsApp workflows directly.
+              </p>
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href={`${base}/blogs`}
+                  class="inline-flex h-10 items-center rounded-full bg-ink px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-brand"
+                >
+                  Browse all articles →
+                </a>
+                <a
+                  href={`${base}/whatsapp`}
+                  class="inline-flex h-10 items-center rounded-full border border-line bg-white px-5 text-[13.5px] font-semibold text-ink hover:border-brand-200 hover:text-brand"
+                >
+                  See WhatsApp features
+                </a>
+              </div>
             </div>
           </div>
         )
       }
     </div>
 
-    <!-- Top Reads Sidebar -->
-    <aside class="rounded-[24px] border border-line bg-white p-6">
-      <p class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand">Top reads</p>
-      <p class="mt-1.5 text-[13.5px] leading-[20px] text-slate">
-        Most useful posts for teams rolling out AI booking agents.
-      </p>
-      <ol class="mt-5 divide-y divide-line">
-        {topReads.map((tr) => (
-          <li class="py-4 first:pt-0 last:pb-0">
-            <span class="font-mono text-[11.5px] font-semibold text-brand">{tr.num}</span>
-            <h3 class="mt-1 text-[15px] leading-[21px] font-semibold text-ink">
-              <a href={`${base}/blogs/${tr.slug}`} class="hover:text-brand transition-colors">{tr.title}</a>
-            </h3>
-            <p class="mt-1 text-[12px] text-muted">{tr.meta}</p>
-          </li>
-        ))}
-      </ol>
+    <!-- Sticky Dark Night Sidebar -->
+    <aside class="space-y-5 lg:sticky lg:top-[104px]">
+      <div class="rounded-[26px] border border-brand/20 bg-night p-6 text-white shadow-[0_26px_60px_-34px_rgba(3,10,31,0.7)]">
+        <div class="flex items-center justify-between gap-2">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.13em] text-cyan">Top reads</p>
+          <span class="size-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+        </div>
+        <p class="mt-2 text-[13.5px] leading-[20px] text-brand-100/80">
+          Most useful posts for teams rolling out AI booking agents.
+        </p>
+        <ol class="mt-5 divide-y divide-white/12">
+          {
+            topReads.map((tr) => {
+              const thumb = getBlogMedia(tr.slug);
+              return (
+                <li class="py-4 first:pt-0 last:pb-0">
+                  <a href={`${base}/blogs/${tr.slug}`} class="group flex items-start gap-3">
+                    <Image
+                      src={thumb.image}
+                      alt={thumb.alt}
+                      widths={[160, 240]}
+                      sizes="64px"
+                      class="mt-0.5 size-14 shrink-0 rounded-xl border border-white/15 object-cover"
+                    />
+                    <div class="min-w-0 flex-1">
+                      <span class="font-mono text-[10.5px] font-semibold text-cyan">{tr.num} · {tr.meta}</span>
+                      <h3 class="mt-1 text-[14.5px] leading-[20px] font-semibold text-white transition-colors group-hover:text-cyan">
+                        {tr.title}
+                      </h3>
+                    </div>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ol>
+      </div>
+
+      <div class="rounded-[24px] border border-brand/15 bg-[#eef5ff] p-6">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">Put it live in 10 mins</p>
+        <h3 class="mt-2 font-display text-[19px] leading-[1.3] font-semibold text-ink">
+          Hear how it handles after-hours bookings.
+        </h3>
+        <p class="mt-2 text-[13.5px] leading-[21px] text-slate">
+          Test web chat, calendar sync, and voice intake on a free 15-day trial with no credit card required.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a
+            href={`${base}/pricing`}
+            class="inline-flex h-9 items-center rounded-full bg-ink px-4 text-[13px] font-semibold text-white hover:bg-brand"
+          >
+            Start free trial →
+          </a>
+          <a
+            href={`${base}/features`}
+            class="inline-flex h-9 items-center rounded-full border border-line bg-white px-4 text-[13px] font-semibold text-ink hover:border-brand/40"
+          >
+            See features
+          </a>
+        </div>
+      </div>
     </aside>
   </div>
 </PageSection>
@@ -281,9 +470,31 @@ const feedPosts = isCategoryView
   document.querySelectorAll<HTMLButtonElement>("[data-blog-toggle]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const open = btn.getAttribute("aria-expanded") === "true";
-      const panel = btn.nextElementSibling as HTMLElement | null;
+      const panel = btn.closest("[data-blog-card]")?.querySelector<HTMLElement>("[data-blog-takeaways]") ?? null;
       btn.setAttribute("aria-expanded", String(!open));
       if (panel) panel.toggleAttribute("hidden", open);
     });
   });
+
+  const searchInput = document.querySelector<HTMLInputElement>("[data-blog-search]");
+  const countEl = document.querySelector<HTMLElement>("[data-blog-count]");
+  const emptyEl = document.querySelector<HTMLElement>("[data-blog-empty]");
+  if (searchInput) {
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-blog-card]"));
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleGrid = 0;
+      cards.forEach((card) => {
+        const hay = card.dataset.search ?? "";
+        const match = !q || hay.includes(q);
+        card.toggleAttribute("hidden", !match);
+        if (match && card.closest(".sm\\:grid-cols-2")) visibleGrid += 1;
+      });
+      if (emptyEl) emptyEl.toggleAttribute("hidden", visibleGrid > 0 || !q);
+      if (countEl) {
+        const suffix = visibleGrid === 1 ? "article" : "articles";
+        countEl.textContent = `${visibleGrid} ${suffix}`;
+      }
+    });
+  }
 </script>

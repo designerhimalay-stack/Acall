@@ -1,13 +1,16 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
 import Nav from "@/components/Nav.astro";
 import PageHero from "@/components/page/PageHero.astro";
+import HeroMediaCard from "@/components/page/HeroMediaCard.astro";
 import PageSection from "@/components/page/PageSection.astro";
 import ClosingCta from "@/components/sections/ClosingCta.astro";
 import SiteFooter from "@/components/sections/SiteFooter.astro";
 import ChatLauncher from "@/components/sections/ChatLauncher.astro";
 import { fullBlogArticles } from "@/data/blog-details";
 import { blogHeader } from "@/data/blogs";
+import { getBlogMedia } from "@/data/blog-media";
 import { brand } from "@/data/brand";
 import { nav } from "@/data/nav";
 
@@ -20,6 +23,7 @@ export function getStaticPaths() {
 
 const { post } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const media = getBlogMedia(post.slug);
 const keepReading = fullBlogArticles.filter((p) => p.slug !== post.slug).slice(0, 4);
 
 const closingData = {
@@ -37,6 +41,10 @@ const closingData = {
 
 <Layout title={`${post.title} | ${brand.name}`} description={post.excerpt} intro={false}>
   <Nav current="blogs" />
+  <div aria-hidden="true" class="fixed top-0 left-0 z-50 h-[3px] w-full bg-transparent">
+    <div data-read-progress class="h-full w-0 bg-gradient-to-r from-brand via-cyan to-brand transition-[width] duration-150"></div>
+  </div>
+
   <main class="relative">
     <PageHero
       eyebrow={post.category}
@@ -48,7 +56,7 @@ const closingData = {
       <div class="flex flex-wrap items-center justify-center gap-3 text-[13.5px] desktop:justify-start">
         <a
           href={`${base}/blogs`}
-          class="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-4 font-medium text-white transition hover:bg-white/[0.14]"
+          class="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.08] px-4 font-medium text-white transition hover:bg-white/[0.16]"
         >
           ← All posts
         </a>
@@ -58,47 +66,158 @@ const closingData = {
         >
           {post.category}
         </a>
-        <span class="font-mono text-[12px] text-brand-100/75">
-          {post.date} · {post.author} · {post.readTime}
+        <span class="font-mono text-[12px] text-brand-100/80">
+          {post.date} · {post.readTime}
         </span>
       </div>
 
-      <div slot="visual" class="mx-auto w-full max-w-[440px] desktop:mx-0">
-        <div class="rounded-[24px] border border-white/14 bg-white/[0.06] p-5 text-white backdrop-blur-xl sm:p-6">
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-cyan">Key takeaways</p>
-          <ul class="mt-3.5 space-y-2.5 text-[13.5px] leading-[20px] text-brand-100/95">
-            {
-              post.takeaways.map((t) => (
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1 grid size-4 shrink-0 place-items-center rounded-full bg-cyan/20 text-cyan">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                      <path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </span>
-                  <span>{t}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
+      <div slot="visual">
+        <HeroMediaCard
+          aspectClass="aspect-[4/3.1] tablet:aspect-[16/11]"
+          maxWidthClass="max-w-[500px]"
+          topBadge={post.category}
+          topIcon="spark"
+          statusBadge={post.readTime}
+        >
+          <Image
+            src={media.image}
+            alt={media.alt}
+            widths={[640, 1200]}
+            sizes="(min-width: 1200px) 520px, 100vw"
+            quality={86}
+            class="absolute inset-0 size-full object-cover object-center"
+            loading="eager"
+            fetchpriority="high"
+          />
+
+          <div
+            slot="overlay"
+            class="rounded-[22px] bg-white/95 p-4 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl min-[480px]:absolute min-[480px]:inset-x-4 min-[480px]:bottom-4"
+          >
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex min-w-0 items-center gap-2.5">
+                <span class="grid size-8 shrink-0 place-items-center rounded-full bg-ink font-mono text-[11px] font-semibold text-white">
+                  {post.author.slice(0, 2).toUpperCase()}
+                </span>
+                <div class="min-w-0">
+                  <p class="truncate text-[13px] font-semibold text-ink">{post.author}</p>
+                  <p class="truncate text-[11px] text-muted">Published {post.date}</p>
+                </div>
+              </div>
+              <a
+                href="#quick-takeaways"
+                class="shrink-0 rounded-full bg-[#eef5ff] px-3 py-1.5 text-[11.5px] font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
+              >
+                Takeaways ↓
+              </a>
+            </div>
+          </div>
+        </HeroMediaCard>
       </div>
     </PageHero>
 
     <PageSection id="blog-article-body" tone="page">
-      <div class="mx-auto grid max-w-[1040px] items-start gap-8 desktop:grid-cols-[minmax(0,1fr)_300px]">
-        <article class="rounded-[28px] border border-line bg-white p-6 shadow-[0_18px_40px_-28px_rgba(10,37,64,0.12)] sm:p-10">
-          <div class="space-y-8">
+      <div class="mx-auto grid max-w-[1140px] items-start gap-6 desktop:grid-cols-[52px_minmax(0,1fr)_300px] desktop:gap-8">
+        <!-- Floating Social / Copy Share Rail -->
+        <div class="flex flex-wrap items-center gap-2 desktop:sticky desktop:top-[108px] desktop:flex-col">
+          <button
+            type="button"
+            data-copy-link
+            title="Copy article link"
+            aria-label="Copy article link"
+            class="grid size-10 cursor-pointer place-items-center rounded-full border border-line bg-white text-slate shadow-xs transition hover:border-brand hover:text-brand"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke-linecap="round" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke-linecap="round" />
+            </svg>
+          </button>
+          <a
+            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share on X"
+            class="grid size-10 place-items-center rounded-full border border-line bg-white text-slate shadow-xs transition hover:border-brand hover:text-brand"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+          <a
+            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://aptacall.ai/blogs/${post.slug}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share on LinkedIn"
+            class="grid size-10 place-items-center rounded-full border border-line bg-white text-slate shadow-xs transition hover:border-brand hover:text-brand"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z" />
+            </svg>
+          </a>
+          <a
+            href={`mailto:?subject=${encodeURIComponent(post.title)}`}
+            aria-label="Share by email"
+            class="grid size-10 place-items-center rounded-full border border-line bg-white text-slate shadow-xs transition hover:border-brand hover:text-brand"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+          </a>
+          <span data-copy-feedback hidden class="rounded-full bg-ink px-2.5 py-1 font-mono text-[10.5px] font-medium text-white">
+            Copied
+          </span>
+        </div>
+
+        <!-- Main Article Body -->
+        <article class="min-w-0 rounded-[28px] border border-line bg-white p-6 shadow-[0_18px_40px_-28px_rgba(10,37,64,0.12)] sm:p-10">
+          <!-- Full-width Feature Frame -->
+          <div class="mb-8 overflow-hidden rounded-[22px] border border-line bg-surface">
+            <Image
+              src={media.image}
+              alt={media.alt}
+              widths={[640, 1200]}
+              sizes="(min-width: 1024px) 720px, 100vw"
+              quality={86}
+              class="aspect-[16/9] w-full object-cover object-center"
+            />
+          </div>
+
+          <!-- Quick Takeaways Box -->
+          <div id="quick-takeaways" class="scroll-mt-[110px] rounded-[22px] border border-brand/15 bg-[#eef5ff] p-5 sm:p-6">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">Quick takeaways</p>
+            <ul class="mt-3 space-y-2.5 text-[14.5px] leading-[22px] text-ink">
+              {
+                post.takeaways.map((t) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1 grid size-4 shrink-0 place-items-center rounded-full bg-brand text-white">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span>{t}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <!-- Sections -->
+          <div class="mt-8 space-y-8">
             {
               post.sections.map((sec, idx) => (
-                <section class={idx > 0 ? "border-t border-line/80 pt-8" : ""}>
-                  <h2 class="text-[22px] leading-[28px] font-semibold tracking-[-0.015em] text-ink">
+                <section id={`sec-${idx}`} class:list={["scroll-mt-[110px]", idx > 0 && "border-t border-line/80 pt-8"]}>
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <h2 class="mt-1 font-display text-[22px] leading-[1.28] font-semibold tracking-[-0.02em] text-ink sm:text-[24px]">
                     {sec.heading}
                   </h2>
                   {sec.paragraphs.map((p) => (
-                    <p class="mt-3.5 text-[16px] leading-[26px] text-slate">{p}</p>
+                    <p class="mt-3.5 text-[16px] leading-[27px] text-slate">{p}</p>
                   ))}
                   {sec.bullets && (
-                    <ul class="mt-4 space-y-2.5 rounded-[18px] bg-[#f6f9ff] p-5">
+                    <ul class="mt-4 space-y-2.5 rounded-[18px] border border-line/70 bg-[#f6f9ff] p-5">
                       {sec.bullets.map((b) => (
                         <li class="flex items-start gap-2.5 text-[15px] leading-[23px] text-ink">
                           <span class="mt-2 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
@@ -112,31 +231,60 @@ const closingData = {
             }
           </div>
 
-          <div class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[22px] bg-[#eef5ff] p-6">
-            <div>
-              <p class="text-[16px] font-semibold text-ink">Ready to test on your own calendar?</p>
-              <p class="mt-1 text-[14px] text-slate">Book a walkthrough or start a free 15-day trial today.</p>
+          <!-- Inline Obsidian CTA Banner -->
+          <div class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[22px] bg-night p-6 text-white sm:p-7">
+            <div class="min-w-0">
+              <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-cyan">Get started with {brand.name}</p>
+              <p class="mt-1.5 text-[17px] font-semibold text-white">Ready to test on your own calendar?</p>
+              <p class="mt-1 text-[13.5px] text-brand-100/80">Book a walkthrough or start a free 15-day trial today.</p>
             </div>
             <div class="flex flex-wrap gap-2.5">
-              <a href={nav.demo.href} class="inline-flex h-10 items-center rounded-full border border-line bg-white px-4 text-[13.5px] font-medium text-ink hover:border-brand hover:text-brand">
+              <a
+                href={nav.demo.href}
+                class="inline-flex h-10 items-center rounded-full border border-white/25 bg-white/[0.08] px-4 text-[13.5px] font-medium text-white hover:bg-white/[0.18]"
+              >
                 Book a demo
               </a>
-              <a href={`${base}/pricing`} class="inline-flex h-10 items-center rounded-full bg-brand px-5 text-[13.5px] font-medium text-white hover:bg-brand-400">
+              <a
+                href={`${base}/pricing`}
+                class="inline-flex h-10 items-center rounded-full bg-white px-5 text-[13.5px] font-semibold text-ink hover:bg-brand-100"
+              >
                 Start a free trial
               </a>
             </div>
           </div>
         </article>
 
-        <!-- Author sidebar -->
+        <!-- Right Sticky TOC + Author Sidebar -->
         <aside class="space-y-5 desktop:sticky desktop:top-[108px]">
+          {
+            post.sections.length > 1 && (
+              <div class="rounded-[24px] border border-line bg-white p-6 shadow-xs">
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">In this article</p>
+                <ol class="mt-3.5 space-y-2.5">
+                  {post.sections.map((sec, idx) => (
+                    <li>
+                      <a
+                        href={`#sec-${idx}`}
+                        class="flex items-start gap-2.5 text-[13.5px] leading-[19px] text-slate transition-colors hover:text-brand"
+                      >
+                        <span class="font-mono text-[11px] font-semibold text-muted">{String(idx + 1).padStart(2, "0")}</span>
+                        <span>{sec.heading}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )
+          }
+
           <div class="rounded-[24px] border border-line bg-white p-6 shadow-xs">
             <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">About the author</p>
             <p class="mt-2 text-[16px] font-semibold text-ink">{post.author}</p>
             <p class="mt-2 text-[14px] leading-[22px] text-slate">{blogHeader.editorialTeamNote}</p>
             <a
               href={`${base}/about`}
-              class="mt-4 inline-flex items-center gap-1 text-[13.5px] font-medium text-brand hover:underline"
+              class="mt-4 inline-flex items-center gap-1 text-[13.5px] font-semibold text-brand hover:underline"
             >
               About {brand.name} →
             </a>
@@ -144,21 +292,51 @@ const closingData = {
         </aside>
       </div>
 
-      <!-- Keep reading -->
-      <div class="mx-auto mt-14 max-w-[1040px]">
-        <h3 class="text-[22px] font-semibold text-ink">Keep reading</h3>
-        <div class="mt-5 grid gap-5 sm:grid-cols-2">
+      <!-- Visual Keep Reading Grid -->
+      <div class="mx-auto mt-14 max-w-[1140px]">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">Keep reading</p>
+            <h3 class="mt-1 font-display text-[24px] font-semibold tracking-[-0.02em] text-ink">More field notes & playbooks</h3>
+          </div>
+          <a href={`${base}/blogs`} class="text-[13.5px] font-semibold text-brand hover:underline">
+            View all posts →
+          </a>
+        </div>
+
+        <div class="mt-6 grid gap-6 sm:grid-cols-2">
           {
-            keepReading.map((item) => (
-              <a
-                href={`${base}/blogs/${item.slug}`}
-                class="group rounded-[22px] border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md"
-              >
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand">{item.category}</span>
-                <h4 class="mt-1.5 text-[18px] font-semibold text-ink group-hover:text-brand">{item.title} →</h4>
-                <p class="mt-2 text-[14px] leading-[21px] text-slate">{item.excerpt}</p>
-              </a>
-            ))
+            keepReading.map((item) => {
+              const itemMedia = getBlogMedia(item.slug);
+              return (
+                <a
+                  href={`${base}/blogs/${item.slug}`}
+                  class="group flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_12px_30px_-24px_rgba(10,37,64,0.16)] transition duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[0_20px_42px_-24px_rgba(36,89,201,0.22)]"
+                >
+                  <div class="relative aspect-[16/9.5] overflow-hidden bg-surface">
+                    <Image
+                      src={itemMedia.image}
+                      alt={itemMedia.alt}
+                      widths={[480, 800]}
+                      sizes="(min-width: 640px) 520px, 100vw"
+                      class="size-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                    <span class="absolute top-3 left-3 rounded-full bg-white/92 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-ink shadow-xs backdrop-blur-md">
+                      {item.category}
+                    </span>
+                  </div>
+                  <div class="flex flex-1 flex-col p-5 sm:p-6">
+                    <h4 class="font-display text-[18px] leading-[1.3] font-semibold text-ink transition-colors group-hover:text-brand">
+                      {item.title} →
+                    </h4>
+                    <p class="mt-2 text-[14px] leading-[21px] text-slate">{item.excerpt}</p>
+                    <span class="mt-auto pt-3 font-mono text-[11.5px] text-muted">
+                      {item.date} · {item.readTime}
+                    </span>
+                  </div>
+                </a>
+              );
+            })
           }
         </div>
       </div>
@@ -171,3 +349,34 @@ const closingData = {
   <SiteFooter market="us-ca" />
   <ChatLauncher />
 </Layout>
+
+<script>
+  const progressBar = document.querySelector<HTMLElement>("[data-read-progress]");
+  const articleEl = document.querySelector<HTMLElement>("article");
+  if (progressBar && articleEl) {
+    const updateProgress = () => {
+      const rect = articleEl.getBoundingClientRect();
+      const total = Math.max(1, articleEl.offsetHeight - window.innerHeight * 0.55);
+      const passed = Math.min(total, Math.max(0, -rect.top + window.innerHeight * 0.2));
+      progressBar.style.width = `${Math.round((passed / total) * 100)}%`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-link]");
+  const feedback = document.querySelector<HTMLElement>("[data-copy-feedback]");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        if (feedback) {
+          feedback.removeAttribute("hidden");
+          setTimeout(() => feedback.setAttribute("hidden", ""), 1800);
+        }
+      } catch {
+        // Clipboard permission unavailable
+      }
+    });
+  }
+</script>
