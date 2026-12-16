@@ -646,6 +646,160 @@ export const fullBlogArticles: FullBlogArticle[] = [
       },
     ],
   },
+  {
+    slug: "hipaa-compliant-medical-answering-service-2026",
+    category: "Industry",
+    categorySlug: "industry",
+    title: "HIPAA Compliant Medical Answering Service (2026)",
+    excerpt: "How clinics and practices configure encrypted intake, strict script boundaries, and Business Associate Agreements (BAA) for after-hours patient calls.",
+    date: "Jul 10, 2026",
+    author: `${name} Editorial`,
+    readTime: "4 min read",
+    takeaways: [
+      `${name} signs a BAA on request and encrypts traffic and sensitive fields.`,
+      "Keep clinical advice strictly out of AI scripts; route symptom questions to on-call nursing staff.",
+    ],
+    sections: [
+      {
+        heading: "Guardrails for healthcare scheduling",
+        paragraphs: [
+          "Approved intake workflows gather patient contact info, visit type, and preferred office location without speculating on symptoms or treatment.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "medical-answering-service-cost-2026",
+    category: "Guides",
+    categorySlug: "guides",
+    title: "Medical Answering Service Cost (2026)",
+    excerpt: "Comparing per-minute live medical call centers against 24/7 AI receptionists that schedule directly into Google Calendar or Outlook.",
+    date: "Jul 9, 2026",
+    author: `${name} Editorial`,
+    readTime: "3 min read",
+    takeaways: [
+      "Message-only call centers create morning callback backlogs; direct booking converts callers overnight.",
+      "Compare included conversations and clear overage rates before signing multi-year contracts.",
+    ],
+    sections: [
+      {
+        heading: "Why direct booking beats message-taking",
+        paragraphs: [
+          "Practices recover lost new-patient visits when callers receive real appointment times on the first call.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ai-voice-agents-healthcare-appointment-booking",
+    category: "Industry",
+    categorySlug: "industry",
+    title: "AI Voice Agents for Healthcare Appointment Booking",
+    excerpt: "How outpatient clinics, dentists, and specialty offices fill cancellation gaps and overnight intake safely.",
+    date: "Jul 8, 2026",
+    author: `${name} Editorial`,
+    readTime: "3 min read",
+    takeaways: [
+      "Multi-location routing ensures patients book at the right branch and eligible provider.",
+      "Automated reminders reduce no-shows across hygiene and follow-up visits.",
+    ],
+    sections: [
+      {
+        heading: "Keeping providers focused inside exam rooms",
+        paragraphs: [
+          "Voice and website chat work off one approved clinic knowledge base so hours and prep instructions always align.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "veterinary-answering-service",
+    category: "Industry",
+    categorySlug: "industry",
+    title: "Veterinary Answering Service: How to Handle After-Hours Pet Emergency Calls",
+    excerpt: "Setting deterministic triage rules so worried pet owners reach urgent care or morning refill queues without guessing.",
+    date: "Jul 7, 2026",
+    author: `${name} Editorial`,
+    readTime: "4 min read",
+    takeaways: [
+      "Configure explicit transfer rules for on-call vets or emergency partner hospitals.",
+      "Capture boarding, vaccine, and refill details automatically by morning.",
+    ],
+    sections: [
+      {
+        heading: "Urgent triage vs morning refill queues",
+        paragraphs: [
+          "Clear escalation rules separate critical overnight pet emergencies from routine grooming and boarding inquiries.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "dental-answering-service",
+    category: "Industry",
+    categorySlug: "industry",
+    title: "Dental Answering Service: Fill Hygiene Chairs & Urgent Visits",
+    excerpt: "Handling new-patient cleaning bookings, evening toothache intake, and approved insurance FAQs around the clock.",
+    date: "Jul 6, 2026",
+    author: `${name} Editorial`,
+    readTime: "3 min read",
+    takeaways: [
+      "Never leave front-desk staff juggling drills and phones simultaneously.",
+      "Route tooth pain emergencies per practice rules while filling open hygiene slots.",
+    ],
+    sections: [
+      {
+        heading: "Converting evening dental searchers live",
+        paragraphs: [
+          "When patients with acute tooth pain or overdue cleanings find open morning times immediately, they stay booked with your office.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ai-receptionist-for-law-firms",
+    category: "Industry",
+    categorySlug: "industry",
+    title: "AI Receptionist for Law Firms: 24/7 Client Intake Without Legal Advice",
+    excerpt: "Running conflict questions, practice-area qualification, and consultation booking while strictly prohibiting legal advice.",
+    date: "Jul 5, 2026",
+    author: `${name} Editorial`,
+    readTime: "4 min read",
+    takeaways: [
+      "Capture incident dates, jurisdiction, and opposing party names during evening or court-hour calls.",
+      "Supports 20+ languages across the US and Canada for diverse legal intake.",
+    ],
+    sections: [
+      {
+        heading: "Capturing time-sensitive matters after hours",
+        paragraphs: [
+          "Personal injury, criminal defense, and family-law callers rarely leave voicemails—live intake converts inquiries into booked consults.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "legal-answering-service-vs-legal-virtual-receptionist",
+    category: "Guides",
+    categorySlug: "guides",
+    title: "Legal Answering Service vs Legal Virtual Receptionist",
+    excerpt: "Understanding message capture, conflict screening, and calendar booking workflows for solo attorneys and growing firms.",
+    date: "Jul 4, 2026",
+    author: `${name} Editorial`,
+    readTime: "3 min read",
+    takeaways: [
+      "Calendar-connected intake eliminates email tag after the initial phone screen.",
+      "Custom escalation handles emergency defense or custody calls per firm policy.",
+    ],
+    sections: [
+      {
+        heading: "Choosing the right intake workflow",
+        paragraphs: [
+          "Modern AI reception pairs fast 24/7 answering with your firm's exact screening checklist and calendar availability.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const blogDetailLinks = {

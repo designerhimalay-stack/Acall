@@ -65,6 +65,28 @@ Wide square crops (person plus their work) from Pexels photos (Pexels License: f
 | unique/compare-hero.jpg | Christina @ wocintechchat.com M | 1573164574001-518958d9baa2 |
 | unique/about-team.jpg | Vitaly Gariev | 1758691737124-05c5bffe46f0 |
 | unique/features-hero.jpg | Joyce Busola | 1615890932417-89da415105d2 |
+| unique/clinics-hero-portrait.jpg | CDC | 1631815590058-860e4f83c1e8 |
+| unique/hs-hero-portrait.jpg | Nihar Reddy Jangam | 1743130940714-91b221fa49ec |
+| unique/salon-hero-portrait.jpg | Michael Dagonakis | 1619718908820-5c1de14e0b7e |
+| unique/fit-hero-portrait.jpg | Sergio Kian | 1738523687439-6932804fa042 |
+| unique/law-hero-portrait.jpg | Emediong Umoh | 1682616443619-455923c3cae1 |
+| unique/re-hero-portrait.jpg | Aleksandra Sapozhnikova | 1770871820934-daf713c304af |
+| unique/fin-hero-portrait.jpg | Michael Guertin | 1772987438485-ac832640c8a5 |
+| unique/ins-hero-portrait.jpg | Rodrigo Rodrigues | 1790273019525-db59dec855d6 |
+| unique/pm-hero-portrait.jpg | Picha HD | 1690808652695-82424c4adf25 |
+| unique/clinics-before.jpg | Vitaly Gariev | 1758876201450-cf77ab8b95bc |
+| unique/clinics-after.jpg | Nappy | 1666886573440-16ac24f89e31 |
+| unique/clinics-stage.jpg | National Cancer Institute | 1631217868264-e5b90bb7e133 |
+| unique/dentist-before.jpg | SoyBreno | 1681939282781-341ac4f61996 |
+| unique/dentist-after.jpg | Caroline LM | 1606811811225-10635e4c9a39 |
+| unique/vet-before.jpg | Vitaly Gariev | 1712746438823-cc69a232c26d |
+| unique/vet-after.jpg | Jonatan Bustos | 1700665537650-1bf37979aae0 |
+| unique/law-before.jpg | Gylain Omer | 1787532378729-fe4241197405 |
+| unique/law-after.jpg | LinkedIn Sales Solutions | 1590649681928-4b179f773bd5 |
+| unique/yoga-studio-human.jpg | bruce mars | 1518459031867-a89b944bffe4 |
+| unique/yoga-desk-human.jpg | Christiann Koepke | 1556741533-6e6a62bd8b49 |
+| unique/hs-tech-real.jpg | Marc Zeman | 1732660780054-0cf9fadb9d30 |
+| unique/hs-dispatch-human.jpg | Centre for Ageing Better | 1756312177615-e153c9db507d |
 
 ## Videos (public/videos/)
 

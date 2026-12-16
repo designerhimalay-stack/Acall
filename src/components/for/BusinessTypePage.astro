@@ -1,0 +1,404 @@
+---
+/**
+ * Shared Business Type template enforcing 100% architectural parity across all 12 /for/* pages:
+ * - Hero: VeterinaryView benchmark (PageHero + CTAs + CallMeWidget + tall HeroMediaCard 2-row summary overlay + 4 checks)
+ * - Body: FitnessTrainersView 6-chapter rhythm (Comparison Photo Cards -> 3 Steps + ExampleStage -> Interactive 6-Card Capability Matrix + Dark Guardrail Inspector -> See It In Action Outcome + SampleCall + Chat -> IntegrationsBand -> Scenarios -> RelatedStrip)
+ */
+import { Image } from "astro:assets";
+import PageHero from "@/components/page/PageHero.astro";
+import HeroMediaCard from "@/components/page/HeroMediaCard.astro";
+import PageSection from "@/components/page/PageSection.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import CallMeWidget from "@/components/page/CallMeWidget.astro";
+import ExampleStage from "@/components/page/ExampleStage.astro";
+import SampleCallCard from "@/components/page/SampleCallCard.astro";
+import FeatureCard from "@/components/page/FeatureCard.astro";
+import IntegrationsBand from "@/components/page/IntegrationsBand.astro";
+import RelatedStrip from "@/components/page/RelatedStrip.astro";
+import Button from "@/components/shared/Button.astro";
+import WaveGlyph from "@/components/shared/WaveGlyph.astro";
+import type { BusinessPageConfig } from "@/data/business-page-types";
+
+interface Props {
+  config: BusinessPageConfig;
+}
+
+const { config: c } = Astro.props;
+const h = c.hero;
+const v = h.visual;
+const cmp = c.comparison;
+const wf = c.workflow;
+const cap = c.capabilities;
+const act = c.action;
+const integ = c.integrations;
+const sc = c.scenarios;
+---
+
+<!-- HERO: Veterinary Clinic Hero Reference -->
+<PageHero eyebrow={h.eyebrow} titleBefore={h.titleBefore} titleAccent={h.titleAccent} lead={h.lead} id={h.id}>
+  <div class="flex flex-wrap items-center justify-center gap-3 desktop:justify-start">
+    <Button href={c.links.trial} variant="white">{h.actions.trial}</Button>
+    <Button href={c.links.demo} variant="glass">{h.actions.demo}</Button>
+  </div>
+
+  <CallMeWidget title={h.callMeTitle} inputId={`${c.slug}-callme-input`} />
+  <p class="mt-4 max-w-[520px] text-[13.5px] leading-[21px] text-brand-100/75">
+    {h.marketLine}{h.proofLine ? ` ${h.proofLine}` : ""}
+  </p>
+
+  <div slot="visual">
+    <HeroMediaCard
+      aspectClass="aspect-[3/4.35] tablet:aspect-[4/4.9]"
+      maxWidthClass="max-w-[490px]"
+      topBadge={v.topBadge}
+      topIcon={v.topIcon}
+      statusBadge={v.statusBadge}
+    >
+      <Image
+        src={v.image}
+        alt={v.alt}
+        widths={[720, 1080, 1600]}
+        sizes="(min-width: 1200px) 860px, 140vw"
+        quality={88}
+        class:list={["absolute inset-0 size-full object-cover", v.objectPosition ?? "object-[50%_20%]"]}
+        loading="eager"
+        fetchpriority="high"
+      />
+
+      <div slot="overlay" class="absolute inset-x-3 bottom-3 rounded-[24px] bg-white/95 p-4 shadow-[0_24px_48px_-20px_rgba(3,10,31,0.65)] backdrop-blur-xl tablet:inset-x-4 tablet:bottom-4">
+        <div class="flex items-center justify-between gap-2 border-b border-line pb-2.5">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <span class="grid size-7 shrink-0 place-items-center rounded-full bg-brand text-white"><WaveGlyph /></span>
+            <div class="min-w-0">
+              <p class="truncate text-[13px] font-medium text-ink">{v.cardTitle}</p>
+              <p class="truncate text-[11px] text-muted">{v.cardSubtitle}</p>
+            </div>
+          </div>
+          <span class="shrink-0 rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-medium text-positive">
+            {v.cardBadge}
+          </span>
+        </div>
+        <div class="mt-3 grid grid-cols-2 gap-2 text-[12px]">
+          <div class="rounded-[10px] bg-surface px-3 py-2">
+            <span class="block text-[10.5px] text-muted">{v.leftTileLabel}</span>
+            <span class="font-medium text-ink">{v.leftTileValue}</span>
+          </div>
+          <div class="rounded-[10px] bg-surface px-3 py-2">
+            <span class="block text-[10.5px] text-muted">{v.rightTileLabel}</span>
+            <span class="font-medium text-brand">{v.rightTileValue}</span>
+          </div>
+        </div>
+      </div>
+    </HeroMediaCard>
+  </div>
+
+  <ul slot="below" class="grid grid-cols-1 gap-x-5 gap-y-3.5 border-t border-ink/10 pt-6 min-[375px]:grid-cols-2 tablet:gap-x-8 tablet:gap-y-4 desktop:grid-cols-4">
+    {
+      h.checks.map((chk) => (
+        <li class="flex items-start gap-2 text-[13px] leading-[18px] font-medium text-slate tablet:text-[13.5px]">
+          <svg aria-hidden="true" class="mt-px shrink-0 text-brand" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+          </svg>
+          {chk}
+        </li>
+      ))
+    }
+  </ul>
+</PageHero>
+
+{
+  c.directAnswer && (
+    <div id="direct-answer" class="mx-auto max-w-[1160px] px-4 pt-6 tablet:px-8">
+      <p class="rounded-[20px] border border-brand-200/70 bg-[#eef5ff] px-6 py-4 text-center text-[15px] leading-[23px] font-medium text-ink">
+        {c.directAnswer}
+      </p>
+    </div>
+  )
+}
+
+<!-- Chapter 1: Before vs After Photo Comparison (Fitness Trainers Reference) -->
+<PageSection id={cmp.id} tone="white">
+  <SectionHead eyebrow={cmp.eyebrow} title={cmp.titleBefore} accent={cmp.titleAccent} lead={cmp.lead} size="lg" />
+
+  <div class="mt-12 grid gap-7 lg:grid-cols-2">
+    <article class="reveal overflow-hidden rounded-[28px] border border-line bg-[#f8fafc] shadow-[0_14px_40px_-28px_rgba(10,37,64,0.18)]">
+      <div class="relative aspect-[16/9] overflow-hidden">
+        <Image
+          src={cmp.before.image}
+          alt={cmp.before.alt}
+          widths={[640, 1000]}
+          sizes="(min-width: 1024px) 520px, 100vw"
+          class:list={["size-full object-cover", cmp.before.objectPosition ?? "object-top"]}
+        />
+        <span class="absolute top-4 left-4 rounded-full bg-night/85 px-3.5 py-1 text-[11.5px] font-semibold text-white backdrop-blur-sm">
+          {cmp.before.tag}
+        </span>
+      </div>
+      <div class="p-7">
+        <h3 class="font-display text-[22px] leading-[1.25] font-semibold tracking-[-0.02em] text-ink">
+          {cmp.before.title}
+        </h3>
+        <ul class="mt-5 space-y-3">
+          {
+            cmp.before.items.map((item) => (
+              <li class="flex items-start gap-3 text-[14.5px] leading-[1.55] text-slate">
+                <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-rose-100 text-[12px] font-bold text-rose-700" aria-hidden="true">
+                  ✕
+                </span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </article>
+
+    <article class="reveal overflow-hidden rounded-[28px] border border-brand/25 bg-[#f8fbff] shadow-[0_24px_60px_-32px_rgba(36,89,201,0.28)]" style="--d:90ms">
+      <div class="relative aspect-[16/9] overflow-hidden">
+        <Image
+          src={cmp.after.image}
+          alt={cmp.after.alt}
+          widths={[640, 1000]}
+          sizes="(min-width: 1024px) 520px, 100vw"
+          class:list={["size-full object-cover", cmp.after.objectPosition ?? "object-[50%_20%]"]}
+        />
+        <span class="absolute top-4 left-4 rounded-full bg-brand px-3.5 py-1 text-[11.5px] font-semibold text-white shadow-sm">
+          {cmp.after.tag}
+        </span>
+      </div>
+      <div class="p-7">
+        <h3 class="font-display text-[22px] leading-[1.25] font-semibold tracking-[-0.02em] text-ink">
+          {cmp.after.title}
+        </h3>
+        <ul class="mt-5 space-y-3">
+          {
+            cmp.after.items.map((item) => (
+              <li class="flex items-start gap-3 text-[14.5px] leading-[1.55] font-medium text-ink">
+                <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[12px] font-bold text-emerald-700" aria-hidden="true">
+                  ✓
+                </span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </article>
+  </div>
+</PageSection>
+
+<!-- Chapter 2: 3-Step Workflow + Illustrative ExampleStage -->
+<PageSection id="how" tone="page">
+  <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+    <SectionHead eyebrow={wf.eyebrow} title={wf.titleBefore} accent={wf.titleAccent} lead={wf.lead} size="lg" />
+    <div class="flex shrink-0 flex-wrap gap-3">
+      <Button href={c.links.trial} variant="dark">{h.actions.trial}</Button>
+      <a href={c.links.features} class="inline-flex h-12 items-center justify-center rounded-full border border-ink/15 bg-white px-6 text-[15px] font-medium text-ink transition-colors hover:border-brand/40 hover:bg-brand-50">
+        See features
+      </a>
+    </div>
+  </div>
+
+  <ol class="mt-11 grid gap-6 lg:grid-cols-3">
+    {
+      wf.steps.map((s, idx) => (
+        <li
+          class="reveal rounded-[24px] border border-line bg-white p-7 shadow-[0_12px_34px_-24px_rgba(10,37,64,0.16)]"
+          style={`--d:${idx * 75}ms`}
+        >
+          <span class="inline-flex h-8 items-center rounded-full bg-brand-50 px-3 font-mono text-[12px] font-semibold text-brand">
+            {s.num}
+          </span>
+          <h3 class="mt-4 font-display text-[21px] font-semibold tracking-[-0.02em] text-ink">{s.title}</h3>
+          <p class="mt-2.5 text-[15px] leading-[1.6] text-slate">{s.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <ExampleStage
+    class="mt-10"
+    image={wf.illustrativeExample.image}
+    alt={wf.illustrativeExample.alt}
+    label={wf.illustrativeExample.eyebrow}
+    quote={wf.illustrativeExample.text}
+    eyebrow={wf.illustrativeExample.eyebrow}
+    badge={wf.illustrativeExample.badge}
+    flip={wf.illustrativeExample.flip ?? true}
+    imgClass={wf.illustrativeExample.objectPosition ?? "object-[50%_20%]"}
+  />
+</PageSection>
+
+<!-- Chapter 3: Built For [Industry] Interactive Capability Matrix + Guardrail Inspector -->
+<PageSection id={cap.id} tone="white">
+  <SectionHead eyebrow={cap.eyebrow} title={cap.titleBefore} accent={cap.titleAccent} lead={cap.lead} size="lg" />
+
+  <div data-bt-programs class="mt-12 space-y-6">
+    <div role="tablist" aria-label={cap.ariaLabel} class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        cap.items.map((p, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? "true" : "false"}
+            data-bt-btn={p.key}
+            class="group cursor-pointer rounded-[24px] border p-6 text-left transition-all aria-[selected=true]:border-brand aria-[selected=true]:bg-ink aria-[selected=true]:text-white aria-[selected=true]:shadow-[0_18px_40px_-24px_rgba(10,37,64,0.45)] aria-[selected=false]:border-line aria-[selected=false]:bg-[#f8fafc] aria-[selected=false]:text-ink aria-[selected=false]:hover:border-brand/40 aria-[selected=false]:hover:bg-white"
+          >
+            <p class="text-[12px] font-medium group-aria-[selected=true]:text-cyan group-aria-[selected=false]:text-brand">
+              {p.badge}
+            </p>
+            <h3 class="mt-2 font-display text-[19px] font-semibold tracking-[-0.015em] group-aria-[selected=true]:text-white group-aria-[selected=false]:text-ink">
+              {p.title}
+            </h3>
+            <p class="mt-2 text-[14.5px] leading-[1.58] group-aria-[selected=true]:text-brand-100 group-aria-[selected=false]:text-slate">
+              {p.body}
+            </p>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="rounded-[26px] border border-brand/20 bg-night p-6 text-white shadow-[0_26px_64px_-34px_rgba(3,10,31,0.75)] tablet:p-8">
+      {
+        cap.items.map((p, idx) => (
+          <div data-bt-panel={p.key} hidden={idx !== 0} class="grid gap-6 md:grid-cols-2">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-cyan">{cap.ruleLabel}</p>
+              <h4 class="mt-1.5 font-display text-[21px] font-semibold text-white">{p.title}</h4>
+              <p class="mt-2.5 text-[14.5px] leading-[1.6] text-brand-100">{p.rule}</p>
+            </div>
+            <div class="rounded-2xl border border-white/12 bg-white/[0.06] p-5">
+              <p class="font-mono text-[11px] uppercase tracking-[0.09em] text-emerald-300">{cap.guardrailLabel}</p>
+              <p class="mt-2 text-[14.5px] leading-[1.58] text-white">{p.guardrail}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</PageSection>
+
+<!-- Chapter 4: See It In Action (Outcome Banner + SampleCallCard + Chat Studio) -->
+<PageSection id="see-it-in-action" tone="page">
+  <SectionHead eyebrow={act.eyebrow} title={act.titleBefore} accent={act.titleAccent} size="lg" />
+
+  <div class="mt-10 grid items-center gap-6 overflow-hidden rounded-[26px] border border-line bg-white p-5 shadow-[0_18px_48px_-30px_rgba(10,37,64,0.18)] md:grid-cols-[0.38fr_0.62fr] md:p-6">
+    <Image
+      src={act.outcomeBanner.image}
+      alt={act.outcomeBanner.alt}
+      widths={[480, 800]}
+      sizes="(min-width: 1024px) 360px, 100vw"
+      class:list={["aspect-[16/10] w-full rounded-2xl object-cover", act.outcomeBanner.objectPosition ?? "object-[50%_20%]"]}
+    />
+    <div class="px-1">
+      <p class="font-mono text-[11.5px] font-medium uppercase tracking-[0.12em] text-brand">{act.outcomeBanner.eyebrow}</p>
+      <p class="mt-2 font-display text-[20px] leading-[1.4] font-medium tracking-[-0.015em] text-ink">
+        {act.outcomeBanner.caption}
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-6 grid gap-7 lg:grid-cols-2 lg:items-stretch">
+    <SampleCallCard
+      title={act.sampleCall.title}
+      subtitle={act.sampleCall.subtitle}
+      body={act.sampleCall.body}
+      transcript={act.sampleCall.transcript}
+      class="h-full"
+    />
+
+    <FeatureCard icon="chat" title={act.chatCard.eyebrow} body={act.chatCard.body} tone="white" class="h-full">
+      <div class="space-y-2.5 rounded-2xl border border-line bg-[#f8fafc] p-4 text-[13.5px] leading-[19px]">
+        <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-brand">
+          {act.chatCard.subtitle}
+        </div>
+        {
+          act.chatCard.transcript.map((m) => (
+            <div
+              class:list={[
+                "max-w-[88%] rounded-2xl px-3.5 py-2.5",
+                m.from === "ai"
+                  ? "ml-auto rounded-br-sm bg-ink text-white"
+                  : "rounded-bl-sm bg-white text-ink shadow-[inset_0_0_0_1px_var(--color-line)]",
+              ]}
+            >
+              {m.text}
+            </div>
+          ))
+        }
+      </div>
+    </FeatureCard>
+  </div>
+
+  {
+    act.extraChecklist && (
+      <ul class="mt-6 grid gap-3 rounded-[24px] border border-line bg-white p-6 shadow-xs sm:grid-cols-2 lg:grid-cols-3">
+        {act.extraChecklist.map((item) => (
+          <li class="flex items-start gap-2.5 text-[14px] leading-[21px] text-ink">
+            <span class="mt-0.5 font-bold text-positive">✓</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</PageSection>
+
+<!-- Chapter 5: IntegrationsBand -->
+<IntegrationsBand
+  eyebrow={integ.eyebrow}
+  titleBefore={integ.titleBefore}
+  titleAccent={integ.titleAccent}
+  lead={integ.lead}
+  note={integ.note}
+  moreLabel={integ.moreLabel}
+  moreHref={integ.moreHref}
+  items={integ.items}
+  tone="white"
+/>
+
+<!-- Chapter 6: Scenarios + RelatedStrip -->
+<PageSection id="scenarios" tone="page">
+  <SectionHead eyebrow={sc.eyebrow} title={sc.titleBefore} accent={sc.titleAccent} size="lg" />
+  <div class="mt-10 grid gap-6 md:grid-cols-3">
+    {
+      sc.items.map((item, i) => (
+        <figure
+          class="reveal flex flex-col justify-between rounded-[22px] border border-line/80 bg-white/80 p-6"
+          style={`--d:${i * 55}ms`}
+        >
+          <blockquote class="text-[15.5px] leading-[1.6] font-medium text-ink">“{item.quote}”</blockquote>
+          <figcaption class="mt-4 text-[12.5px] text-muted">{item.meta}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</PageSection>
+
+<RelatedStrip links={c.related}>
+  {
+    c.outboundNote && (
+      <p slot="note" class="mt-6 text-[13.5px] leading-[21px] text-muted">
+        {c.outboundNote.before}
+        <a href={c.outboundNote.linkHref} class="font-medium text-brand hover:underline">{c.outboundNote.linkLabel}</a>
+        {c.outboundNote.middle}
+        <a href={c.outboundNote.pricingHref} class="font-medium text-brand hover:underline">{c.outboundNote.pricingLabel}</a>
+        {c.outboundNote.after}
+      </p>
+    )
+  }
+</RelatedStrip>
+
+<script>
+  document.querySelectorAll("[data-bt-programs]").forEach((root) => {
+    const btns = Array.from(root.querySelectorAll("[data-bt-btn]"));
+    const panels = Array.from(root.querySelectorAll("[data-bt-panel]"));
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-bt-btn");
+        btns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+        panels.forEach((p) => p.toggleAttribute("hidden", p.getAttribute("data-bt-panel") !== key));
+      });
+    });
+  });
+</script>
